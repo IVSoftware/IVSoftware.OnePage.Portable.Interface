@@ -1,7 +1,69 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
+	  <LangVersion>latest</LangVersion>
+	  <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <RootNamespace>IVSoftware.OnePage.Portable.Interface</RootNamespace>
+    <AssemblyName>IVSoftware.OnePage.Portable.Interface</AssemblyName>
+    <Title>IVSoftware.OnePage.Portable.Interface</Title>
+    <PackageId>IVSoftware.OnePage.Portable.Interface</PackageId>
+    <Description>Portable OnePage contracts, supporting attributes, and enums shared by OnePage implementations and platform presentations.</Description>
+    <PackageTags>onepage;portable;netstandard;prisma;interfaces;contracts;attributes;enums</PackageTags>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Interface.git</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Interface.git</PackageProjectUrl>
+    <BaseVersion>1.0.0</BaseVersion>
+    <VersionPrefix>$(BaseVersion)</VersionPrefix>
+    <VersionSuffix>beta.0</VersionSuffix>
+    <AssemblyVersion>$(BaseVersion).0</AssemblyVersion>
+    <FileVersion>$(AssemblyVersion)</FileVersion>
+    <IsPackable>true</IsPackable>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <Authors>Thomas C. Gregor</Authors>
+    <Owners>IVSoftware LLC</Owners>
+    <Copyright>Copyright © 2026 IVSoftware LLC</Copyright>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
+    <PackageReleaseNotes>Initial 1.0.0-beta.0 release of portable OnePage contracts, supporting attributes, and enums. Targets .NET Standard 2.0. Beta releases in the 1.0.0-beta.N series do not provide a stable API guarantee. Public contracts may change between beta releases; review release notes when upgrading.</PackageReleaseNotes>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <AssemblyOriginatorKeyFile>D:\PFX\ivsoft-240410.pfx</AssemblyOriginatorKeyFile>
+    <SignAssembly>true</SignAssembly>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="/" />
+    <None Include="..\LICENSE.txt" Pack="true" PackagePath="/" />
+    <None Remove="img\ivs-nuget-logo.8.png" />
+    <None Include="img\ivs-nuget-logo.8.png" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Clickables\" />
+    <Folder Include="Deck\Events\" />
+    <Folder Include="Deck\Legacy\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="IVSoftware.Portable.Common" Version="1.1.2" />
+    <PackageReference Include="IVSoftware.Portable.Disposable" Version="2.0.0" />
+    <PackageReference Include="IVSoftware.Portable.Disposable.AuthorityEpochProvider" Version="1.0.3" />
+    <PackageReference Include="IVSoftware.Portable.SQLiteMarkdown" Version="1.0.2-rc" />
+    <PackageReference Include="IVSoftware.Portable.WatchdogTimer" Version="2.0.0-rc" />
+    <PackageReference Include="IVSoftware.Portable.Xml.Linq.XBoundObject" Version="2.1.2-rc" />
+    <PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="IVSoftware.GlyphProvider.Portable" Version="1.2.0-rc" />
+  </ItemGroup>
 </Project>

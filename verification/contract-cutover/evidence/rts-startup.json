@@ -1,0 +1,13 @@
+{
+  "machine": "ASTRALIS",
+  "verifiedUtc": "2026-12-10T16:06:35.7376255Z",
+  "executable": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.NavSearchBar\\IVSoftware.OnePage.Maui.NavSearchBar.Demo\\bin\\Debug\\net10.0-windows10.0.19041.0\\win-x64\\IVSoftware.OnePage.Maui.NavSearchBar.Demo.exe",
+  "processId": 39868,
+  "windowHandle": 529316,
+  "windowTitle": "NavSearchBar Demo",
+  "visible": true,
+  "responding": true,
+  "nativeProbePassed": true,
+  "rtsAttempt": 2,
+  "deployment": "Unnecessary: successfully built unpackaged Windows application launched from its output."
+}

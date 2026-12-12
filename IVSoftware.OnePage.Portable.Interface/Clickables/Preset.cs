@@ -1,0 +1,61 @@
+using IVSoftware.OnePage.Portable.Interface.Clickables.Events;
+using IVSoftware.OnePage.Portable.Interface.Mappable;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Enums;
+using IVSoftware.OnePage.Portable.Interface.Mappable.PCI;
+using IVSoftware.OnePage.Portable.Interface.NavSearchBar;
+using IVSoftware.OnePage.Portable.Interface.Views;
+using IVSoftware.OnePage.Portable.Interface.Views.Events;
+using IVSoftware.Portable.Xml.Linq;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Text;
+
+namespace IVSoftware.OnePage.Portable.Interface.Clickables
+{
+    [DualKeyLookupIgnore]
+    public enum ApplyCancel
+    {
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Checked)]
+        Apply,
+
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Unchecked)]
+        Cancel,
+    }
+
+    [DualKeyLookupIgnore]
+    [OnePageButtonAppearance(OnePageButtonAppearance.Link)]
+    public enum ApplyCancelLink
+    {
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Checked)]
+        Apply,
+
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Unchecked)]
+        Cancel,
+    }
+
+    [DualKeyLookupIgnore]
+    public enum SaveClose
+    {
+        Save,
+        Close,
+    }
+
+    [DualKeyLookupIgnore]
+    public enum AddEditDeleteMore
+    {
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Add)]
+        Add,
+
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Edit)]
+        Edit,
+
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Delete)]
+        Delete,
+
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.EllipsisHorizontal)]
+        More,
+    }
+
+}

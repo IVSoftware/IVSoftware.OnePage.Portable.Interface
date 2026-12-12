@@ -1,0 +1,158 @@
+[
+  {
+    "name": "Non Client Input Sink Window",
+    "id": "",
+    "type": "ControlType.Pane",
+    "bounds": "1650,536,540,48"
+  },
+  {
+    "name": "AppWindow Custom Title Bar",
+    "id": "",
+    "type": "ControlType.Pane",
+    "bounds": "1983,536,207,48"
+  },
+  {
+    "name": "Minimize",
+    "id": "Minimize",
+    "type": "ControlType.Button",
+    "bounds": "1983,536,69,48"
+  },
+  {
+    "name": "Maximize",
+    "id": "Maximize",
+    "type": "ControlType.Button",
+    "bounds": "2052,536,69,48"
+  },
+  {
+    "name": "Close",
+    "id": "Close",
+    "type": "ControlType.Button",
+    "bounds": "2121,536,69,48"
+  },
+  {
+    "name": "",
+    "id": "",
+    "type": "ControlType.Pane",
+    "bounds": "1650,536,540,1005"
+  },
+  {
+    "name": "",
+    "id": "",
+    "type": "ControlType.Pane",
+    "bounds": "1650,536,540,1005"
+  },
+  {
+    "name": "NavSearchBar Demo",
+    "id": "AppTitle",
+    "type": "ControlType.Text",
+    "bounds": "1674,548,205,24"
+  },
+  {
+    "name": "",
+    "id": "",
+    "type": "ControlType.Custom",
+    "bounds": "1650,536,540,1005"
+  },
+  {
+    "name": "",
+    "id": "",
+    "type": "ControlType.Custom",
+    "bounds": "1650,584,540,957"
+  },
+  {
+    "name": "",
+    "id": "",
+    "type": "ControlType.Custom",
+    "bounds": "1650,584,540,60"
+  },
+  {
+    "name": "",
+    "id": "",
+    "type": "ControlType.Button",
+    "bounds": "1650,584,60,60"
+  },
+  {
+    "name": "",
+    "id": "",
+    "type": "ControlType.Edit",
+    "bounds": "1710,584,360,60"
+  },
+  {
+    "name": "X",
+    "id": "",
+    "type": "ControlType.Button",
+    "bounds": "2070,584,60,60"
+  },
+  {
+    "name": "",
+    "id": "",
+    "type": "ControlType.Button",
+    "bounds": "2130,584,60,60"
+  },
+  {
+    "name": "",
+    "id": "",
+    "type": "ControlType.Pane",
+    "bounds": "1650,662,540,665"
+  },
+  {
+    "name": "OnePage logo: interlocking turquoise rings",
+    "id": "",
+    "type": "ControlType.Image",
+    "bounds": "1755,689,330,330"
+  },
+  {
+    "name": "NavSearchBar Demo",
+    "id": "",
+    "type": "ControlType.Text",
+    "bounds": "1745,1061,349,139"
+  },
+  {
+    "name": "OnePage · MAUI",
+    "id": "",
+    "type": "ControlType.Text",
+    "bounds": "1745,1227,349,32"
+  },
+  {
+    "name": "Configure",
+    "id": "",
+    "type": "ControlType.Button",
+    "bounds": "1698,1345,444,48"
+  },
+  {
+    "name": "IVSOFTWARE",
+    "id": "",
+    "type": "ControlType.Text",
+    "bounds": "1698,1411,444,22"
+  },
+  {
+    "name": "Filter, Menu",
+    "id": "",
+    "type": "ControlType.Text",
+    "bounds": "1650,1476,540,58"
+  },
+  {
+    "name": "",
+    "id": "",
+    "type": "ControlType.Custom",
+    "bounds": "1650,584,540,957"
+  },
+  {
+    "name": "Dismiss menu",
+    "id": "MenuDrawer.Dimmer",
+    "type": "ControlType.Group",
+    "bounds": "1650,584,540,957"
+  },
+  {
+    "name": "Menu",
+    "id": "MenuDrawer.Surface",
+    "type": "ControlType.Pane",
+    "bounds": "1650,584,432,957"
+  },
+  {
+    "name": "",
+    "id": "",
+    "type": "ControlType.Pane",
+    "bounds": "1668,602,396,921"
+  }
+]

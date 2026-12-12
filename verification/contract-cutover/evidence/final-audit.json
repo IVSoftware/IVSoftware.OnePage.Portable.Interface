@@ -1,0 +1,10 @@
+{
+  "machine": "ASTRALIS",
+  "preservedDeclarations": 108,
+  "inventoriedDeclarations": 108,
+  "projectsInspected": 50,
+  "missingInterfaceReferences": [],
+  "missingProjectPaths": [],
+  "cycles": [],
+  "failures": []
+}

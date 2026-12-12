@@ -1,0 +1,13 @@
+{
+  "machine": "ASTRALIS",
+  "verifiedUtc": "2026-12-10T16:17:51.1336615Z",
+  "processId": 39868,
+  "windowTitle": "NavSearchBar Demo",
+  "visible": true,
+  "responding": true,
+  "nativeChecks": 8,
+  "focusedTests": 5,
+  "configurationStatesObserved": 7,
+  "searchInputCleared": true,
+  "drawerDismissed": true
+}

@@ -1,0 +1,18 @@
+{
+  "processId": 39868,
+  "machine": "ASTRALIS",
+  "verifiedUtc": "2026-12-10T16:06:32.3997631Z",
+  "passed": true,
+  "checks": {
+    "Menu has native focus restrictions": true,
+    "Menu starts unfocused": true,
+    "Menu rejects explicit keyboard focus": true,
+    "Peer attachment does not report native creation": true,
+    "MAUI creation reaches event and portable override once": true,
+    "Same handler does not duplicate creation": true,
+    "MAUI recreation reaches retained portable override": true,
+    "Focus restrictions precede both creation events": true
+  },
+  "menuFocusState": "Unfocused",
+  "error": null
+}

@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="d1f49a73-7f11-42a9-93f2-a0bd4982d295" name="tgreg@ASTRALIS 2026-12-10 16:02:18.1742054" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-10T16:02:15.9883872Z" queuing="2026-12-10T16:02:15.9883872Z" start="2026-12-10T16:02:15.9883872Z" finish="2026-12-10T16:02:18.1806406Z" />
+  <TestSettings name="default" id="f81fa346-feef-4938-bee3-b0793086beec">
+    <Deployment runDeploymentRoot="tgreg_ASTRALIS_2026-12-10_16_02_18.1742054" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="64b93d26-c39b-46ad-90f3-606c1cf18e0d" testId="1e2dedfb-d526-8643-b39b-089a21bdc787" testName="BothReadOnlyDirectionsObserveTheSameLiveProvider" computerName="ASTRALIS" duration="00:00:00.6435337" startTime="2026-12-10T16:02:16.8593209+00:00" endTime="2026-12-10T16:02:17.5478076+00:00" testType="13CDC9D9-DDB5-4fa4-A97D-D965CCFC6D4B" outcome="Passed" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" relativeResultsDirectory="64b93d26-c39b-46ad-90f3-606c1cf18e0d" />
+    <UnitTestResult executionId="f83c8e3f-d258-4f07-9f66-aa5b236396f7" testId="181cbafd-f5b7-89d4-bd66-9128e38e67a5" testName="MissingKeysHonorBothReadOnlyDictionaryContracts" computerName="ASTRALIS" duration="00:00:00.0066283" startTime="2026-12-10T16:02:17.5634997+00:00" endTime="2026-12-10T16:02:17.5717935+00:00" testType="13CDC9D9-DDB5-4fa4-A97D-D965CCFC6D4B" outcome="Passed" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" relativeResultsDirectory="f83c8e3f-d258-4f07-9f66-aa5b236396f7" />
+    <UnitTestResult executionId="0d18b1ef-2239-4e18-8816-8a93c17204f2" testId="1ea53814-342c-8aea-bf72-1fdab3a5f0fc" testName="FrameworkSubstitutesTheBoundLookupBeforePopulation" computerName="ASTRALIS" duration="00:00:00.2806042" startTime="2026-12-10T16:02:17.5720421+00:00" endTime="2026-12-10T16:02:17.8528306+00:00" testType="13CDC9D9-DDB5-4fa4-A97D-D965CCFC6D4B" outcome="Passed" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" relativeResultsDirectory="0d18b1ef-2239-4e18-8816-8a93c17204f2" />
+    <UnitTestResult executionId="6f803590-59c4-43bd-8b2c-b44a882621b6" testId="15b9c86e-bb33-853f-95fa-7cc838a2f8a8" testName="PciContractRetainsOneProviderPerPropertyInTheOriginalDictionary" computerName="ASTRALIS" duration="00:00:00.2747200" startTime="2026-12-10T16:02:17.8531301+00:00" endTime="2026-12-10T16:02:18.1281601+00:00" testType="13CDC9D9-DDB5-4fa4-A97D-D965CCFC6D4B" outcome="Passed" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" relativeResultsDirectory="6f803590-59c4-43bd-8b2c-b44a882621b6" />
+    <UnitTestResult executionId="bab50167-078e-4049-8ee1-e082130c8d1f" testId="125f435c-0879-8b11-975e-06b6973bf559" testName="CanonicalDrawerAndPeerContractsExposeTheirInterfaceTypes" computerName="ASTRALIS" duration="00:00:00.0008586" startTime="2026-12-10T16:02:18.1283966+00:00" endTime="2026-12-10T16:02:18.1340025+00:00" testType="13CDC9D9-DDB5-4fa4-A97D-D965CCFC6D4B" outcome="Passed" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" relativeResultsDirectory="bab50167-078e-4049-8ee1-e082130c8d1f" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="BothReadOnlyDirectionsObserveTheSameLiveProvider" storage="d:\codex\ivsoftware\onepage (prisma)\ivsoftware.onepage.portable.interface\verification\contract-cutover\bin\debug\net10.0\contractcutover.checks.dll" id="1e2dedfb-d526-8643-b39b-089a21bdc787">
+      <Execution id="64b93d26-c39b-46ad-90f3-606c1cf18e0d" />
+      <TestMethod codeBase="D:\Codex\IVSoftware\OnePage (Prisma)\IVSoftware.OnePage.Portable.Interface\verification\contract-cutover\bin\Debug\net10.0\ContractCutover.Checks.dll" adapterTypeName="executor://MSTestExtension/4.0.2" className="ContractCutover.Checks.ContractCutoverTests" name="BothReadOnlyDirectionsObserveTheSameLiveProvider" />
+    </UnitTest>
+    <UnitTest name="MissingKeysHonorBothReadOnlyDictionaryContracts" storage="d:\codex\ivsoftware\onepage (prisma)\ivsoftware.onepage.portable.interface\verification\contract-cutover\bin\debug\net10.0\contractcutover.checks.dll" id="181cbafd-f5b7-89d4-bd66-9128e38e67a5">
+      <Execution id="f83c8e3f-d258-4f07-9f66-aa5b236396f7" />
+      <TestMethod codeBase="D:\Codex\IVSoftware\OnePage (Prisma)\IVSoftware.OnePage.Portable.Interface\verification\contract-cutover\bin\Debug\net10.0\ContractCutover.Checks.dll" adapterTypeName="executor://MSTestExtension/4.0.2" className="ContractCutover.Checks.ContractCutoverTests" name="MissingKeysHonorBothReadOnlyDictionaryContracts" />
+    </UnitTest>
+    <UnitTest name="FrameworkSubstitutesTheBoundLookupBeforePopulation" storage="d:\codex\ivsoftware\onepage (prisma)\ivsoftware.onepage.portable.interface\verification\contract-cutover\bin\debug\net10.0\contractcutover.checks.dll" id="1ea53814-342c-8aea-bf72-1fdab3a5f0fc">
+      <Execution id="0d18b1ef-2239-4e18-8816-8a93c17204f2" />
+      <TestMethod codeBase="D:\Codex\IVSoftware\OnePage (Prisma)\IVSoftware.OnePage.Portable.Interface\verification\contract-cutover\bin\Debug\net10.0\ContractCutover.Checks.dll" adapterTypeName="executor://MSTestExtension/4.0.2" className="ContractCutover.Checks.ContractCutoverTests" name="FrameworkSubstitutesTheBoundLookupBeforePopulation" />
+    </UnitTest>
+    <UnitTest name="PciContractRetainsOneProviderPerPropertyInTheOriginalDictionary" storage="d:\codex\ivsoftware\onepage (prisma)\ivsoftware.onepage.portable.interface\verification\contract-cutover\bin\debug\net10.0\contractcutover.checks.dll" id="15b9c86e-bb33-853f-95fa-7cc838a2f8a8">
+      <Execution id="6f803590-59c4-43bd-8b2c-b44a882621b6" />
+      <TestMethod codeBase="D:\Codex\IVSoftware\OnePage (Prisma)\IVSoftware.OnePage.Portable.Interface\verification\contract-cutover\bin\Debug\net10.0\ContractCutover.Checks.dll" adapterTypeName="executor://MSTestExtension/4.0.2" className="ContractCutover.Checks.ContractCutoverTests" name="PciContractRetainsOneProviderPerPropertyInTheOriginalDictionary" />
+    </UnitTest>
+    <UnitTest name="CanonicalDrawerAndPeerContractsExposeTheirInterfaceTypes" storage="d:\codex\ivsoftware\onepage (prisma)\ivsoftware.onepage.portable.interface\verification\contract-cutover\bin\debug\net10.0\contractcutover.checks.dll" id="125f435c-0879-8b11-975e-06b6973bf559">
+      <Execution id="bab50167-078e-4049-8ee1-e082130c8d1f" />
+      <TestMethod codeBase="D:\Codex\IVSoftware\OnePage (Prisma)\IVSoftware.OnePage.Portable.Interface\verification\contract-cutover\bin\Debug\net10.0\ContractCutover.Checks.dll" adapterTypeName="executor://MSTestExtension/4.0.2" className="ContractCutover.Checks.ContractCutoverTests" name="CanonicalDrawerAndPeerContractsExposeTheirInterfaceTypes" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="1e2dedfb-d526-8643-b39b-089a21bdc787" executionId="64b93d26-c39b-46ad-90f3-606c1cf18e0d" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" />
+    <TestEntry testId="181cbafd-f5b7-89d4-bd66-9128e38e67a5" executionId="f83c8e3f-d258-4f07-9f66-aa5b236396f7" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" />
+    <TestEntry testId="1ea53814-342c-8aea-bf72-1fdab3a5f0fc" executionId="0d18b1ef-2239-4e18-8816-8a93c17204f2" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" />
+    <TestEntry testId="15b9c86e-bb33-853f-95fa-7cc838a2f8a8" executionId="6f803590-59c4-43bd-8b2c-b44a882621b6" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" />
+    <TestEntry testId="125f435c-0879-8b11-975e-06b6973bf559" executionId="bab50167-078e-4049-8ee1-e082130c8d1f" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8C84FA94-04C1-424b-9868-57A2D4851A1D" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="5" executed="5" passed="5" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+  </ResultSummary>
+</TestRun>

@@ -1,0 +1,758 @@
+[
+  {
+    "name": "IOnePagePortableContext",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Interface.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Interface.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "IOnePagePlatformContext",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Interface.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Interface.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "IOnePageTypeExchangeAbstraction",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Interface.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Interface.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "IOnePageConfigurable",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Interface.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Interface.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "IOnePageUnary",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\IOnePageUnary.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\IOnePageUnary.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePageMappableId",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\OPMappableImpl.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\OnePageMappableId.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "AgentGuidance",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Attributes\\AgentAttribute.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Attributes\\AgentAttribute.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "AgentAttribute",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Attributes\\AgentAttribute.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Attributes\\AgentAttribute.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePageAttribute",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Attributes\\OnePageAttribute.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Attributes\\OnePageAttribute.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePageAttribute",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Attributes\\OnePageAttribute.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Attributes\\OnePageAttribute.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePageButtonStyle",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Attributes\\OnePageButtonStyleAttribute.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Attributes\\OnePageButtonStyleAttribute.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePageButtonStyleAttribute",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Attributes\\OnePageButtonStyleAttribute.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Attributes\\OnePageButtonStyleAttribute.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePageCanonicalAttribute",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Attributes\\OnePageCanonicalAttribute.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Attributes\\OnePageCanonicalAttribute.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "Usage",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Attributes\\OnePageConstraintAttribute.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Attributes\\OnePageConstraintAttribute.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePageConstraintAttribute",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Attributes\\OnePageConstraintAttribute.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Attributes\\OnePageConstraintAttribute.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePageDiscoveryHintAttribute",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Attributes\\OnePageDiscoveryHintAttribute.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Attributes\\OnePageDiscoveryHintAttribute.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePageGlyphAttribute",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Attributes\\OnePageGlyphAttribute.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Attributes\\OnePageGlyphAttribute.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePageGlyphAttribute",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Attributes\\OnePageGlyphAttribute.Generic.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Attributes\\OnePageGlyphAttribute.Generic.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePageGuidanceAttribute",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Attributes\\OnePageGuidanceAttribute.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Attributes\\OnePageGuidanceAttribute.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePageSnippetGuidanceAttribute",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Attributes\\OnePageGuidanceAttribute.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Attributes\\OnePageGuidanceAttribute.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePageIgnoreAttribute",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Attributes\\OnePageIgnoreAttribute.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Attributes\\OnePageIgnoreAttribute.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePageImmutableAttribute",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Attributes\\OnePageImmutableAttribute.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Attributes\\OnePageImmutableAttribute.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePagePresetAttribute",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Attributes\\OnePagePresetAttribute.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Attributes\\OnePagePresetAttribute.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePagePresetAttribute",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Attributes\\OnePagePresetAttribute.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Attributes\\OnePagePresetAttribute.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePageTypeExchangeAbstractionAttribute",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Attributes\\OnePageTypeExchangeAbstractionAttribute.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Attributes\\OnePageTypeExchangeAbstractionAttribute.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePageTypesAttribute",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Attributes\\OnePageTypesAttribute.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Attributes\\OnePageTypesAttribute.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "FrameworkState",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Enums\\FrameworkState.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Enums\\FrameworkState.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "MappableEventType",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Enums\\MappableEventType.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Enums\\MappableEventType.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePageReserved",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Enums\\OnePageReserved.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Enums\\OnePageReserved.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "StdOnePageXElementName",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Enums\\StdEnums.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Enums\\StdEnums.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "StdOnePageXAttributeName",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Enums\\StdEnums.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Enums\\StdEnums.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "StdOnePageIcons",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Enums\\StdOnePageIcons.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Enums\\StdOnePageIcons.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "StdOPModalResult",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Enums\\StdOPModalResult.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Enums\\StdOPModalResult.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "ConfigurationChangedEventArgs",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Events\\ConfigurationChangedEventArgs.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Events\\ConfigurationChangedEventArgs.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "PortablePropertyChangedEventArgs",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Events\\PropertyChangedEventArgs.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Events\\PropertyChangedEventArgs.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "PlatformPropertyChangedEventArgs",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Events\\PropertyChangedEventArgs.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Events\\PropertyChangedEventArgs.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "Provenance",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\PCI\\PCIAuthorityDictionary.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\PCI\\Provenance.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "StdProvenanceDictionaryValue",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\PCI\\PCIAuthorityDictionary.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\PCI\\Provenance.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "EUDContractPolicy",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Mappable\\IVSoftware.OnePage.Portable.Mappable\\Policies\\EUDContractPolicy.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Mappable\\Policies\\EUDContractPolicy.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "Empty",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Blank.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Blank.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "Blank",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Blank.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Blank.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "Blank1x",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Blank.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Blank.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "Blank2x",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Blank.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Blank.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "Blank3x",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Blank.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Blank.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "ClickableStackOrientation",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Enums.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Enums.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "CommandBarStackDesignTimeStyle",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Enums.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Enums.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "ModalStackDesignTimeStyle",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Enums.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Enums.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "GlyphLiteral",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Enums.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Enums.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "IOnePageClickable",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Interface.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Interface.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "IOnePageButton",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Interface.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Interface.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "IOnePageClickableSink",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Interface.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Interface.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "IOnePageClickableStack",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Interface.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Interface.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "ItemClickedCommandContext",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\ItemClickedCommandContext.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\ItemClickedCommandContext.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OPButtonId",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\OPButtonImpl.OP.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\OPButtonId.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OPClickableId",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\OPClickableImpl.OP.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\OPClickableId.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OPClickableStackId",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\OPClickableStackImpl.OP.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\OPClickableStackId.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OPPoint",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\PointerContracts.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\PointerContracts.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePagePointerButton",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\PointerContracts.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\PointerContracts.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePagePointerDirection",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\PointerContracts.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\PointerContracts.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePagePointerEdge",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\PointerContracts.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\PointerContracts.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "ApplyCancel",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Preset.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Preset.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "ApplyCancelLink",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Preset.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Preset.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "SaveClose",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Preset.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Preset.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "AddEditDeleteMore",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Preset.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Preset.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "ClickableEventArgs",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Events\\ClickableEventArgs.Awaiter.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Events\\ClickableEventArgs.Awaiter.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "ClickableEventType",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Events\\ClickableEventArgs.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Events\\ClickableEventArgs.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePageModifier",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Events\\ClickableEventArgs.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Events\\ClickableEventArgs.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "ClickableEventArgs",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Events\\ClickableEventArgs.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Events\\ClickableEventArgs.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "ModifiersRequestEventArgs",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Events\\ModifiersRequestEventArgs.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Events\\ModifiersRequestEventArgs.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "MouseButtonsRequestEventArgs",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Events\\MouseButtonsRequestEventArgs.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Events\\MouseButtonsRequestEventArgs.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePagePanEventArgs",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Events\\OnePagePanEventArgs.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Events\\OnePagePanEventArgs.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePagePointerEventArgs",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Clickables\\IVSoftware.OnePage.Portable.Clickables\\Events\\OnePagePointerEventArgs.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\Events\\OnePagePointerEventArgs.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "MenuDrawerEdgePreset",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Views\\IVSoftware.OnePage.Portable.Views\\Enums.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Views\\Enums.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "MenuDrawerLeft",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Views\\IVSoftware.OnePage.Portable.Views\\Enums.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Views\\Enums.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "MenuDrawerTop",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Views\\IVSoftware.OnePage.Portable.Views\\Enums.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Views\\Enums.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "MenuDrawerRight",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Views\\IVSoftware.OnePage.Portable.Views\\Enums.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Views\\Enums.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "MenuDrawerBottom",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Views\\IVSoftware.OnePage.Portable.Views\\Enums.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Views\\Enums.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "IOnePageD2PView",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Views\\IVSoftware.OnePage.Portable.Views\\Interface.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Views\\Interface.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "IOnePageStatusBar",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Views\\IVSoftware.OnePage.Portable.Views\\Interface.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Views\\Interface.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "IOnePageLabel",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Views\\IVSoftware.OnePage.Portable.Views\\Interface.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Views\\Interface.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "IOnePageMenuDrawer",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Views\\IVSoftware.OnePage.Portable.Views\\Interface.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Views\\Interface.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OPD2PViewId",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Views\\IVSoftware.OnePage.Portable.Views\\OPD2PViewImpl.OP.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Views\\OPD2PViewId.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OPLabelId",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Views\\IVSoftware.OnePage.Portable.Views\\OPLabelImpl.OP.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Views\\OPLabelId.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OPMenuDrawerId",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Views\\IVSoftware.OnePage.Portable.Views\\OPMenuDrawerImpl.OP.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Views\\OPMenuDrawerId.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OPStatusBarId",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Views\\IVSoftware.OnePage.Portable.Views\\OPStatusBarImpl.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Views\\OPStatusBarId.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OPViewId",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Views\\IVSoftware.OnePage.Portable.Views\\OPViewImpl.OP.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Views\\OPViewId.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OnePageMenuDrawerEdgeAttribute",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Views\\IVSoftware.OnePage.Portable.Views\\Attributes\\OnePageMenuDrawerEdgeAttribute.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Views\\Attributes\\OnePageMenuDrawerEdgeAttribute.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "TextChangedEventArgs",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Views\\IVSoftware.OnePage.Portable.Views\\Events\\TextChangedEventArgs.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Views\\Events\\TextChangedEventArgs.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "IOnePageDeck",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Deck\\IVSoftware.OnePage.Portable.Deck\\Interface.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Deck\\Interface.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "IOnePageDeckHost",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Deck\\IVSoftware.OnePage.Portable.Deck\\Interface.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Deck\\Interface.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "IOnePageMenuDrawer",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Deck\\IVSoftware.OnePage.Portable.Deck\\Interface.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Deck\\Legacy\\Interface.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OPMenuDrawerId",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Deck\\IVSoftware.OnePage.Portable.Deck\\MenuDrawerImpl.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Deck\\Legacy\\Root\\OPMenuDrawerId.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "IOnePageMenuDrawer",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Deck\\IVSoftware.OnePage.Portable.Deck\\MenuDrawerImpl.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Deck\\Legacy\\Root\\OPMenuDrawerId.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OPDeckHostId",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Deck\\IVSoftware.OnePage.Portable.Deck\\OPDeckHostImpl.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Deck\\OPDeckHostId.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "IOPDeckHost",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Deck\\IVSoftware.OnePage.Portable.Deck\\OPDeckHostImpl.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Deck\\OPDeckHostId.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OPDeckId",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Deck\\IVSoftware.OnePage.Portable.Deck\\OPDeckImpl.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Deck\\OPDeckId.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OPMenuDrawerId",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Deck\\IVSoftware.OnePage.Portable.Deck\\OPMenuDrawerImpl.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Deck\\Legacy\\Root\\OPMenuDrawerId.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "NavSearchConfigFlag",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.NavSearchBar\\IVSoftware.OnePage.Portable.NavSearchBar\\Enums.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\NavSearchBar\\Enums.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "NavSearchConfig",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.NavSearchBar\\IVSoftware.OnePage.Portable.NavSearchBar\\Enums.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\NavSearchBar\\Enums.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "NSBComponent",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.NavSearchBar\\IVSoftware.OnePage.Portable.NavSearchBar\\Enums.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\NavSearchBar\\Enums.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "IOnePageNavSearchBar",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.NavSearchBar\\IVSoftware.OnePage.Portable.NavSearchBar\\Interface.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\NavSearchBar\\Interface.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "IOnePageNavSearchBarPortableContext",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.NavSearchBar\\IVSoftware.OnePage.Portable.NavSearchBar\\Interface.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\NavSearchBar\\Interface.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "IOnePageSearchTextEntry",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.NavSearchBar\\IVSoftware.OnePage.Portable.NavSearchBar\\Interface.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\NavSearchBar\\Interface.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OPNavSearchBarId",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.NavSearchBar\\IVSoftware.OnePage.Portable.NavSearchBar\\OPNavSearchBarImpl.OP.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\NavSearchBar\\OPNavSearchBarId.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "OPSearchTextEntryId",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.NavSearchBar\\IVSoftware.OnePage.Portable.NavSearchBar\\OPSearchTextEntryImpl.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\NavSearchBar\\OPSearchTextEntryId.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "IOnePageButtonTEA",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Clickables\\IVSoftware.OnePage.Maui.Clickables\\Interface.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Clickables\\TypeExchangeInterfaces.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "IOnePageStatusBarTEA",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Views\\IVSoftware.OnePage.Maui.Views\\Interface.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Views\\TypeExchangeInterfaces.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  },
+  {
+    "name": "IOnePageLabelTEA",
+    "source": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Views\\IVSoftware.OnePage.Maui.Views\\Interface.cs",
+    "destination": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\IVSoftware.OnePage.Portable.Interface\\Views\\TypeExchangeInterfaces.cs",
+    "preservedWithApprovedSignatureExceptions": true,
+    "finalPreservationPassed": true
+  }
+]

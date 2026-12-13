@@ -19,7 +19,7 @@
     <PackageProjectUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Interface.git</PackageProjectUrl>
     <BaseVersion>1.0.0</BaseVersion>
     <VersionPrefix>$(BaseVersion)</VersionPrefix>
-    <VersionSuffix>beta.1</VersionSuffix>
+    <VersionSuffix>beta.2</VersionSuffix>
     <AssemblyVersion>$(BaseVersion).0</AssemblyVersion>
     <FileVersion>$(AssemblyVersion)</FileVersion>
     <IsPackable>true</IsPackable>
@@ -31,7 +31,7 @@
     <PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-    <PackageReleaseNotes>1.0.0-beta.1: Adds OnePageShieldOpacityAttribute to declare shield opacity, clamped to [0, 1], with NaN treated as fully opaque. Beta releases in the 1.0.0-beta.N series do not provide a stable API guarantee. Public contracts may change between beta releases; review release notes when upgrading.</PackageReleaseNotes>
+    <PackageReleaseNotes>1.0.0-beta.2: Restores OnePageAttribute and OnePageAttribute&lt;T&gt; to IVSoftware.OnePage.Portable.Interface.Mappable.Attributes, preserving the original type identities required by existing Mappable consumers. Retains OnePageShieldOpacityAttribute, including [0, 1] clamping and fully opaque NaN handling. Beta releases do not provide a stable API guarantee.</PackageReleaseNotes>
     <DebugType>embedded</DebugType>
   </PropertyGroup>
 

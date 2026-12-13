@@ -1,0 +1,32 @@
+{
+  "machine": "ASTRALIS",
+  "verifiedUtc": "2026-12-13T18:57:34.5057811Z",
+  "package": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\verification\\interface-beta2-20261213\\package\\IVSoftware.OnePage.Portable.Interface.1.0.0-beta.2.nupkg",
+  "version": "1.0.0-beta.2",
+  "releaseNotes": "1.0.0-beta.2: Restores OnePageAttribute and OnePageAttribute<T> to IVSoftware.OnePage.Portable.Interface.Mappable.Attributes, preserving the original type identities required by existing Mappable consumers. Retains OnePageShieldOpacityAttribute, including [0, 1] clamping and fully opaque NaN handling. Beta releases do not provide a stable API guarantee.",
+  "packageSha256": "761A793ECF1568428BFC0D00F2C1AE9B1AFF5FB0ADC69D22A673344DE58F3894",
+  "packagedDllSha256": "134BF416ADE22A3404B16E677B1FF080B790BBE2E68F63ADAD00838BF1300FBE",
+  "assemblyIdentity": "IVSoftware.OnePage.Portable.Interface, Version=1.0.0.0, Culture=neutral, PublicKeyToken=becf53b24b0b41eb",
+  "publicKeyToken": "becf53b24b0b41eb",
+  "originalTypeNames": [
+    "IVSoftware.OnePage.Portable.Interface.Mappable.Attributes.OnePageAttribute",
+    "IVSoftware.OnePage.Portable.Interface.Mappable.Attributes.OnePageAttribute`1"
+  ],
+  "checks": {
+    "Original non-generic type exists": true,
+    "Original generic type exists": true,
+    "Moved root non-generic type absent": true,
+    "Moved root generic type absent": true,
+    "Generic attribute retains original base identity": true,
+    "Shield opacity attribute retained with original base identity": true,
+    "Expected Release public-key token": true,
+    "Packaged README identifies beta.2": true,
+    "Packaged DLL matches fresh Release output": true,
+    "Original attribute source unchanged": true,
+    "Published Mappable beta.3 Type overload executes": true,
+    "Published Mappable beta.3 Enum overload executes": true
+  },
+  "runtimeError": null,
+  "passed": true,
+  "publication": "Not published; no upload or feed installation performed."
+}

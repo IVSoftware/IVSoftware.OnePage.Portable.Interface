@@ -24,15 +24,21 @@ implementations and platform presentations.
 
 Package ID: `IVSoftware.OnePage.Portable.Interface`
 
-Version: `1.0.0-beta.1`
+Version: `1.0.0-beta.2`
 
 Targets .NET Standard 2.0.
 
 ## Installation
 
 ```shell
-dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-beta.1
+dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-beta.2
 ```
+
+## Release notes
+
+`1.0.0-beta.2` restores `OnePageAttribute` and `OnePageAttribute<T>` to
+`IVSoftware.OnePage.Portable.Interface.Mappable.Attributes`, preserving compatibility
+with existing Mappable consumers. It retains `OnePageShieldOpacityAttribute`.
 
 ## Beta status
 

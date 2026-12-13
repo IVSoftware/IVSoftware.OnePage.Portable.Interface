@@ -19,7 +19,7 @@
     <PackageProjectUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Interface.git</PackageProjectUrl>
     <BaseVersion>1.0.0</BaseVersion>
     <VersionPrefix>$(BaseVersion)</VersionPrefix>
-    <VersionSuffix>beta.0</VersionSuffix>
+    <VersionSuffix>beta.1</VersionSuffix>
     <AssemblyVersion>$(BaseVersion).0</AssemblyVersion>
     <FileVersion>$(AssemblyVersion)</FileVersion>
     <IsPackable>true</IsPackable>
@@ -31,7 +31,7 @@
     <PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-    <PackageReleaseNotes>Initial 1.0.0-beta.0 release of portable OnePage contracts, supporting attributes, and enums. Targets .NET Standard 2.0. Beta releases in the 1.0.0-beta.N series do not provide a stable API guarantee. Public contracts may change between beta releases; review release notes when upgrading.</PackageReleaseNotes>
+    <PackageReleaseNotes>1.0.0-beta.1: Adds OnePageShieldOpacityAttribute to declare shield opacity, clamped to [0, 1], with NaN treated as fully opaque. Beta releases in the 1.0.0-beta.N series do not provide a stable API guarantee. Public contracts may change between beta releases; review release notes when upgrading.</PackageReleaseNotes>
     <DebugType>embedded</DebugType>
   </PropertyGroup>
 

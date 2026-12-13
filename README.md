@@ -1,3 +1,22 @@
+> [!WARNING]
+> ```text
+>             VERSION 1.0.0 — BETA
+>        MORE BETA VERSIONS ARE COMING
+>
+> ALL METHODS AND PROPERTIES IN THIS PACKAGE --
+>        EVEN THOSE BASED ON REAL CODE --
+>           ARE ENTIRELY FICTIONAL.
+>
+>    REFERENCES TO PUBLISHED NUGET BUNDLES
+>        IN THE REAL IVS ECOSYSTEM ARE
+>            IMPERSONATED...POORLY.
+>
+>       THE FOLLOWING CODEBASE CONTAINS
+>  COARSE WORKING ASSUMPTIONS AND DUE TO ITS BETA
+>       NATURE IT SHOULD NOT BE ADOPTED
+>                  BY ANYONE.
+> ```
+
 # IVSoftware.OnePage.Portable.Interface
 
 Portable OnePage contracts, supporting attributes, and enums shared by OnePage
@@ -5,14 +24,14 @@ implementations and platform presentations.
 
 Package ID: `IVSoftware.OnePage.Portable.Interface`
 
-Version: `1.0.0-beta.0`
+Version: `1.0.0-beta.1`
 
 Targets .NET Standard 2.0.
 
 ## Installation
 
 ```shell
-dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-beta.0
+dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-beta.1
 ```
 
 ## Beta status

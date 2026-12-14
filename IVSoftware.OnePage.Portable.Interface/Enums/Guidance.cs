@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Text;
 
-namespace IVSoftware.OnePage.Portable.Interface
+namespace IVSoftware.OnePage.Portable.Interface.Enums
 {
     public enum Guidance
     {

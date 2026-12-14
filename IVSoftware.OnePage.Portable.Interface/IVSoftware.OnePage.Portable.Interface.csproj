@@ -19,7 +19,7 @@
     <PackageProjectUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Interface.git</PackageProjectUrl>
     <BaseVersion>1.0.0</BaseVersion>
     <VersionPrefix>$(BaseVersion)</VersionPrefix>
-    <VersionSuffix>beta.2</VersionSuffix>
+    <VersionSuffix>beta.3</VersionSuffix>
     <AssemblyVersion>$(BaseVersion).0</AssemblyVersion>
     <FileVersion>$(AssemblyVersion)</FileVersion>
     <IsPackable>true</IsPackable>
@@ -31,7 +31,7 @@
     <PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-    <PackageReleaseNotes>1.0.0-beta.2: Restores OnePageAttribute and OnePageAttribute&lt;T&gt; to IVSoftware.OnePage.Portable.Interface.Mappable.Attributes, preserving the original type identities required by existing Mappable consumers. Retains OnePageShieldOpacityAttribute, including [0, 1] clamping and fully opaque NaN handling. Beta releases do not provide a stable API guarantee.</PackageReleaseNotes>
+    <PackageReleaseNotes>1.0.0-beta.3: Introduces the reduced StdOnePageXAttributeName and StdOnePageXElementName vocabulary in IVSoftware.OnePage.Portable.Interface.Enums for NavSearchBar.Demo and ESP Prisma composition, including the reserved ophome default-view designation. Defers unused names behind #if false in their original declaration positions; implicit enum values preserve declaration-based sorting. Moves Guidance to IVSoftware.OnePage.Portable.Interface.Enums; source consumers of Guidance must review their imports when upgrading. Retains the existing Mappable.Enums definitions and beta.2 attributes; downstream consumer cutover is deferred. Beta releases do not provide a stable API guarantee.</PackageReleaseNotes>
     <DebugType>embedded</DebugType>
   </PropertyGroup>
 

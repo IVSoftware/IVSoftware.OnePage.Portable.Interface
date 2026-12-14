@@ -1,4 +1,5 @@
-﻿using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
+﻿using IVSoftware.OnePage.Portable.Interface.Enums;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;

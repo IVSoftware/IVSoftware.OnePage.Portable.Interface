@@ -1,0 +1,81 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace IVSoftware.OnePage.Portable.Interface.Enums
+{
+    /// <summary>
+    /// Canonical choices for names of XAttributes in OnePage
+    /// </summary>
+    public enum StdOnePageXAttributeName
+    {
+        // Declaration order controls attribute sorting, including deferred names.
+        type,
+
+        dualkeylookup,
+
+        /// <summary>
+        /// OnePage Mappable
+        /// </summary>
+        opm,
+
+        /// <summary>
+        /// OnePage Id
+        /// </summary>
+        opid,
+
+#if false // Deferred beyond NavSearchBar.Demo and the planned ophome startup designation.
+        /// <summary>
+        /// OnePage Collection Id
+        /// </summary>
+        opcid,
+
+        /// <summary>
+        /// Ad hoc XElement created for parameterless CTORs.
+        /// </summary>
+        placeholder,
+#endif
+
+        /// <summary>
+        /// IOnePageView instance (limit 1)
+        /// </summary>
+        opview,
+
+        /// <summary>
+        /// IOnePageClickable instance (limit 1)
+        /// </summary>
+        opclickable,
+
+        /// <summary>
+        /// IOnePageClickable instance (limit 1)
+        /// </summary>
+        opbutton,
+
+#if false // Deferred beyond NavSearchBar.Demo and the planned ophome startup designation.
+        /// <summary>
+        /// OnePageCollectionSource instance (limit 1)
+        /// </summary>
+        opcs,
+#endif
+
+        /// <summary>
+        /// OnePageClickableStack instance (limit 1)
+        /// </summary>
+        opstk,
+
+        /// <summary>
+        /// OnePageNavSearchBar instance (limit 1)
+        /// </summary>
+        opnsb,
+
+        /// <summary>
+        /// OnePageMenuDrawer instance (limit 1)
+        /// </summary>
+        opmd,
+
+        /// <summary>
+        /// The default view identity reserved for UseOnePage startup configuration.
+        /// </summary>
+        ophome,
+    }
+}

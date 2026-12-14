@@ -74,6 +74,16 @@ namespace IVSoftware.OnePage.Portable.Interface.Enums
         opmd,
 
         /// <summary>
+        /// OnePageDeckHost instance (limit 1)
+        /// </summary>
+        opdeckhost,
+
+        /// <summary>
+        /// OnePageDeck instance (limit 1)
+        /// </summary>
+        opdeck,
+
+        /// <summary>
         /// The default view identity reserved for UseOnePage startup configuration.
         /// </summary>
         ophome,

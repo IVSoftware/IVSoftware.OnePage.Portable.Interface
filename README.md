@@ -24,17 +24,33 @@ implementations and platform presentations.
 
 Package ID: `IVSoftware.OnePage.Portable.Interface`
 
-Version: `1.0.0-beta.3`
+Version: `1.0.0-beta.4`
 
 Targets .NET Standard 2.0.
 
 ## Installation
 
 ```shell
-dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-beta.3
+dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-beta.4
 ```
 
 ## Release notes
+
+### 1.0.0-beta.4
+
+`IOnePageConfigurable` exposes `Type? Configuration { get; set; }`, using the
+full name consistently with its `Configure` overloads and `ConfigurationChanged`
+event. Consumers implementing this interface must provide `Configuration` when
+upgrading; use that spelling for any interim `Config` property.
+
+Adds `opdeckhost` and `opdeck` to
+`IVSoftware.OnePage.Portable.Interface.Enums.StdOnePageXAttributeName`, before
+`ophome`. Retains the active `opm` and `opview` members. Both XML-name enums
+continue to use implicit values and declaration order for sorting; deferred
+members remain behind `#if false` in their original positions.
+
+The existing `Mappable.Enums` definitions remain available. Downstream consumers
+have not been cut over, and this contract release does not change startup behavior.
 
 ### 1.0.0-beta.3
 

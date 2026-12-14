@@ -19,7 +19,7 @@
     <PackageProjectUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Interface.git</PackageProjectUrl>
     <BaseVersion>1.0.0</BaseVersion>
     <VersionPrefix>$(BaseVersion)</VersionPrefix>
-    <VersionSuffix>beta.3</VersionSuffix>
+    <VersionSuffix>beta.4</VersionSuffix>
     <AssemblyVersion>$(BaseVersion).0</AssemblyVersion>
     <FileVersion>$(AssemblyVersion)</FileVersion>
     <IsPackable>true</IsPackable>
@@ -31,7 +31,7 @@
     <PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-    <PackageReleaseNotes>1.0.0-beta.3: Introduces the reduced StdOnePageXAttributeName and StdOnePageXElementName vocabulary in IVSoftware.OnePage.Portable.Interface.Enums for NavSearchBar.Demo and ESP Prisma composition, including the reserved ophome default-view designation. Defers unused names behind #if false in their original declaration positions; implicit enum values preserve declaration-based sorting. Moves Guidance to IVSoftware.OnePage.Portable.Interface.Enums; source consumers of Guidance must review their imports when upgrading. Retains the existing Mappable.Enums definitions and beta.2 attributes; downstream consumer cutover is deferred. Beta releases do not provide a stable API guarantee.</PackageReleaseNotes>
+    <PackageReleaseNotes>1.0.0-beta.4: Names the IOnePageConfigurable property Configuration (Type?), consistent with Configure overloads and ConfigurationChanged. Adds opdeckhost and opdeck to the canonical attribute vocabulary. Retains opm, opview, and the reserved ophome designation, with implicit enum values and declaration-based sorting. Existing Mappable.Enums definitions remain available; downstream consumer cutover is deferred. Consumers implementing IOnePageConfigurable must provide Configuration when upgrading. Beta releases do not provide a stable API guarantee.</PackageReleaseNotes>
     <DebugType>embedded</DebugType>
   </PropertyGroup>
 

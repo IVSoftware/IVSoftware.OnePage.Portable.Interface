@@ -84,10 +84,48 @@ Visual Studio's personal snippet locations follow the
 
 ### 1.0.0-beta.5
 
+Renames `[OnePageTemplate<T>]` to `[OnePageType<T>]` in
+`IVSoftware.OnePage.Portable.Interface.Mappable.Attributes`. Its `Type` property
+replaces `Template` and identifies the declared type or contract for discovery.
+Update annotations and attribute readers when upgrading. Import
+`Mappable.Attributes` for the renamed attribute; `Views.Attributes` still owns
+the view-specific attributes. The non-generic `Type` property is now nullable
+because a string declaration retains `Name` without resolving it to a `Type`.
+
+`OnePageType` and `OnePageTypes` declare that the specified type(s) or contracts
+are required on the identity's XOP. Plural entries are cumulative requirements,
+not ordered alternatives. `OnePageTypes` remains available as metadata; its
+resolution is deferred pending the Prisma unilateral-contract TEA design.
+
+Both attributes support enum declarations, enum fields, and interfaces.
+`[OnePageType<IKnownContract>]` supplies a compile-time `Type`.
+`[OnePageType("Expected.Runtime.Type")]` supplies a unilateral `Name` and leaves
+`Type` null: the declaration predicts a runtime collaborator without referencing
+its type at compile time. `OnePageTypes("TypeA", "TypeB")` retains both required
+names. Name lookup, type loading, and XOP realization remain separate from these
+metadata declarations.
+
+`OnePageType` permits one annotation per declaration (`AllowMultiple = false`).
+`OnePageTypes` permits multiple annotations (`AllowMultiple = true`), so typed
+requirements and unilateral names can be combined. All declared requirements
+are cumulative; repeated annotations do not introduce alternatives or priority.
+
+```csharp
+[OnePageTypes(typeof(IKnownContract))]
+[OnePageTypes("Expected.Runtime.Collaborator")]
+public interface IUnilateralContract { }
+```
+
 Adds the public `OnePageDefaultAttribute` marker in
 `IVSoftware.OnePage.Portable.Interface.Mappable.Attributes`. It derives from
 `OnePageAttribute` and makes default intent available to metadata consumers.
 The class has no additional members or usage restrictions.
+
+Adds `[OnePageBootstrap]` in the same namespace: the marked view must have its
+platform handler before leaving the splash screen. This readiness requirement
+is independent of `[OnePageDefault]`, which identifies the default selection.
+The attribute supplies metadata only; host-side handler preparation and splash
+release gating are not implemented by this change.
 
 `type.GetOnePageDefault()` in `Interface.Mappable.OnePageContractExtensions`
 returns the marked enum value as `Enum?`, or `null` when none is marked. For example:

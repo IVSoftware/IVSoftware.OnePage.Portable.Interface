@@ -1,37 +1,47 @@
-using IVSoftware.OnePage.Portable.Interface.Clickables;
-using IVSoftware.OnePage.Portable.Interface.Clickables.Events;
-using IVSoftware.OnePage.Portable.Interface.Mappable;
-using IVSoftware.OnePage.Portable.Interface.Mappable.PCI;
-using IVSoftware.OnePage.Portable.Interface.NavSearchBar;
-using IVSoftware.OnePage.Portable.Interface.Views;
-using IVSoftware.OnePage.Portable.Interface.Views.Events;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
 {
     /// <summary>
-    /// Declares a discovery anchor or ordered type alternatives for a OnePage identity.
+    /// Declares types or contracts required on the OnePage identity's XOP.
     /// </summary>
     /// <remarks>
-    /// A single Type participates in conventional anchor weighting. Multiple Types or
-    /// an ordered list of names propose the first eligible candidate for each role.
-    /// Names let a portable declaration refer to types that may be absent in the current host.
-    /// PreviewType can replace a proposal or supply one for an unresolved role.
+    /// Every declared type is required; entries are not ordered alternatives.
+    /// Multiple annotations combine typed and unilateral requirements on the same declaration.
+    /// Names express unilateral contracts without compile-time type references.
+    /// Plural resolution is deferred pending the Prisma unilateral-contract TEA design.
     /// </remarks>
-    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = false)]
+    [AttributeUsage(AttributeTargets.Enum | AttributeTargets.Field | AttributeTargets.Interface, Inherited = false, AllowMultiple = true)]
     public class OnePageTypesAttribute : OnePageAttribute
     {
+        /// <summary>
+        /// Declares all compile-time types or contracts required on the XOP.
+        /// </summary>
         public OnePageTypesAttribute(Type type, params Type[] types)
         {
+            // Snapshot every requirement so callers cannot alter the declaration.
             Types = Array.AsReadOnly(new[] { type }.Concat(types).ToArray());
         }
 
-        public OnePageTypesAttribute(string name, params string[] fallbackNames)
+        /// <summary>
+        /// Declares all required runtime types by name without compile-time references.
+        /// </summary>
+        public OnePageTypesAttribute(string name, params string[] names)
         {
-            Names = Array.AsReadOnly(new[] { name }.Concat(fallbackNames).ToArray());
+            // Retain all names without resolving or loading their types.
+            Names = Array.AsReadOnly(new[] { name }.Concat(names).ToArray());
         }
 
+        /// <summary>
+        /// Gets the compile-time requirements, or an empty list for name-only declarations.
+        /// </summary>
         public IReadOnlyList<Type> Types { get; } = Array.Empty<Type>();
+
+        /// <summary>
+        /// Gets the unilateral type names, or an empty list for typed declarations.
+        /// </summary>
         public IReadOnlyList<string> Names { get; } = Array.Empty<string>();
     }
-
 }

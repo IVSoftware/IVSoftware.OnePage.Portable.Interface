@@ -82,6 +82,8 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable
 
         Type? Configuration { get; set; }
 
+        Enum? Preset { get; set; }
+
         event EventHandler<ConfigurationChangedEventArgs> ConfigurationChanged;
     }
 }

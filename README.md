@@ -24,14 +24,14 @@ implementations and platform presentations.
 
 Package ID: `IVSoftware.OnePage.Portable.Interface`
 
-Version: `1.0.0-beta.4`
+Version: `1.0.0-beta.5`
 
 Targets .NET Standard 2.0.
 
 ## Installation
 
 ```shell
-dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-beta.4
+dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-beta.5
 ```
 
 ## Install IVSoftware code snippets
@@ -44,7 +44,7 @@ or download packages. Snippets still ship with their owning packages.
 Run it from the restored Interface package directory in PowerShell 5.1 or newer;
 Developer PowerShell is optional. Locate the package folder with
 `dotnet nuget locals global-packages --list`, then open
-`ivsoftware.onepage.portable.interface/1.0.0-beta.4` beneath that location.
+`ivsoftware.onepage.portable.interface/1.0.0-beta.5` beneath that location.
 
 ```powershell
 # Preview all detected Visual Studio destinations; no files are changed.
@@ -81,6 +81,27 @@ Visual Studio's personal snippet locations follow the
 [Microsoft snippet guide](https://learn.microsoft.com/en-us/visualstudio/ide/walkthrough-creating-a-code-snippet).
 
 ## Release notes
+
+### 1.0.0-beta.5
+
+Adds the public `OnePageDefaultAttribute` marker in
+`IVSoftware.OnePage.Portable.Interface.Mappable.Attributes`. It derives from
+`OnePageAttribute` and makes default intent available to metadata consumers.
+The class has no additional members or usage restrictions.
+
+`type.GetOnePageDefault()` in `Interface.Mappable.OnePageContractExtensions`
+returns the marked enum value as `Enum?`, or `null` when none is marked. For example:
+
+```csharp
+Enum? defaultView = typeof(MainMenu).GetOnePageDefault();
+```
+
+A non-enum receiver uses `ThrowHard<ArgumentException>`. Multiple marked enum
+fields use `ThrowHard<InvalidOperationException>`. A handled failure returns
+`null`. Discovery checks public static enum fields for Interface's
+`OnePageDefaultAttribute`; zero-valued defaults remain valid results.
+
+Retains the beta.4 contracts, canonical XML-name enums, and local snippet installer.
 
 ### 1.0.0-beta.4
 

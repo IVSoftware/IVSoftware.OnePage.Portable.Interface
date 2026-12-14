@@ -1,3 +1,4 @@
+using IVSoftware.Portable.Common.Exceptions;
 using IVSoftware.OnePage.Portable.Interface.Clickables;
 using IVSoftware.OnePage.Portable.Interface.Clickables.Events;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
@@ -50,4 +51,47 @@ public static class OnePageContractExtensions
         where TAttr : OnePageAttribute
         => type.GetCustomAttributes<TAttr>(inherit: false);
 
+    /// <summary>
+    /// Finds the single enum value marked as the OnePage default.
+    /// </summary>
+    /// <remarks>
+    /// The receiver must be an enum type. Returns null when no value is marked.
+    /// Multiple marked values raise ThrowHard; a handled failure returns null.
+    /// </remarks>
+    public static Enum? GetOnePageDefault(this Type type)
+    {
+        if (type.IsEnum)
+        {
+            FieldInfo? result = null;
+            foreach (var member in type.GetFields(BindingFlags.Public | BindingFlags.Static))
+            {
+                if (!member.IsDefined(typeof(OnePageDefaultAttribute), inherit: false))
+                {
+                    continue;
+                }
+
+                if (result is not null)
+                {
+                    type.ThrowHard<InvalidOperationException>(
+                        $"Multiple members of {type.FullName} declare [OnePageDefault]: {result.Name} and {member.Name}.");
+                    return null;
+                }
+
+                result = member;
+            }
+
+            if (result is null)
+            {
+                return null;
+            }
+
+            return (Enum?)result.GetValue(null);
+        }
+        else
+        {
+            type.ThrowHard<ArgumentException>(
+                $"The receiver must be an enum type. Received {type.FullName}.");
+        }
+        return null;
+    }
 }

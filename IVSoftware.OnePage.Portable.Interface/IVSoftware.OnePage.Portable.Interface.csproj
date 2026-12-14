@@ -19,7 +19,7 @@
     <PackageProjectUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Interface.git</PackageProjectUrl>
     <BaseVersion>1.0.0</BaseVersion>
     <VersionPrefix>$(BaseVersion)</VersionPrefix>
-    <VersionSuffix>beta.4</VersionSuffix>
+    <VersionSuffix>beta.5</VersionSuffix>
     <AssemblyVersion>$(BaseVersion).0</AssemblyVersion>
     <FileVersion>$(AssemblyVersion)</FileVersion>
     <IsPackable>true</IsPackable>
@@ -31,7 +31,7 @@
     <PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-    <PackageReleaseNotes>1.0.0-beta.4: Includes tools/Install-IVSSnippets.ps1 to discover locally restored IVSoftware snippets and copy them into Visual Studio. Removes InterfaceOnlyAttribute. Names the IOnePageConfigurable property Configuration (Type?), consistent with Configure overloads and ConfigurationChanged. Adds opdeckhost and opdeck to the canonical attribute vocabulary. Retains opm, opview, and the reserved ophome designation, with implicit enum values and declaration-based sorting. Existing Mappable.Enums definitions remain available; downstream consumer cutover is deferred. Consumers implementing IOnePageConfigurable must provide Configuration when upgrading. Beta releases do not provide a stable API guarantee.</PackageReleaseNotes>
+    <PackageReleaseNotes>1.0.0-beta.5: Adds OnePageDefaultAttribute in IVSoftware.OnePage.Portable.Interface.Mappable.Attributes as a public marker deriving from OnePageAttribute. Adds GetOnePageDefault(Type) to return the single marked enum value as Enum?, using ThrowHard for duplicate declarations or a non-enum receiver and returning null when none is marked. Retains the beta.4 contracts, canonical XML-name enums, and local snippet installer. Beta releases do not provide a stable API guarantee.</PackageReleaseNotes>
     <DebugType>embedded</DebugType>
   </PropertyGroup>
 

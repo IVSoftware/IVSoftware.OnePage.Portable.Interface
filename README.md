@@ -34,9 +34,61 @@ Targets .NET Standard 2.0.
 dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-beta.4
 ```
 
+## Install IVSoftware code snippets
+
+The Interface package includes `tools/Install-IVSSnippets.ps1`. It discovers
+snippets across locally restored NuGet packages, including packages with other
+names, by their XML Author metadata (`IVSoftware` or `IVS`). It does not restore
+or download packages. Snippets still ship with their owning packages.
+
+Run it from the restored Interface package directory in PowerShell 5.1 or newer;
+Developer PowerShell is optional. Locate the package folder with
+`dotnet nuget locals global-packages --list`, then open
+`ivsoftware.onepage.portable.interface/1.0.0-beta.4` beneath that location.
+
+```powershell
+# Preview all detected Visual Studio destinations; no files are changed.
+& .\tools\Install-IVSSnippets.ps1 -WhatIf
+
+# Install into Visual Studio 18's personal snippet folders.
+& .\tools\Install-IVSSnippets.ps1 -VisualStudioVersion 18
+```
+
+Omit `-VisualStudioVersion` to install into all detected Visual Studio snippet
+folders, or supply `2022`, `18`, or both. The installer uses Windows' actual
+Documents location, including redirected/OneDrive Documents, and the standard
+`Visual Studio <version>/Code Snippets/<language>/My Code Snippets` destinations.
+Use `-DocumentsPath` for a custom Documents tree and `-PackagesPath` for explicit
+NuGet global-packages folders. Existing Visual Studio `Code Snippets` directories
+identify eligible installations; unrelated folders are not created.
+
+The newest fully restored version of each package supplies its snippets, using
+NuGet version ordering. Older versions are not used to resurrect removed snippets.
+XML bundles are split into individual snippets; foreign authors are excluded.
+Identical definitions are deduplicated. Conflicting source definitions or shortcuts
+already present in another personal snippet file are reported and left alone.
+Supported languages are C#, VB, C++, XML, JavaScript, TypeScript, HTML and XAML;
+other languages are reported and skipped.
+
+Repeated runs leave identical installed files unchanged. Differing destination
+files are preserved unless `-Force` is supplied; replacement saves a uniquely
+named `.bak` copy first. `-Force` does not override a conflicting shortcut in
+another personal file. Output identifies each source package and destination.
+The script does not change execution policy or register anything automatically
+during NuGet restore. Existing shell policy remains in force.
+
+Visual Studio's personal snippet locations follow the
+[Microsoft snippet guide](https://learn.microsoft.com/en-us/visualstudio/ide/walkthrough-creating-a-code-snippet).
+
 ## Release notes
 
 ### 1.0.0-beta.4
+
+Includes the local snippet discovery/installation tool described above.
+
+Removes `InterfaceOnlyAttribute`. Remove any remaining `[InterfaceOnly]`
+annotations when upgrading. The Mappable analyzer is retired in its maintained
+source; previously published packages are unaffected by this source change.
 
 `IOnePageConfigurable` exposes `Type? Configuration { get; set; }`, using the
 full name consistently with its `Configure` overloads and `ConfigurationChanged`

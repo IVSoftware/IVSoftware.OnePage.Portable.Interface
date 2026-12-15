@@ -12,7 +12,13 @@ namespace IVSoftware.OnePage.Portable.Interface.Enums
         // Declaration order controls attribute sorting, including deferred names.
         type,
 
-        dualkeylookup,
+        /// <summary>
+        /// OnePage DualKeyLookup
+        /// </summary>
+        /// <remarks>
+        /// This is a specialization of XBoundObject.IDualKeyLookup
+        /// </remarks>
+        opdkl,
 
         /// <summary>
         /// OnePage Mappable

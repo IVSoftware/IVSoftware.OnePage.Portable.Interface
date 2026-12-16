@@ -1,7 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 	<Import
-		Project="$(MSBuildThisFileDirectory)..\..\IVSoftware.OnePage.Maui.Mappable\OnePage.Source.props"
-		Condition="'$(SolutionName)' == 'IVSoftware.OnePage.Maui.Mappable'" />
+		Project="$(MSBuildThisFileDirectory)..\..\OnePage.Source.prop" />
 
 	<PropertyGroup>
 		<TargetFramework>netstandard2.0</TargetFramework>
@@ -26,7 +25,7 @@
 		<AssemblyVersion>$(BaseVersion).0</AssemblyVersion>
 		<FileVersion>$(AssemblyVersion)</FileVersion>
 		<IsPackable>true</IsPackable>
-		<GeneratePackageOnBuild Condition="'$(OPDebugWithMappableSource)' != 'true' And '$(OPDebugWithInterfaceSource)' != 'true'">true</GeneratePackageOnBuild>
+		<GeneratePackageOnBuild Condition="'$(Configuration)' != 'Debug' Or ('$(OPDebugWithInterfaceSource)' != 'true' And '$(OPDebugWithPortableMappableSource)' != 'true' And '$(OPDebugWithMauiMappableSource)' != 'true')">true</GeneratePackageOnBuild>
 		<Authors>Thomas C. Gregor</Authors>
 		<Owners>IVSoftware LLC</Owners>
 		<Copyright>Copyright © 2026 IVSoftware LLC</Copyright>

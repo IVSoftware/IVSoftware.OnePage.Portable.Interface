@@ -80,10 +80,13 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable
         void Configure<T>() where T : struct, Enum;
         void Configure(Enum preset);
 
+        event EventHandler<ConfigurationChangedEventArgs> ConfigurationChanged;
+    }
+
+    public interface IOnePageBindableConfiguration
+    {
         Type? Configuration { get; set; }
 
         Enum? Preset { get; set; }
-
-        event EventHandler<ConfigurationChangedEventArgs> ConfigurationChanged;
     }
 }

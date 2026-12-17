@@ -1,6 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-	<Import
-		Project="$(MSBuildThisFileDirectory)..\..\OnePage.Source.prop" />
+	<Import Project="$(MSBuildThisFileDirectory)..\..\OnePage.Source.prop" />
 
 	<PropertyGroup>
 		<TargetFramework>netstandard2.0</TargetFramework>
@@ -33,7 +32,7 @@
 		<PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-		<PackageReleaseNotes>1.0.0-beta.6: Separates configuration operations from bindable state. IOnePageConfigurable retains the three Configure overloads and now declares ConfigurationChanged as EventHandler; specialized ConfigurationChangedEventArgs remain available as an optional payload. IOnePageBindableConfiguration exposes writable Type? Configuration and Enum? Preset properties as an independent role. Breaking change: update event declarations, forwarding code, and payload-dependent handlers; use the bindable role when current state access is required. Corrects the snippet installer package destination to tools/Install-IVSSnippets.ps1. Retains beta.5 type, default, and bootstrap metadata. Beta releases do not provide a stable API guarantee.</PackageReleaseNotes>
+		<PackageReleaseNotes>1.0.0-beta.66: Separates configuration operations from bindable state. IOnePageConfigurable retains the three Configure overloads and now declares ConfigurationChanged as EventHandler; specialized ConfigurationChangedEventArgs remain available as an optional payload. IOnePageBindableConfiguration exposes writable Type? Configuration and Enum? Preset properties as an independent role. Breaking change: update event declarations, forwarding code, and payload-dependent handlers; use the bindable role when current state access is required. Corrects the snippet installer package destination to tools/Install-IVSSnippets.ps1. Retains beta.5 type, default, and bootstrap metadata. Beta releases do not provide a stable API guarantee.</PackageReleaseNotes>
 		<DebugType>embedded</DebugType>
 	</PropertyGroup>
 
@@ -43,23 +42,11 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<None
-			Include="..\README.md"
-			Pack="true"
-			PackagePath="/" />
-		<None
-			Include="..\LICENSE.txt"
-			Pack="true"
-			PackagePath="/" />
-		<None
-			Update="tools/Install-IVSSnippets.ps1"
-			Pack="true"
-			PackagePath="tools/Install-IVSSnippets.ps1" />
+		<None Include="..\README.md" Pack="true" PackagePath="/" />
+		<None Include="..\LICENSE.txt" Pack="true" PackagePath="/" />
+		<None Update="tools/Install-IVSSnippets.ps1" Pack="true" PackagePath="tools/Install-IVSSnippets.ps1" />
 		<None Remove="img\ivs-nuget-logo.8.png" />
-		<None
-			Include="img\ivs-nuget-logo.8.png"
-			Pack="true"
-			PackagePath="/" />
+		<None Include="img\ivs-nuget-logo.8.png" Pack="true" PackagePath="/" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -69,38 +56,22 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference
-			Include="IVSoftware.Portable.Common"
-			Version="1.1.2" />
+		<PackageReference Include="IVSoftware.Portable.Common" Version="1.1.2" />
 
-		<PackageReference
-			Include="IVSoftware.Portable.Disposable"
-			Version="2.0.0" />
+		<PackageReference Include="IVSoftware.Portable.Disposable" Version="2.0.0" />
 
-		<PackageReference
-			Include="IVSoftware.Portable.Disposable.AuthorityEpochProvider"
-			Version="1.0.3" />
+		<PackageReference Include="IVSoftware.Portable.Disposable.AuthorityEpochProvider" Version="1.0.3" />
 
-		<PackageReference
-			Include="IVSoftware.Portable.SQLiteMarkdown"
-			Version="1.0.2-rc" />
+		<PackageReference Include="IVSoftware.Portable.SQLiteMarkdown" Version="1.0.2-rc" />
 
-		<PackageReference
-			Include="IVSoftware.Portable.WatchdogTimer"
-			Version="2.0.0-rc" />
+		<PackageReference Include="IVSoftware.Portable.WatchdogTimer" Version="2.0.0-rc" />
 
-		<PackageReference
-			Include="IVSoftware.Portable.Xml.Linq.XBoundObject"
-			Version="2.1.2-rc" />
+		<PackageReference Include="IVSoftware.Portable.Xml.Linq.XBoundObject" Version="2.1.2-rc" />
 
-		<PackageReference
-			Include="sqlite-net-pcl"
-			Version="1.11.285" />
+		<PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference
-			Include="IVSoftware.GlyphProvider.Portable"
-			Version="1.2.0-rc" />
+		<PackageReference Include="IVSoftware.GlyphProvider.Portable" Version="1.2.0-rc" />
 	</ItemGroup>
 </Project>

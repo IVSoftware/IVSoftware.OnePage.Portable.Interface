@@ -24,14 +24,14 @@ implementations and platform presentations.
 
 Package ID: `IVSoftware.OnePage.Portable.Interface`
 
-Version: `1.0.0-beta.5`
+Version: `1.0.0-beta.6`
 
 Targets .NET Standard 2.0.
 
 ## Installation
 
 ```shell
-dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-beta.5
+dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-beta.6
 ```
 
 ## Install IVSoftware code snippets
@@ -44,7 +44,7 @@ or download packages. Snippets still ship with their owning packages.
 Run it from the restored Interface package directory in PowerShell 5.1 or newer;
 Developer PowerShell is optional. Locate the package folder with
 `dotnet nuget locals global-packages --list`, then open
-`ivsoftware.onepage.portable.interface/1.0.0-beta.5` beneath that location.
+`ivsoftware.onepage.portable.interface/1.0.0-beta.6` beneath that location.
 
 ```powershell
 # Preview all detected Visual Studio destinations; no files are changed.
@@ -81,6 +81,35 @@ Visual Studio's personal snippet locations follow the
 [Microsoft snippet guide](https://learn.microsoft.com/en-us/visualstudio/ide/walkthrough-creating-a-code-snippet).
 
 ## Release notes
+
+### 1.0.0-beta.6
+
+Separates configuration operations from bindable state in
+`IVSoftware.OnePage.Portable.Interface.Mappable`:
+
+- `IOnePageConfigurable` retains `Configure(Type)`, `Configure<T>()` (where
+  `T : struct, Enum`), and `Configure(Enum)`.
+- `ConfigurationChanged` now uses `EventHandler`. Implementations may raise it
+  with `EventArgs.Empty` or a specialized payload such as the existing
+  `ConfigurationChangedEventArgs`; a specialized payload is optional.
+- `IOnePageBindableConfiguration` independently exposes writable
+  `Type? Configuration` and `Enum? Preset` properties. Neither interface inherits
+  the other; implementations may provide either role or both.
+
+This is a breaking contract change. Move state-property access to
+`IOnePageBindableConfiguration` and update implementing or forwarding event
+declarations from `EventHandler<ConfigurationChangedEventArgs>` to `EventHandler`.
+Handlers must accept `EventArgs` and check its type before reading a specialized
+payload. Rebuild affected consumers against this version.
+
+Bindable properties expose current state when read; event arguments may describe
+the state associated with a particular notification. The contracts do not
+automatically wire property setters to Configure operations or notifications.
+
+Corrects the snippet installer's package destination to
+`tools/Install-IVSSnippets.ps1`, matching the documented command.
+Retains beta.5 type, default, and bootstrap metadata; runtime name resolution,
+plural realization, and bootstrap readiness enforcement remain separate.
 
 ### 1.0.0-beta.5
 

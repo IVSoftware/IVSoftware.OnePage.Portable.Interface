@@ -9,6 +9,14 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Enums
     /// </summary>
     public enum StdOnePageXAttributeName
     {
+        /// <summary>
+        /// OnePage Id
+        /// </summary>
+        /// <remarks>
+        /// Always the first in sort order.
+        /// </remarks>
+        opid,
+
         // Declaration order controls attribute sorting, including deferred names.
         type,
 
@@ -24,11 +32,6 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Enums
         /// OnePage Mappable
         /// </summary>
         opm,
-
-        /// <summary>
-        /// OnePage Id
-        /// </summary>
-        opid,
 
 #if false // Deferred beyond NavSearchBar.Demo and the planned ophome startup designation.
         /// <summary>

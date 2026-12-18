@@ -24,14 +24,14 @@ implementations and platform presentations.
 
 Package ID: `IVSoftware.OnePage.Portable.Interface`
 
-Version: `1.0.0-beta.7`
+Version: `1.0.0-beta.8`
 
 Targets .NET Standard 2.0.
 
 ## Installation
 
 ```shell
-dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-beta.7
+dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-beta.8
 ```
 
 ## Install IVSoftware code snippets
@@ -44,7 +44,7 @@ or download packages. Snippets still ship with their owning packages.
 Run it from the restored Interface package directory in PowerShell 5.1 or newer;
 Developer PowerShell is optional. Locate the package folder with
 `dotnet nuget locals global-packages --list`, then open
-`ivsoftware.onepage.portable.interface/1.0.0-beta.7` beneath that location.
+`ivsoftware.onepage.portable.interface/1.0.0-beta.8` beneath that location.
 
 ```powershell
 # Preview all detected Visual Studio destinations; no files are changed.
@@ -81,6 +81,27 @@ Visual Studio's personal snippet locations follow the
 [Microsoft snippet guide](https://learn.microsoft.com/en-us/visualstudio/ide/walkthrough-creating-a-code-snippet).
 
 ## Release notes
+
+### 1.0.0-beta.8
+
+Corrects the declaration order of `StdOnePageXAttributeName` so `opid` sorts first.
+The attribute vocabulary stays the same; the first four implicit numeric values
+change from beta.7:
+
+| Member | beta.7 | beta.8 |
+| --- | --- | --- |
+| `opid` | 3 | 0 |
+| `type` | 0 | 1 |
+| `opdkl` | 1 | 2 |
+| `opm` | 2 | 3 |
+
+`opview=4` and subsequent attribute values remain unchanged. Rebuild consumers
+because enum constants can be embedded in compiled assemblies, and review any
+stored numeric values before upgrading. This release does not migrate stored
+values automatically. `StdOnePageXElementName` and its declaration order are
+unchanged.
+
+Retains beta.7 contracts and the XBoundObject `2.1.3-beta.0` dependency.
 
 ### 1.0.0-beta.7
 

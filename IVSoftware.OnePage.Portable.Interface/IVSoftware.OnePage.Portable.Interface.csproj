@@ -20,7 +20,7 @@
 		<PackageProjectUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Interface.git</PackageProjectUrl>
 		<BaseVersion>1.0.0</BaseVersion>
 		<VersionPrefix>$(BaseVersion)</VersionPrefix>
-		<VersionSuffix>beta.8</VersionSuffix>
+		<VersionSuffix>beta.9</VersionSuffix>
 		<AssemblyVersion>$(BaseVersion).0</AssemblyVersion>
 		<FileVersion>$(AssemblyVersion)</FileVersion>
 		<IsPackable>true</IsPackable>
@@ -32,7 +32,7 @@
 		<PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-		<PackageReleaseNotes>1.0.0-beta.8: Corrects StdOnePageXAttributeName declaration order so opid is first in canonical attribute sorting. The first four implicit values are now opid=0, type=1, opdkl=2, opm=3; opview and subsequent values are unchanged. Rebuild consumers and review any stored numeric values when upgrading from beta.7. Element vocabulary and order remain unchanged. Retains Interface beta.7 contracts and XBoundObject 2.1.3-beta.0. Beta releases do not provide a stable API guarantee.</PackageReleaseNotes>
+		<PackageReleaseNotes>1.0.0-beta.9: Adds IOnePageFramework for portable access to the canonical model, readiness, suspension status, deck creation, temporary identities, and synchronous event dispatch. Mappable preserves Framework.Model and existing static calls through one fixed instance. Removes IOnePageMappable.XBA, a breaking contract change requiring consumer and implementation updates. Adds InitializingXBAEventArgs with a public mutable XBA proposal; runtime initialization dispatch and existing XBA customization migration are deferred. Retains beta.8 canonical enum ordering and XBoundObject 2.1.3-beta.0. Beta releases do not provide a stable API guarantee.</PackageReleaseNotes>
 		<DebugType>embedded</DebugType>
 	</PropertyGroup>
 

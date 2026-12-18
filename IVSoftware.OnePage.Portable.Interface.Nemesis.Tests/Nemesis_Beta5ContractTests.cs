@@ -1,5 +1,6 @@
 using System.Reflection;
 using IVSoftware.OnePage.Portable.Interface.Mappable;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Events;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.Portable.Common.Exceptions;
 using IVSoftware.Portable.Disposable;
@@ -223,6 +224,11 @@ public sealed class Nemesis_Beta5ContractTests
     {
         var assembly = typeof(IOnePageMappable).Assembly;
         Assert.AreSame(assembly, typeof(IOnePageConfigurable).Assembly);
+        Assert.AreSame(assembly, typeof(IOnePageFramework).Assembly);
+        Assert.AreSame(assembly, typeof(InitializingXBAEventArgs).Assembly);
+        Assert.IsNull(typeof(IOnePageMappable).GetProperty("XBA"));
+        Assert.IsTrue(typeof(InitializingXBAEventArgs).GetProperty("XBA")!.GetMethod!.IsPublic);
+        Assert.IsTrue(typeof(InitializingXBAEventArgs).GetProperty("XBA")!.SetMethod!.IsPublic);
         Assert.AreSame(assembly, typeof(IOnePageBindableConfiguration).Assembly);
         Assert.AreSame(assembly, typeof(OnePageTypeAttribute).Assembly);
         Assert.AreSame(assembly, typeof(OnePageDefaultAttribute).Assembly);

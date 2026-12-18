@@ -24,14 +24,14 @@ implementations and platform presentations.
 
 Package ID: `IVSoftware.OnePage.Portable.Interface`
 
-Version: `1.0.0-beta.8`
+Version: `1.0.0-beta.9`
 
 Targets .NET Standard 2.0.
 
 ## Installation
 
 ```shell
-dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-beta.8
+dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-beta.9
 ```
 
 ## Install IVSoftware code snippets
@@ -44,7 +44,7 @@ or download packages. Snippets still ship with their owning packages.
 Run it from the restored Interface package directory in PowerShell 5.1 or newer;
 Developer PowerShell is optional. Locate the package folder with
 `dotnet nuget locals global-packages --list`, then open
-`ivsoftware.onepage.portable.interface/1.0.0-beta.8` beneath that location.
+`ivsoftware.onepage.portable.interface/1.0.0-beta.9` beneath that location.
 
 ```powershell
 # Preview all detected Visual Studio destinations; no files are changed.
@@ -81,6 +81,33 @@ Visual Studio's personal snippet locations follow the
 [Microsoft snippet guide](https://learn.microsoft.com/en-us/visualstudio/ide/walkthrough-creating-a-code-snippet).
 
 ## Release notes
+
+### 1.0.0-beta.9
+
+Adds `IOnePageFramework` in
+`IVSoftware.OnePage.Portable.Interface.Mappable`. It exposes the canonical
+model, readiness state, suspension status, deck creation, temporary identity
+allocation, and synchronous event dispatch through a portable instance contract.
+
+Mappable retains `Framework.Model` and its existing static entry points as a
+facade over one fixed owner; `Framework.Instance` exposes that owner through
+`IOnePageFramework`. The model root and event subscriptions are shared between
+both access paths. The typed `PreviewType` event remains a Mappable API because
+its event arguments belong to Mappable.
+
+Removes `IOnePageMappable.XBA`. This is a breaking contract change: implementations,
+delegating properties, and consumers must stop using that member and rebuild.
+The model remains accessible through `XOP`.
+
+Adds `InitializingXBAEventArgs` in `Mappable.Events`, retaining a mutable proposed
+`XBoundAttribute` as its public `XBA` property. The property belongs to the
+initialization payload, not to `IOnePageMappable`. Implementations may replace
+the proposal before attachment. Runtime dispatch and migration of existing
+Mappable XBA customization are deferred; this package supplies the contract only.
+
+Retains the beta.8 canonical attribute order and XBoundObject `2.1.3-beta.0`
+dependency. Publish this Interface contract before adopting it across package
+consumer boundaries; the Mappable implementation is released separately.
 
 ### 1.0.0-beta.8
 

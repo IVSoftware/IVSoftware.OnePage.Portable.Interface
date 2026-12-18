@@ -1,6 +1,7 @@
 ﻿using IVSoftware.OnePage.Portable.Interface.Clickables;
 using IVSoftware.OnePage.Portable.Interface.Clickables.Events;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Events;
 using IVSoftware.OnePage.Portable.Interface.Mappable.PCI;
 using IVSoftware.OnePage.Portable.Interface.NavSearchBar;
 using IVSoftware.OnePage.Portable.Interface.Views;
@@ -31,8 +32,6 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable
         /// </remarks>
         [OnePageImmutable]
         Enum OnePageId { get; set; }
-
-        XBoundAttribute XBA { get; }
 
         /// <summary>
         /// The XElement that contains OnePage identity information

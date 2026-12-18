@@ -1,0 +1,43 @@
+{
+  "Machine": "ASTRALIS",
+  "Package": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Portable.Interface\\verification\\interface-beta7-20261218\\package\\IVSoftware.OnePage.Portable.Interface.1.0.0-alpha.beta7check.20261218.1.nupkg",
+  "PackageVersion": "1.0.0-alpha.beta7check.20261218.1",
+  "Sha256": "6F0D52F02DAED79B456A9977E32BD8C1D527F56507BF0B170D768429BE488C47",
+  "UnsignedValidationOnly": true,
+  "XmlEnums": [
+    {
+      "Name": "StdOnePageXAttributeName",
+      "Namespace": "IVSoftware.OnePage.Portable.Interface.Enums",
+      "Members": [
+        "type=0",
+        "opdkl=1",
+        "opm=2",
+        "opid=3",
+        "opview=4",
+        "opclickable=5",
+        "opbutton=6",
+        "opstk=7",
+        "opnsb=8",
+        "opmd=9",
+        "opdeckhost=10",
+        "opdeck=11",
+        "ophome=12"
+      ]
+    },
+    {
+      "Name": "StdOnePageXElementName",
+      "Namespace": "IVSoftware.OnePage.Portable.Interface.Enums",
+      "Members": [
+        "root=0",
+        "xop=1",
+        "config=2",
+        "deck=3",
+        "menuitem=4",
+        "model=5",
+        "tbd=6"
+      ]
+    }
+  ],
+  "PackagedAssetsVerified": true,
+  "SigningKeysExcluded": true
+}

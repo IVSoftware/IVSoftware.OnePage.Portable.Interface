@@ -20,7 +20,7 @@
 		<PackageProjectUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Interface.git</PackageProjectUrl>
 		<BaseVersion>1.0.0</BaseVersion>
 		<VersionPrefix>$(BaseVersion)</VersionPrefix>
-		<VersionSuffix>beta.6</VersionSuffix>
+		<VersionSuffix>beta.7</VersionSuffix>
 		<AssemblyVersion>$(BaseVersion).0</AssemblyVersion>
 		<FileVersion>$(AssemblyVersion)</FileVersion>
 		<IsPackable>true</IsPackable>
@@ -32,7 +32,7 @@
 		<PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-		<PackageReleaseNotes>1.0.0-beta.66: Separates configuration operations from bindable state. IOnePageConfigurable retains the three Configure overloads and now declares ConfigurationChanged as EventHandler; specialized ConfigurationChangedEventArgs remain available as an optional payload. IOnePageBindableConfiguration exposes writable Type? Configuration and Enum? Preset properties as an independent role. Breaking change: update event declarations, forwarding code, and payload-dependent handlers; use the bindable role when current state access is required. Corrects the snippet installer package destination to tools/Install-IVSSnippets.ps1. Retains beta.5 type, default, and bootstrap metadata. Beta releases do not provide a stable API guarantee.</PackageReleaseNotes>
+		<PackageReleaseNotes>1.0.0-beta.7: Consolidates StdOnePageXAttributeName and StdOnePageXElementName in Interface.Mappable.Enums. Moves the corrected definitions, including opdkl, from Interface.Enums and removes the stale duplicates. Preserves the corrected members, numeric values, and declaration order. Breaking change: update Interface.Enums imports and aliases, review legacy Mappable.Enums members and numeric values, and rebuild consumers. Deferred names remain unavailable. Retains beta.6 configuration contracts. Beta releases do not provide a stable API guarantee.</PackageReleaseNotes>
 		<DebugType>embedded</DebugType>
 	</PropertyGroup>
 

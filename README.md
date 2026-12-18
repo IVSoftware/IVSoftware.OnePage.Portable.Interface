@@ -24,14 +24,14 @@ implementations and platform presentations.
 
 Package ID: `IVSoftware.OnePage.Portable.Interface`
 
-Version: `1.0.0-beta.6`
+Version: `1.0.0-beta.7`
 
 Targets .NET Standard 2.0.
 
 ## Installation
 
 ```shell
-dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-beta.6
+dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-beta.7
 ```
 
 ## Install IVSoftware code snippets
@@ -44,7 +44,7 @@ or download packages. Snippets still ship with their owning packages.
 Run it from the restored Interface package directory in PowerShell 5.1 or newer;
 Developer PowerShell is optional. Locate the package folder with
 `dotnet nuget locals global-packages --list`, then open
-`ivsoftware.onepage.portable.interface/1.0.0-beta.6` beneath that location.
+`ivsoftware.onepage.portable.interface/1.0.0-beta.7` beneath that location.
 
 ```powershell
 # Preview all detected Visual Studio destinations; no files are changed.
@@ -81,6 +81,27 @@ Visual Studio's personal snippet locations follow the
 [Microsoft snippet guide](https://learn.microsoft.com/en-us/visualstudio/ide/walkthrough-creating-a-code-snippet).
 
 ## Release notes
+
+### 1.0.0-beta.7
+
+Consolidates `StdOnePageXAttributeName` and `StdOnePageXElementName` in
+`IVSoftware.OnePage.Portable.Interface.Mappable.Enums`. The corrected definitions
+formerly in `Interface.Enums`, including `opdkl`, move into this canonical home
+and replace the stale duplicates. Each enum has one public type identity.
+The vocabulary belongs with the common `IOnePageMappable` participation contract.
+
+This is a breaking change. Consumers of the former `Interface.Enums` types must
+update imports, fully qualified references, and aliases to `Mappable.Enums`, then
+rebuild. `Interface.Enums` remains available for other enums such as `Guidance`.
+
+The corrected definitions retain their compiled members, implicit numeric values,
+and declaration order. The replaced legacy `Mappable.Enums` definitions had a
+different vocabulary and numeric order; do not reinterpret their numeric values
+as values of the corrected definitions. Review persisted numeric values and
+references to legacy members when migrating. The canonical lookup attribute is
+`opdkl`, replacing the legacy spelling `dualkeylookup`. Deferred names behind
+`#if false` remain unavailable; this release does not restore them or migrate
+stored XML. Retains the beta.6 configuration contracts.
 
 ### 1.0.0-beta.6
 

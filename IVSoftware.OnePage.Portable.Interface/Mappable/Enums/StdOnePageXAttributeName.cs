@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace IVSoftware.OnePage.Portable.Interface.Enums
+namespace IVSoftware.OnePage.Portable.Interface.Mappable.Enums
 {
     /// <summary>
     /// Canonical choices for names of XAttributes in OnePage

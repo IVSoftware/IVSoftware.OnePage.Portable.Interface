@@ -7,7 +7,4 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable;
 /// </summary>
 public interface IOnePageDualKeyLookup : IDualKeyLookup
 {
-    new int Count { get; }
-    IEnumerable<Enum> EnumKeys { get; }
-    event EventHandler<BeforeModifyMappingCancelEventArgs> BeforeModifyMapping;
 }

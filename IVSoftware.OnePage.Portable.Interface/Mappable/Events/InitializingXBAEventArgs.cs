@@ -15,13 +15,13 @@ public class InitializingXBAEventArgs : EventArgs
     /// <summary>
     /// Retains the proposed attribute before an initialization handler customizes it.
     /// </summary>
-    public InitializingXBAEventArgs(XBoundAttribute xbaProposed)
+    public InitializingXBAEventArgs(string name, object tag, string? text)
     {
-        XBA = xbaProposed ?? throw new ArgumentNullException(nameof(xbaProposed));
+        Name = name;
+        Tag = tag;
+        Text = text;
     }
-
-    /// <summary>
-    /// Gets or replaces the proposed attribute before it is attached to the model.
-    /// </summary>
-    public XBoundAttribute XBA { get; set; }
+    public string Name { get; set; }
+    public object Tag { get; set; }
+    public string? Text { get; set; }
 }

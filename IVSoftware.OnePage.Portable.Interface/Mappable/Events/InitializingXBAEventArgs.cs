@@ -15,7 +15,7 @@ public class InitializingXBAEventArgs : EventArgs
     /// <summary>
     /// Retains the proposed attribute before an initialization handler customizes it.
     /// </summary>
-    public InitializingXBAEventArgs(string name, object tag, string? text = NULL)
+    public InitializingXBAEventArgs(string name, object tag, string? text = null)
     {
         Name = name;
         Tag = tag;

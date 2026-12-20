@@ -70,6 +70,8 @@ namespace IVSoftware.OnePage.Portable.Interface.Clickables
 
         Enum? Glyph { get; set; }
 
+        double? GlyphAutoPadding { get; set; }
+
         bool WidthTracksHeight { get; set; }
     }
 

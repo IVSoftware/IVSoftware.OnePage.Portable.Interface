@@ -34,7 +34,50 @@ Targets .NET Standard 2.0.
 dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-beta.9
 ```
 
+## Optional OnePage icons in .NET MAUI
+
+The assembly embeds the glyph catalog for `StdOnePageIcons`. The package
+also includes `tools/fonts/onepage-icons.ttf` for apps that render those
+icons. Installing the package leaves font registration to your app.
+
+1. Copy `tools/fonts/onepage-icons.ttf` from the restored package into your
+   app's `Resources/Fonts/` folder.
+2. Check that the file's build action is `MauiFont`. If the project already
+   includes `Resources\Fonts\*` as `MauiFont`, skip this XML. Otherwise add
+   the following to the app's project file.
+
+   ```xml
+   <ItemGroup>
+       <MauiFont Include="Resources\Fonts\onepage-icons.ttf" />
+   </ItemGroup>
+   ```
+
+3. In `MauiProgram.CreateMauiApp`, register the alias used by the catalog.
+   If you already call `ConfigureFonts`, add the `AddFont` line to that callback.
+
+   ```csharp
+   builder.ConfigureFonts(fonts =>
+   {
+       fonts.AddFont("onepage-icons.ttf", "onepage-icons");
+   });
+   ```
+
 ## Install IVSoftware code snippets
+
+The Interface package includes seven C# shortcuts in `tools/snippets/one-page.snippet`.
+
+| Shortcut | Expands to |
+| --- | --- |
+| `opportable` | Portable component contract and implementation |
+| `opmaui` | Matching MAUI control and peer attachment |
+| `opxbvp` | Two-way MAUI bindable property registration |
+| `opbvp` | Property that notifies when its value changes |
+| `opsvp` | Property that creates its value on first access |
+| `oplfx` | Local functions region |
+| `opregionendregion` | Named region with matching opening and closing labels |
+
+Use the same component name in `opportable` and `opmaui`. The templates assume
+the corresponding OnePage base classes are available in your project.
 
 The Interface package includes `tools/Install-IVSSnippets.ps1`. It discovers
 snippets across locally restored NuGet packages, including packages with other

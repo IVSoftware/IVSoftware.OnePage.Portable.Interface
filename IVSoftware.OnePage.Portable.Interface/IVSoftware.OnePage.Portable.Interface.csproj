@@ -45,6 +45,8 @@
 		<None Include="..\README.md" Pack="true" PackagePath="/" />
 		<None Include="..\LICENSE.txt" Pack="true" PackagePath="/" />
 		<None Update="tools/Install-IVSSnippets.ps1" Pack="true" PackagePath="tools/Install-IVSSnippets.ps1" />
+		<None Update="tools/fonts/onepage-icons.ttf" Pack="true" PackagePath="tools/fonts/onepage-icons.ttf" />
+		<None Update="tools/snippets/one-page.snippet" Pack="true" PackagePath="tools/snippets/one-page.snippet" />
 		<None Remove="img\ivs-nuget-logo.8.png" />
 		<None Include="img\ivs-nuget-logo.8.png" Pack="true" PackagePath="/" />
 	</ItemGroup>

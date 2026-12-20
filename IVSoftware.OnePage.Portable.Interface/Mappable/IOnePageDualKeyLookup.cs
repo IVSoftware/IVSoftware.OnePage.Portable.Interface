@@ -1,10 +1,20 @@
 using IVSoftware.Portable.Xml.Linq;
+using System.Xml.Linq;
 
 namespace IVSoftware.OnePage.Portable.Interface.Mappable;
 
 /// <summary>
-/// Exposes the published XBoundObject lookup through the existing OnePage contract.
+/// Provisions the XBoundObject DKL contract with OP identity
 /// </summary>
-public interface IOnePageDualKeyLookup : IDualKeyLookup
+public interface IOnePageDualKeyLookup 
+    : IOnePageMappable
+    , IDualKeyLookup
 {
+    bool Remove(XElement key);
+    bool Remove(Enum key);
+
+    /// <summary>
+    /// Unambiguous (non-dualistic) Count property
+    /// </summary>
+    new int Count { get; }
 }

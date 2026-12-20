@@ -2,6 +2,7 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Xml.Linq;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Enums;
+using IVSoftware.Portable.Common.Attributes;
 
 namespace IVSoftware.OnePage.Portable.Interface.Mappable;
 
@@ -12,7 +13,8 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable;
 /// The application framework retains one model root and one owner for its process lifetime.
 /// Model availability does not establish configuration or view readiness.
 /// </remarks>
-public interface IOnePageFramework
+[Probationary("Contract for an instance class to service the static Framework identity.")]
+internal interface IOnePageFramework
 {
     /// <summary>
     /// Exposes the canonical model root without replacing it during configuration or navigation.
@@ -25,11 +27,6 @@ public interface IOnePageFramework
     FrameworkState FrameworkState { get; set; }
 
     /// <summary>
-    /// Reports whether framework reactions to XML changes are suspended.
-    /// </summary>
-    bool IsSuspendObjectChanges { get; }
-
-    /// <summary>
     /// Adds an enum declaration hierarchy to the canonical model and returns its deck node.
     /// </summary>
     XElement AddDeck<TDeck>() where TDeck : struct;
@@ -38,15 +35,6 @@ public interface IOnePageFramework
     /// Allocates the next value from the framework's shared temporary identity sequence.
     /// </summary>
     uint GetAutoIncrementUINT();
-
-    /// <summary>
-    /// Registers the first dedicated handler for an exact event-argument type.
-    /// </summary>
-    /// <remarks>
-    /// Registrations last for the framework lifetime; later registrations for the same type leave the first unchanged.
-    /// Dedicated handlers run before general subscribers.
-    /// </remarks>
-    void RegisterEventHandler((Type ArgumentType, EventHandler Handler) registration);
 
     /// <summary>
     /// Receives framework broadcasts after the dedicated handler has run.

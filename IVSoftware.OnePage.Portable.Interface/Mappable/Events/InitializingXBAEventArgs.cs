@@ -1,4 +1,5 @@
-﻿using IVSoftware.Portable.Xml.Linq;
+﻿using IVSoftware.Portable.Common.Attributes;
+using IVSoftware.Portable.Xml.Linq;
 using System;
 
 namespace IVSoftware.OnePage.Portable.Interface.Mappable.Events;
@@ -10,7 +11,8 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Events;
 /// This payload does not restore XBA to IOnePageMappable.
 /// Runtime event dispatch and attachment are responsibilities of the implementation.
 /// </remarks>
-public class InitializingXBAEventArgs : EventArgs
+[Probationary("Superceded by opm.WithSelfBind() but keep as internal in case we end up needing it.")]
+class InitializingXBAEventArgs : EventArgs
 {
     /// <summary>
     /// Retains the proposed attribute before an initialization handler customizes it.

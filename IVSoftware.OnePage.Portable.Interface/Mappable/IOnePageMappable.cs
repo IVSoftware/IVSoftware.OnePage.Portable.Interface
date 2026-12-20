@@ -6,10 +6,12 @@ using IVSoftware.OnePage.Portable.Interface.Mappable.PCI;
 using IVSoftware.OnePage.Portable.Interface.NavSearchBar;
 using IVSoftware.OnePage.Portable.Interface.Views;
 using IVSoftware.OnePage.Portable.Interface.Views.Events;
+using IVSoftware.OnePage.Portable.Mappable.Agent;
 using IVSoftware.Portable.Xml.Linq;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Xml.Linq;
 
@@ -56,5 +58,16 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable
         IOnePagePortableContext PortableContext { get; }
 
         IOnePagePlatformContext? PlatformContext { get; }
+
+        /// <summary>
+        /// Provides an awaitable readiness signal defined by the implementation.
+        /// </summary>
+        [AgentSkill<OnePageAgentSkill>(
+            OnePageAgentSkill.AwaitableReadiness,
+            "Represents a one-time readiness signal for this instance.",,
+            "Often, but not always, a OnePage CTor will call _ = InitializeAsync(), a method that returns Task",
+            "In this case, dev can assign its return value to Ready",
+            "Use Task.CompletedTask when there is no readiness work to await.")]
+        Task Ready { get; }
     }
 }

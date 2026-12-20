@@ -64,7 +64,7 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable
         /// </summary>
         [AgentSkill<OnePageAgentSkill>(
             OnePageAgentSkill.AwaitableReadiness,
-            "Represents a one-time readiness signal for this instance.",,
+            "Represents a one-time readiness signal for this instance.",
             "Often, but not always, a OnePage CTor will call _ = InitializeAsync(), a method that returns Task",
             "In this case, dev can assign its return value to Ready",
             "Use Task.CompletedTask when there is no readiness work to await.")]

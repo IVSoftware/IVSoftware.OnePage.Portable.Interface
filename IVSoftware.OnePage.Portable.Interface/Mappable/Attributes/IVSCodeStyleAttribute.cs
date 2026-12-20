@@ -1,53 +1,49 @@
 using System;
-using System.Collections.Generic;
 
 namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
 {
     /// <summary>
-    /// Identifies a coding convention demonstrated by the annotated declaration.
+    /// Identifies a coding convention through the shared agent-skill guidance contract.
     /// </summary>
     /// <remarks>
     /// Preserve the convention when editing the declaration and use it as a
     /// reference for similar code. This annotation grants no editing permission.
     /// </remarks>
     [AttributeUsage(AttributeTargets.All, AllowMultiple = true, Inherited = false)]
-    internal class IVSCodeStyleAttribute : Attribute
+    internal class IVSCodeStyleAttribute : AgentSkillAttribute
     {
+        /// <summary>
+        /// Supplies a readable style specialization of the shared skill and guidance metadata.
+        /// </summary>
         public IVSCodeStyleAttribute(string style, params string[] guidance)
+            : base(style, guidance)
         {
-            Style = style;
-            Guidance = guidance == null || guidance.Length == 0
-                ? Array.Empty<string>()
-                : Array.AsReadOnly((string[])guidance.Clone());
         }
 
         /// <summary>
-        /// Names the coding convention to follow.
+        /// Names the coding convention using the shared skill identity.
         /// </summary>
-        public string Style { get; }
-
-        /// <summary>
-        /// Preserves the maintainer's additional style guidance in declaration order.
-        /// </summary>
-        public IReadOnlyList<string> Guidance { get; }
+        public string Style => Skill;
     }
 
     /// <summary>
-    /// Classifies a coding convention using the owning domain's style enum.
+    /// Classifies a coding convention through the shared typed agent-skill contract.
     /// </summary>
     [AttributeUsage(AttributeTargets.All, AllowMultiple = true, Inherited = false)]
-    internal sealed class IVSCodeStyleAttribute<TStyle> : IVSCodeStyleAttribute
+    internal sealed class IVSCodeStyleAttribute<TStyle> : AgentSkillAttribute<TStyle>
         where TStyle : struct, Enum
     {
+        /// <summary>
+        /// Retains the owning style enum while reusing shared guidance storage.
+        /// </summary>
         public IVSCodeStyleAttribute(TStyle style, params string[] guidance)
-            : base(style.ToString(), guidance)
+            : base(style, guidance)
         {
-            Category = style;
         }
 
         /// <summary>
-        /// Preserves the enum identity for grouping examples of the same convention.
+        /// Names the coding convention using the shared skill identity.
         /// </summary>
-        public TStyle Category { get; }
+        public string Style => Skill;
     }
 }

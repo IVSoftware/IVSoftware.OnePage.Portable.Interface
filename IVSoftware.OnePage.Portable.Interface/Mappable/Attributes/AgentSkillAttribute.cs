@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
 {
     /// <summary>
-    /// Identifies a OnePage skill demonstrated by the annotated declaration.
+    /// Identifies an agent skill demonstrated by the annotated declaration.
     /// </summary>
     /// <remarks>
     /// Study the surrounding implementation and distill reusable lessons
@@ -14,6 +14,9 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
     [AttributeUsage(AttributeTargets.All, AllowMultiple = true, Inherited = false)]
     public class AgentSkillAttribute : OnePageAttribute
     {
+        /// <summary>
+        /// Retains the skill name and a defensive snapshot of its guidance.
+        /// </summary>
         public AgentSkillAttribute(string skill, params string[] guidance)
         {
             Skill = skill;
@@ -37,9 +40,12 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
     /// Classifies a teaching example using the owning domain's skill enum.
     /// </summary>
     [AttributeUsage(AttributeTargets.All, AllowMultiple = true, Inherited = false)]
-    public sealed class AgentSkillAttribute<TSkill> : AgentSkillAttribute
+    public class AgentSkillAttribute<TSkill> : AgentSkillAttribute
         where TSkill : struct, Enum
     {
+        /// <summary>
+        /// Retains the typed skill identity while sharing guidance storage with the base contract.
+        /// </summary>
         public AgentSkillAttribute(TSkill skill, params string[] guidance)
             : base(skill.ToString(), guidance)
         {

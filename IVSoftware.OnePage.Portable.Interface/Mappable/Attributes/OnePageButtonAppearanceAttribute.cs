@@ -15,6 +15,7 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
     {
         Button,
         Link,
+        GlyphOnLeft,
     }
 
     [AttributeUsage(AttributeTargets.Enum, AllowMultiple = false, Inherited = false)]

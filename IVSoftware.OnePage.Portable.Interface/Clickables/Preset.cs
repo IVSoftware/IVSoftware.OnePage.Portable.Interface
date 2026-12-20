@@ -36,6 +36,17 @@ namespace IVSoftware.OnePage.Portable.Interface.Clickables
     }
 
     [DualKeyLookupIgnore]
+    [OnePageButtonAppearance(OnePageButtonAppearance.GlyphOnLeft)]
+    public enum ApplyCancelGOL
+    {
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Checked)]
+        Apply,
+
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Unchecked)]
+        Cancel,
+    }
+
+    [DualKeyLookupIgnore]
     public enum SaveClose
     {
         Save,

@@ -7,7 +7,12 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Enums
     public enum ModelChangeAuthority
     {
         /// <summary>
-        /// Change is taking place prior to joining the Framework.Model
+        /// General purpose suspension for protecting arbitrary End User Developer (EFD) actions.
+        /// </summary>
+        Suspend,
+
+        /// <summary>
+        /// Change is taking place prior to joining the Framework.Model.
         /// </summary>
         Bootstrap,
 
@@ -22,12 +27,12 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Enums
         SortAttributes,
 
         /// <summary>
-        /// Protects work performed in response to XBoundAttribute.ObjectBound (XBA Added)
+        /// Protects work performed in response to XBoundAttribute.ObjectBound (XBA Added).
         /// </summary>
         ObjectBound,
 
         /// <summary>
-        /// Protects work performed in response to XBoundAttribute.BoundObjectChanged (Tag property change)
+        /// Protects work performed in response to XBoundAttribute.BoundObjectChanged (Tag property change).
         /// </summary>
         BoundObjectChanged,
     }

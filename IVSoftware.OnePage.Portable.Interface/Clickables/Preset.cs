@@ -25,7 +25,7 @@ namespace IVSoftware.OnePage.Portable.Interface.Clickables
     }
 
     [DualKeyLookupIgnore]
-    [OnePageButtonAppearance(OnePageButtonAppearance.Link)]
+    [OnePageHButtonAppearance(OnePageHButtonAppearance.Link)]
     public enum ApplyCancelLink
     {
         [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Checked)]
@@ -36,8 +36,48 @@ namespace IVSoftware.OnePage.Portable.Interface.Clickables
     }
 
     [DualKeyLookupIgnore]
-    [OnePageButtonAppearance(OnePageButtonAppearance.GlyphOnLeft)]
+    [OnePageHButtonAppearance(OnePageHButtonAppearance.GlyphPlusText)]
     public enum ApplyCancelGOL
+    {
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Checked)]
+        Apply,
+
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Unchecked)]
+        Cancel,
+    }
+
+    [DualKeyLookupIgnore]
+    [OnePageHButtonAppearance(
+        OnePageHButtonAppearance.GlyphPlusText |
+        OnePageHButtonAppearance.GlyphOnRight)]
+    public enum ApplyCancelGOR
+    {
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Checked)]
+        Apply,
+
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Unchecked)]
+        Cancel,
+    }
+
+    [DualKeyLookupIgnore]
+    [OnePageHButtonAppearance(
+        OnePageHButtonAppearance.Link |
+        OnePageHButtonAppearance.GlyphPlusText)]
+    public enum ApplyCancelLinkGOL
+    {
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Checked)]
+        Apply,
+
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Unchecked)]
+        Cancel,
+    }
+
+    [DualKeyLookupIgnore]
+    [OnePageHButtonAppearance(
+        OnePageHButtonAppearance.Link |
+        OnePageHButtonAppearance.GlyphPlusText |
+        OnePageHButtonAppearance.GlyphOnRight)]
+    public enum ApplyCancelLinkGOR
     {
         [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Checked)]
         Apply,

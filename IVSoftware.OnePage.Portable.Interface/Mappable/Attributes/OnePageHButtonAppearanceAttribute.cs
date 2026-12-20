@@ -11,22 +11,31 @@ using System.Text;
 
 namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
 {
-    public enum OnePageButtonAppearance
+    /// <summary>
+    /// Styles the horizontal content of a non-square button, regardless of stack orientation.
+    /// </summary>
+    /// <remarks>
+    /// GlyphPlusText places the glyph on the left unless GlyphOnRight is also set.
+    /// GlyphOnRight alone leaves the caption text-only.
+    /// </remarks>
+    [Flags]
+    public enum OnePageHButtonAppearance
     {
-        Button,
-        Link,
-        GlyphOnLeft,
+        Button = 0,
+        Link = 1 << 0,
+        GlyphPlusText = 1 << 1,
+        GlyphOnRight = 1 << 2,
     }
 
     [AttributeUsage(AttributeTargets.Enum, AllowMultiple = false, Inherited = false)]
-    public class OnePageButtonAppearanceAttribute : OnePageAttribute
+    public class OnePageHButtonAppearanceAttribute : OnePageAttribute
     {
-        public OnePageButtonAppearanceAttribute(OnePageButtonAppearance style)
+        public OnePageHButtonAppearanceAttribute(OnePageHButtonAppearance style)
         {
             Style = style;
         }
 
-        public OnePageButtonAppearance Style { get; }
+        public OnePageHButtonAppearance Style { get; }
     }
 
 }

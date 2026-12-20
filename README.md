@@ -127,26 +127,37 @@ Visual Studio's personal snippet locations follow the
 
 ### 1.0.0-beta.9
 
-Adds `IOnePageFramework` in
-`IVSoftware.OnePage.Portable.Interface.Mappable`. It exposes the canonical
-model, readiness state, suspension status, deck creation, temporary identity
-allocation, and synchronous event dispatch through a portable instance contract.
+Updates the portable participation contracts:
 
-Mappable retains `Framework.Model` and its existing static entry points as a
-facade over one fixed owner; `Framework.Instance` exposes that owner through
-`IOnePageFramework`. The model root and event subscriptions are shared between
-both access paths. The typed `PreviewType` event remains a Mappable API because
-its event arguments belong to Mappable.
+- Removes `IOnePageMappable.XBA` and adds `Task Ready { get; }`. Implementations
+  and forwarding peers must provide their instance's readiness signal; use
+  `Task.CompletedTask` when no readiness work is needed. Consumers must stop
+  using `XBA`; the model remains accessible through `XOP`.
+- `IOnePageDualKeyLookup` now also participates as `IOnePageMappable`, exposes
+  `Remove(XElement)` and `Remove(Enum)`, and declares an unambiguous `Count`.
+- Adds nullable `IOnePageButton.GlyphAutoPadding`. Implementations interpret
+  the requested glyph sizing; `null` defers to the presentation's style.
 
-Removes `IOnePageMappable.XBA`. This is a breaking contract change: implementations,
-delegating properties, and consumers must stop using that member and rebuild.
-The model remains accessible through `XOP`.
+These are breaking changes for implementing and forwarding classes. Update
+those classes and rebuild consumers. `IOnePageFramework` and
+`InitializingXBAEventArgs` remain internal implementation candidates and are
+not public APIs supplied by this package.
 
-Adds `InitializingXBAEventArgs` in `Mappable.Events`, retaining a mutable proposed
-`XBoundAttribute` as its public `XBA` property. The property belongs to the
-initialization payload, not to `IOnePageMappable`. Implementations may replace
-the proposal before attachment. Runtime dispatch and migration of existing
-Mappable XBA customization are deferred; this package supplies the contract only.
+Adds `OnePageBooleanAttribute`, `OnePageBooleanFlagsAttribute`, and
+`OnePageBooleanPolicy` for declaring Boolean intent on enum members and the
+policy for combining active flags. These attributes supply metadata; Boolean
+resolution belongs to the consuming implementation.
+
+Adds repeatable free-form and strongly typed `AgentSkill` and `OnePageCodeStyle`
+annotations. Guidance is retained in declaration order as a defensive snapshot.
+`AgentAttribute` also retains explanatory `Notes` alongside its change guidance;
+text-only guidance retains the `ExplicitlyNotApproved` policy. Adds the portable
+`ModelChangeAuthority` enum for identifying model-change participation.
+
+Embeds the `StdOnePageIcons` glyph catalog in the declaring assembly and includes
+the optional `tools/fonts/onepage-icons.ttf` font and seven curated C# snippets.
+Font registration and snippet installation are explicit application/developer
+steps described above; restoring the package does not perform them.
 
 Retains the beta.8 canonical attribute order and XBoundObject `2.1.3-beta.0`
 dependency. Publish this Interface contract before adopting it across package

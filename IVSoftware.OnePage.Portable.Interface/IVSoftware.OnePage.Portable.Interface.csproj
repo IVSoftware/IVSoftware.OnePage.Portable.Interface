@@ -72,6 +72,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<!-- GlyphProvider indexes the map by the assembly declaring StdOnePageIcons. -->
+		<None Remove="Resources\Fonts\onepage-icons\config.json" />
+		<EmbeddedResource Include="Resources\Fonts\onepage-icons\config.json" />
 		<PackageReference Include="IVSoftware.GlyphProvider.Portable" Version="1.2.0-rc" />
 	</ItemGroup>
 </Project>

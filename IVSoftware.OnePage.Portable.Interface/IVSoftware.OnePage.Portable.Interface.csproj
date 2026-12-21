@@ -1,70 +1,82 @@
 <Project Sdk="Microsoft.NET.Sdk">
+	<Import Project="$(MSBuildThisFileDirectory)..\..\Commit.All.Repos\OnePage.Source.prop" Condition="Exists('$(MSBuildThisFileDirectory)..\..\Commit.All.Repos\OnePage.Source.prop')" />
 
-  <PropertyGroup>
-    <TargetFramework>netstandard2.0</TargetFramework>
-	  <LangVersion>latest</LangVersion>
-	  <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<LangVersion>latest</LangVersion>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
 
-  <PropertyGroup>
-    <RootNamespace>IVSoftware.OnePage.Portable.Interface</RootNamespace>
-    <AssemblyName>IVSoftware.OnePage.Portable.Interface</AssemblyName>
-    <Title>IVSoftware.OnePage.Portable.Interface</Title>
-    <PackageId>IVSoftware.OnePage.Portable.Interface</PackageId>
-    <Description>Portable OnePage contracts, supporting attributes, and enums shared by OnePage implementations and platform presentations.</Description>
-    <PackageTags>onepage;portable;netstandard;prisma;interfaces;contracts;attributes;enums</PackageTags>
-    <RepositoryType>git</RepositoryType>
-    <RepositoryUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Interface.git</RepositoryUrl>
-    <PackageProjectUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Interface.git</PackageProjectUrl>
-    <BaseVersion>1.0.0</BaseVersion>
-    <VersionPrefix>$(BaseVersion)</VersionPrefix>
-    <VersionSuffix>beta.5</VersionSuffix>
-    <AssemblyVersion>$(BaseVersion).0</AssemblyVersion>
-    <FileVersion>$(AssemblyVersion)</FileVersion>
-    <IsPackable>true</IsPackable>
-    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <Authors>Thomas C. Gregor</Authors>
-    <Owners>IVSoftware LLC</Owners>
-    <Copyright>Copyright © 2026 IVSoftware LLC</Copyright>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-    <PackageReleaseNotes>1.0.0-beta.5: Renames OnePageTemplateAttribute to OnePageTypeAttribute and moves it from Views.Attributes to Mappable.Attributes; Type replaces Template. Adds OnePageType(string) for unilateral declarations: Name is retained and the nullable Type property remains null. OnePageType and OnePageTypes target Enum, Field, and Interface and declare required types or contracts on the identity's XOP. OnePageType remains single-use; OnePageTypes allows multiple annotations to combine typed and unilateral requirements. Runtime name resolution and plural realization remain deferred. Adds OnePageDefaultAttribute and GetOnePageDefault(Type), returning Enum? or null when absent and using ThrowHard for duplicate defaults or a non-enum receiver. Adds OnePageBootstrapAttribute: a marked view must have its platform handler before splash release; host-side readiness enforcement is deferred. Retains beta.4 contracts, canonical XML-name enums, and the local snippet installer. Beta releases do not provide a stable API guarantee.</PackageReleaseNotes>
-    <DebugType>embedded</DebugType>
-  </PropertyGroup>
+	<PropertyGroup>
+		<RootNamespace>IVSoftware.OnePage.Portable.Interface</RootNamespace>
+		<AssemblyName>IVSoftware.OnePage.Portable.Interface</AssemblyName>
+		<Title>IVSoftware.OnePage.Portable.Interface</Title>
+		<PackageId>IVSoftware.OnePage.Portable.Interface</PackageId>
+		<Description>Portable OnePage contracts, supporting attributes, and enums shared by OnePage implementations and platform presentations.</Description>
+		<PackageTags>onepage;portable;netstandard;prisma;interfaces;contracts;attributes;enums</PackageTags>
+		<RepositoryType>git</RepositoryType>
+		<RepositoryUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Interface.git</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Interface.git</PackageProjectUrl>
+		<BaseVersion>1.0.0</BaseVersion>
+		<VersionPrefix>$(BaseVersion)</VersionPrefix>
+		<VersionSuffix>beta.9</VersionSuffix>
+		<AssemblyVersion>$(BaseVersion).0</AssemblyVersion>
+		<FileVersion>$(AssemblyVersion)</FileVersion>
+		<IsPackable>true</IsPackable>
+		<GeneratePackageOnBuild Condition="'$(Configuration)' != 'Debug' Or ('$(OPDebugWithInterfaceSource)' != 'true' And '$(OPDebugWithPortableMappableSource)' != 'true' And '$(OPDebugWithMauiMappableSource)' != 'true')">true</GeneratePackageOnBuild>
+		<Authors>Thomas C. Gregor</Authors>
+		<Owners>IVSoftware LLC</Owners>
+		<Copyright>Copyright © 2026 IVSoftware LLC</Copyright>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
+		<PackageReleaseNotes>1.0.0-beta.9: Removes IOnePageMappable.XBA and adds Task Ready. IOnePageDualKeyLookup now participates as IOnePageMappable and adds removal overloads and an unambiguous Count. Adds nullable IOnePageButton.GlyphAutoPadding, Boolean declaration/policy metadata, repeatable AgentSkill and OnePageCodeStyle annotations, AgentAttribute.Notes, and ModelChangeAuthority. Embeds the OnePage glyph catalog and includes the optional icon font and seven C# snippets for explicit installation. IOnePageFramework and InitializingXBAEventArgs remain internal. Implementing/forwarding classes and consumers must be updated and rebuilt. Retains beta.8 canonical enum ordering and XBoundObject 2.1.3-beta.0. Beta releases do not provide a stable API guarantee.</PackageReleaseNotes>
+		<DebugType>embedded</DebugType>
+	</PropertyGroup>
 
-  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
-    <AssemblyOriginatorKeyFile>D:\PFX\ivsoft-240410.pfx</AssemblyOriginatorKeyFile>
-    <SignAssembly>true</SignAssembly>
-  </PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
+		<AssemblyOriginatorKeyFile>D:\PFX\ivsoft-240410.pfx</AssemblyOriginatorKeyFile>
+		<SignAssembly>true</SignAssembly>
+	</PropertyGroup>
 
-  <ItemGroup>
-    <None Include="..\README.md" Pack="true" PackagePath="/" />
-    <None Include="..\LICENSE.txt" Pack="true" PackagePath="/" />
-    <None Update="tools/Install-IVSSnippets.ps1" Pack="true" PackagePath="tools/" />
-    <None Remove="img\ivs-nuget-logo.8.png" />
-    <None Include="img\ivs-nuget-logo.8.png" Pack="true" PackagePath="/" />
-  </ItemGroup>
+	<ItemGroup>
+		<None Include="..\README.md" Pack="true" PackagePath="/" />
+		<None Include="..\LICENSE.txt" Pack="true" PackagePath="/" />
+		<None Update="tools/Install-IVSSnippets.ps1" Pack="true" PackagePath="tools/Install-IVSSnippets.ps1" />
+		<None Update="tools/fonts/onepage-icons.ttf" Pack="true" PackagePath="tools/fonts/onepage-icons.ttf" />
+		<None Update="tools/snippets/one-page.snippet" Pack="true" PackagePath="tools/snippets/one-page.snippet" />
+		<None Remove="img\ivs-nuget-logo.8.png" />
+		<None Include="img\ivs-nuget-logo.8.png" Pack="true" PackagePath="/" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Clickables\" />
-    <Folder Include="Deck\Events\" />
-    <Folder Include="Deck\Legacy\" />
-  </ItemGroup>
+	<ItemGroup>
+		<Folder Include="Clickables\" />
+		<Folder Include="Deck\Events\" />
+		<Folder Include="Deck\Legacy\" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="IVSoftware.Portable.Common" Version="1.1.2" />
-    <PackageReference Include="IVSoftware.Portable.Disposable" Version="2.0.0" />
-    <PackageReference Include="IVSoftware.Portable.Disposable.AuthorityEpochProvider" Version="1.0.3" />
-    <PackageReference Include="IVSoftware.Portable.SQLiteMarkdown" Version="1.0.2-rc" />
-    <PackageReference Include="IVSoftware.Portable.WatchdogTimer" Version="2.0.0-rc" />
-    <PackageReference Include="IVSoftware.Portable.Xml.Linq.XBoundObject" Version="2.1.2-rc" />
-    <PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
-  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="IVSoftware.Portable.Common" Version="1.1.2" />
 
-  <ItemGroup>
-    <PackageReference Include="IVSoftware.GlyphProvider.Portable" Version="1.2.0-rc" />
-  </ItemGroup>
+		<PackageReference Include="IVSoftware.Portable.Disposable" Version="2.0.0" />
+
+		<PackageReference Include="IVSoftware.Portable.Disposable.AuthorityEpochProvider" Version="1.0.3" />
+
+		<PackageReference Include="IVSoftware.Portable.SQLiteMarkdown" Version="1.0.2-rc" />
+
+		<PackageReference Include="IVSoftware.Portable.WatchdogTimer" Version="2.0.0-rc" />
+
+		<PackageReference Include="IVSoftware.Portable.Xml.Linq.XBoundObject" Version="2.1.3-beta.0" />
+
+		<PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- GlyphProvider indexes the map by the assembly declaring StdOnePageIcons. -->
+		<None Remove="Resources\Fonts\onepage-icons\config.json" />
+		<EmbeddedResource Include="Resources\Fonts\onepage-icons\config.json" />
+		<PackageReference Include="IVSoftware.GlyphProvider.Portable" Version="1.2.0-rc" />
+	</ItemGroup>
 </Project>

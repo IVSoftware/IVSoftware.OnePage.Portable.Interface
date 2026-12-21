@@ -223,6 +223,11 @@ public sealed class Nemesis_Beta5ContractTests
     {
         var assembly = typeof(IOnePageMappable).Assembly;
         Assert.AreSame(assembly, typeof(IOnePageConfigurable).Assembly);
+        var exportedNames = assembly.GetExportedTypes().Select(type => type.FullName).ToArray();
+        CollectionAssert.DoesNotContain(exportedNames, "IVSoftware.OnePage.Portable.Interface.Mappable.IOnePageFramework");
+        CollectionAssert.DoesNotContain(exportedNames, "IVSoftware.OnePage.Portable.Interface.Mappable.Events.InitializingXBAEventArgs");
+        Assert.IsNull(typeof(IOnePageMappable).GetProperty("XBA"));
+        Assert.AreSame(assembly, typeof(IOnePageBindableConfiguration).Assembly);
         Assert.AreSame(assembly, typeof(OnePageTypeAttribute).Assembly);
         Assert.AreSame(assembly, typeof(OnePageDefaultAttribute).Assembly);
         Assert.AreSame(assembly, typeof(OnePageBootstrapAttribute).Assembly);
@@ -231,8 +236,8 @@ public sealed class Nemesis_Beta5ContractTests
         Assert.IsFalse(AppDomain.CurrentDomain.GetAssemblies().Any(loaded => loaded.GetName().Name == "IVSoftware.OnePage.Portable.Mappable"));
         Assert.IsNull(assembly.GetType("IVSoftware.OnePage.Portable.Interface.Views.Attributes.OnePageTemplateAttribute"));
         Assert.IsNull(assembly.GetType("IVSoftware.OnePage.Portable.Interface.Views.Attributes.OnePageTypeAttribute"));
-        Assert.IsTrue(typeof(IOnePageConfigurable).GetProperty("Configuration")!.GetMethod!.IsPublic);
-        Assert.IsTrue(typeof(IOnePageConfigurable).GetProperty("Configuration")!.SetMethod!.IsPublic);
+        Assert.IsTrue(typeof(IOnePageBindableConfiguration).GetProperty("Configuration")!.GetMethod!.IsPublic);
+        Assert.IsTrue(typeof(IOnePageBindableConfiguration).GetProperty("Configuration")!.SetMethod!.IsPublic);
         Assert.IsNull(typeof(IOnePageConfigurable).GetProperty("Config"));
     }
 

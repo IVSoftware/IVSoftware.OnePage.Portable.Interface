@@ -74,16 +74,53 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable
     /// </summary>
     public interface IOnePageTypeExchangeAbstraction { }
 
+    /// <summary>
+    /// Applies configuration without requiring bindable state properties.
+    /// </summary>
     public interface IOnePageConfigurable
     {
+        /// <summary>
+        /// Applies the configuration identified by its type.
+        /// </summary>
         void Configure(Type type);
+
+        /// <summary>
+        /// Applies the configuration identified by an enum type.
+        /// </summary>
         void Configure<T>() where T : struct, Enum;
+
+        /// <summary>
+        /// Applies the configuration identified by a preset.
+        /// </summary>
         void Configure(Enum preset);
 
+        /// <summary>
+        /// Announces a configuration change with an optional specialized payload.
+        /// </summary>
+        /// <remarks>
+        /// Implementations may supply EventArgs.Empty or ConfigurationChangedEventArgs.
+        /// Subscribers must not assume a specialized payload.
+        /// </remarks>
+        event EventHandler ConfigurationChanged;
+    }
+
+    /// <summary>
+    /// Exposes writable configuration state for binding independently of Configure operations.
+    /// </summary>
+    /// <remarks>
+    /// These properties expose current state; they do not preserve an earlier notification's state.
+    /// Implementations define how property changes coordinate with configuration and notifications.
+    /// </remarks>
+    public interface IOnePageBindableConfiguration
+    {
+        /// <summary>
+        /// Gets or sets the current configuration type.
+        /// </summary>
         Type? Configuration { get; set; }
 
+        /// <summary>
+        /// Gets or sets the current preset.
+        /// </summary>
         Enum? Preset { get; set; }
-
-        event EventHandler<ConfigurationChangedEventArgs> ConfigurationChanged;
     }
 }

@@ -6,6 +6,7 @@ using IVSoftware.OnePage.Portable.Interface.NavSearchBar;
 using IVSoftware.OnePage.Portable.Interface.Views;
 using IVSoftware.OnePage.Portable.Interface.Views.Events;
 using System;
+using System.Collections.Generic;
 
 namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
 {
@@ -40,18 +41,43 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
     public sealed class AgentAttribute : OnePageAttribute
     {
         public AgentAttribute(AgentGuidance guidance)
+            : this(guidance, Array.Empty<string>())
         {
-            Guidance = guidance;
         }
 
         public AgentAttribute(string guidance)
+            : this(guidance, Array.Empty<string>())
         {
+        }
+
+        /// <summary>
+        /// Text alone retains the existing ExplicitlyNotApproved policy.
+        /// </summary>
+        public AgentAttribute(string guidance, params string[] moreGuidance)
+        {
+            Guidance = AgentGuidance.ExplicitlyNotApproved;
+            var notes = new string[1 + (moreGuidance?.Length ?? 0)];
+            notes[0] = guidance;
+            moreGuidance?.CopyTo(notes, 1);
+            Notes = Array.AsReadOnly(notes);
+        }
+
+        public AgentAttribute(AgentGuidance guidance, params string[] moreGuidance)
+        {
+            Guidance = guidance;
+            Notes = moreGuidance == null || moreGuidance.Length == 0
+                ? Array.Empty<string>()
+                : Array.AsReadOnly((string[])moreGuidance.Clone());
         }
 
         /// <summary>
         /// Gets the maintainer's change guidance.
         /// </summary>
         public AgentGuidance Guidance { get; }
-    }
 
+        /// <summary>
+        /// Gets all guidance text in declaration order, including the first string.
+        /// </summary>
+        public IReadOnlyList<string> Notes { get; }
+    }
 }

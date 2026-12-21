@@ -24,17 +24,60 @@ implementations and platform presentations.
 
 Package ID: `IVSoftware.OnePage.Portable.Interface`
 
-Version: `1.0.0-beta.5`
+Version: `1.0.0-beta.9`
 
 Targets .NET Standard 2.0.
 
 ## Installation
 
 ```shell
-dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-beta.5
+dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-beta.9
 ```
 
+## Optional OnePage icons in .NET MAUI
+
+The assembly embeds the glyph catalog for `StdOnePageIcons`. The package
+also includes `tools/fonts/onepage-icons.ttf` for apps that render those
+icons. Installing the package leaves font registration to your app.
+
+1. Copy `tools/fonts/onepage-icons.ttf` from the restored package into your
+   app's `Resources/Fonts/` folder.
+2. Check that the file's build action is `MauiFont`. If the project already
+   includes `Resources\Fonts\*` as `MauiFont`, skip this XML. Otherwise add
+   the following to the app's project file.
+
+   ```xml
+   <ItemGroup>
+       <MauiFont Include="Resources\Fonts\onepage-icons.ttf" />
+   </ItemGroup>
+   ```
+
+3. In `MauiProgram.CreateMauiApp`, register the alias used by the catalog.
+   If you already call `ConfigureFonts`, add the `AddFont` line to that callback.
+
+   ```csharp
+   builder.ConfigureFonts(fonts =>
+   {
+       fonts.AddFont("onepage-icons.ttf", "onepage-icons");
+   });
+   ```
+
 ## Install IVSoftware code snippets
+
+The Interface package includes seven C# shortcuts in `tools/snippets/one-page.snippet`.
+
+| Shortcut | Expands to |
+| --- | --- |
+| `opportable` | Portable component contract and implementation |
+| `opmaui` | Matching MAUI control and peer attachment |
+| `opxbvp` | Two-way MAUI bindable property registration |
+| `opbvp` | Property that notifies when its value changes |
+| `opsvp` | Property that creates its value on first access |
+| `oplfx` | Local functions region |
+| `opregionendregion` | Named region with matching opening and closing labels |
+
+Use the same component name in `opportable` and `opmaui`. The templates assume
+the corresponding OnePage base classes are available in your project.
 
 The Interface package includes `tools/Install-IVSSnippets.ps1`. It discovers
 snippets across locally restored NuGet packages, including packages with other
@@ -44,7 +87,7 @@ or download packages. Snippets still ship with their owning packages.
 Run it from the restored Interface package directory in PowerShell 5.1 or newer;
 Developer PowerShell is optional. Locate the package folder with
 `dotnet nuget locals global-packages --list`, then open
-`ivsoftware.onepage.portable.interface/1.0.0-beta.5` beneath that location.
+`ivsoftware.onepage.portable.interface/1.0.0-beta.9` beneath that location.
 
 ```powershell
 # Preview all detected Visual Studio destinations; no files are changed.
@@ -81,6 +124,115 @@ Visual Studio's personal snippet locations follow the
 [Microsoft snippet guide](https://learn.microsoft.com/en-us/visualstudio/ide/walkthrough-creating-a-code-snippet).
 
 ## Release notes
+
+### 1.0.0-beta.9
+
+Updates the portable participation contracts:
+
+- Removes `IOnePageMappable.XBA` and adds `Task Ready { get; }`. Implementations
+  and forwarding peers must provide their instance's readiness signal; use
+  `Task.CompletedTask` when no readiness work is needed. Consumers must stop
+  using `XBA`; the model remains accessible through `XOP`.
+- `IOnePageDualKeyLookup` now also participates as `IOnePageMappable`, exposes
+  `Remove(XElement)` and `Remove(Enum)`, and declares an unambiguous `Count`.
+- Adds nullable `IOnePageButton.GlyphAutoPadding`. Implementations interpret
+  the requested glyph sizing; `null` defers to the presentation's style.
+
+These are breaking changes for implementing and forwarding classes. Update
+those classes and rebuild consumers. `IOnePageFramework` and
+`InitializingXBAEventArgs` remain internal implementation candidates and are
+not public APIs supplied by this package.
+
+Adds `OnePageBooleanAttribute`, `OnePageBooleanFlagsAttribute`, and
+`OnePageBooleanPolicy` for declaring Boolean intent on enum members and the
+policy for combining active flags. These attributes supply metadata; Boolean
+resolution belongs to the consuming implementation.
+
+Adds repeatable free-form and strongly typed `AgentSkill` and `OnePageCodeStyle`
+annotations. Guidance is retained in declaration order as a defensive snapshot.
+`AgentAttribute` also retains explanatory `Notes` alongside its change guidance;
+text-only guidance retains the `ExplicitlyNotApproved` policy. Adds the portable
+`ModelChangeAuthority` enum for identifying model-change participation.
+
+Embeds the `StdOnePageIcons` glyph catalog in the declaring assembly and includes
+the optional `tools/fonts/onepage-icons.ttf` font and seven curated C# snippets.
+Font registration and snippet installation are explicit application/developer
+steps described above; restoring the package does not perform them.
+
+Retains the beta.8 canonical attribute order and XBoundObject `2.1.3-beta.0`
+dependency. Publish this Interface contract before adopting it across package
+consumer boundaries; the Mappable implementation is released separately.
+
+### 1.0.0-beta.8
+
+Corrects the declaration order of `StdOnePageXAttributeName` so `opid` sorts first.
+The attribute vocabulary stays the same; the first four implicit numeric values
+change from beta.7:
+
+| Member | beta.7 | beta.8 |
+| --- | --- | --- |
+| `opid` | 3 | 0 |
+| `type` | 0 | 1 |
+| `opdkl` | 1 | 2 |
+| `opm` | 2 | 3 |
+
+`opview=4` and subsequent attribute values remain unchanged. Rebuild consumers
+because enum constants can be embedded in compiled assemblies, and review any
+stored numeric values before upgrading. This release does not migrate stored
+values automatically. `StdOnePageXElementName` and its declaration order are
+unchanged.
+
+Retains beta.7 contracts and the XBoundObject `2.1.3-beta.0` dependency.
+
+### 1.0.0-beta.7
+
+Consolidates `StdOnePageXAttributeName` and `StdOnePageXElementName` in
+`IVSoftware.OnePage.Portable.Interface.Mappable.Enums`. The corrected definitions
+formerly in `Interface.Enums`, including `opdkl`, move into this canonical home
+and replace the stale duplicates. Each enum has one public type identity.
+The vocabulary belongs with the common `IOnePageMappable` participation contract.
+
+This is a breaking change. Consumers of the former `Interface.Enums` types must
+update imports, fully qualified references, and aliases to `Mappable.Enums`, then
+rebuild. `Interface.Enums` remains available for other enums such as `Guidance`.
+
+The corrected definitions retain their compiled members, implicit numeric values,
+and declaration order. The replaced legacy `Mappable.Enums` definitions had a
+different vocabulary and numeric order; do not reinterpret their numeric values
+as values of the corrected definitions. Review persisted numeric values and
+references to legacy members when migrating. The canonical lookup attribute is
+`opdkl`, replacing the legacy spelling `dualkeylookup`. Deferred names behind
+`#if false` remain unavailable; this release does not restore them or migrate
+stored XML. Retains the beta.6 configuration contracts.
+
+### 1.0.0-beta.6
+
+Separates configuration operations from bindable state in
+`IVSoftware.OnePage.Portable.Interface.Mappable`:
+
+- `IOnePageConfigurable` retains `Configure(Type)`, `Configure<T>()` (where
+  `T : struct, Enum`), and `Configure(Enum)`.
+- `ConfigurationChanged` now uses `EventHandler`. Implementations may raise it
+  with `EventArgs.Empty` or a specialized payload such as the existing
+  `ConfigurationChangedEventArgs`; a specialized payload is optional.
+- `IOnePageBindableConfiguration` independently exposes writable
+  `Type? Configuration` and `Enum? Preset` properties. Neither interface inherits
+  the other; implementations may provide either role or both.
+
+This is a breaking contract change. Move state-property access to
+`IOnePageBindableConfiguration` and update implementing or forwarding event
+declarations from `EventHandler<ConfigurationChangedEventArgs>` to `EventHandler`.
+Handlers must accept `EventArgs` and check its type before reading a specialized
+payload. Rebuild affected consumers against this version.
+
+Bindable properties expose current state when read; event arguments may describe
+the state associated with a particular notification. The contracts do not
+automatically wire property setters to Configure operations or notifications.
+
+Corrects the snippet installer's package destination to
+`tools/Install-IVSSnippets.ps1`, matching the documented command.
+Retains beta.5 type, default, and bootstrap metadata; runtime name resolution,
+plural realization, and bootstrap readiness enforcement remain separate.
 
 ### 1.0.0-beta.5
 

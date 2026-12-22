@@ -19,7 +19,7 @@
 		<PackageProjectUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Interface.git</PackageProjectUrl>
 		<BaseVersion>1.0.0</BaseVersion>
 		<VersionPrefix>$(BaseVersion)</VersionPrefix>
-		<VersionSuffix>beta.9</VersionSuffix>
+		<VersionSuffix>beta.10</VersionSuffix>
 		<AssemblyVersion>$(BaseVersion).0</AssemblyVersion>
 		<FileVersion>$(AssemblyVersion)</FileVersion>
 		<IsPackable>true</IsPackable>
@@ -32,7 +32,7 @@
 		<PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-		<PackageReleaseNotes>1.0.0-beta.9: Removes IOnePageMappable.XBA and adds Task Ready. IOnePageDualKeyLookup now participates as IOnePageMappable and adds removal overloads and an unambiguous Count. Adds nullable IOnePageButton.GlyphAutoPadding, Boolean declaration/policy metadata, repeatable AgentSkill and OnePageCodeStyle annotations, AgentAttribute.Notes, and ModelChangeAuthority. Embeds the OnePage glyph catalog and includes the optional icon font and seven C# snippets for explicit installation. IOnePageFramework and InitializingXBAEventArgs remain internal. Implementing/forwarding classes and consumers must be updated and rebuilt. Retains beta.8 canonical enum ordering and XBoundObject 2.1.3-beta.0. Beta releases do not provide a stable API guarantee.</PackageReleaseNotes>
+		<PackageReleaseNotes>1.0.0-beta.10: Breaking change: replaces OnePageButtonAppearance and OnePageButtonAppearanceAttribute with separate OnePageHButtonAppearance/OnePageHButtonAppearanceAttribute and OnePageVButtonAppearance/OnePageVButtonAppearanceAttribute contracts in Mappable.Attributes. Horizontal content uses GlyphOnRight; vertical content uses GlyphOnBottom. Both retain Button, Link, and GlyphPlusText choices. Content arrangement is independent of stack orientation. Update enum annotations, enum references, and attribute readers to the appropriate H/V contract and rebuild consumers. Position flags alone do not enable glyph-plus-text content. Presentation behavior belongs to the consuming implementation. Beta releases do not provide a stable API guarantee.</PackageReleaseNotes>
 		<DebugType>embedded</DebugType>
 	</PropertyGroup>
 

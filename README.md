@@ -24,14 +24,14 @@ implementations and platform presentations.
 
 Package ID: `IVSoftware.OnePage.Portable.Interface`
 
-Version: `1.0.0-beta.9`
+Version: `1.0.0-beta.10`
 
 Targets .NET Standard 2.0.
 
 ## Installation
 
 ```shell
-dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-beta.9
+dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-beta.10
 ```
 
 ## Optional OnePage icons in .NET MAUI
@@ -87,7 +87,7 @@ or download packages. Snippets still ship with their owning packages.
 Run it from the restored Interface package directory in PowerShell 5.1 or newer;
 Developer PowerShell is optional. Locate the package folder with
 `dotnet nuget locals global-packages --list`, then open
-`ivsoftware.onepage.portable.interface/1.0.0-beta.9` beneath that location.
+`ivsoftware.onepage.portable.interface/1.0.0-beta.10` beneath that location.
 
 ```powershell
 # Preview all detected Visual Studio destinations; no files are changed.
@@ -124,6 +124,49 @@ Visual Studio's personal snippet locations follow the
 [Microsoft snippet guide](https://learn.microsoft.com/en-us/visualstudio/ide/walkthrough-creating-a-code-snippet).
 
 ## Release notes
+
+### 1.0.0-beta.10
+
+**Breaking change:** replaces `OnePageButtonAppearance` and
+`OnePageButtonAppearanceAttribute` with separate horizontal and vertical
+appearance contracts in
+`IVSoftware.OnePage.Portable.Interface.Mappable.Attributes`:
+
+| Content arrangement | Annotation | Flags enum | Glyph position modifier |
+| --- | --- | --- | --- |
+| Horizontal | `[OnePageHButtonAppearance(...)]` | `OnePageHButtonAppearance` | `GlyphOnRight` |
+| Vertical | `[OnePageVButtonAppearance(...)]` | `OnePageVButtonAppearance` | `GlyphOnBottom` |
+
+These names describe the button's content arrangement, independently of the
+containing stack's orientation. Both flags enums offer `Button` (zero/default),
+`Link`, and `GlyphPlusText`.
+
+For horizontal content, `GlyphPlusText` places the glyph on the left unless
+`GlyphOnRight` is also set. For vertical content, it places the glyph above
+the caption unless `GlyphOnBottom` is also set. Either position modifier alone
+leaves the caption text-only.
+
+When upgrading, replace the old annotation and flags enum with the H or V
+contract appropriate to the intended content arrangement. Update reflection
+readers to use the corresponding attribute type and its typed `Style` property,
+then rebuild affected consumers.
+
+```csharp
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
+
+[OnePageHButtonAppearance(
+    OnePageHButtonAppearance.GlyphPlusText |
+    OnePageHButtonAppearance.GlyphOnRight)]
+public enum HorizontalActions { Run }
+
+[OnePageVButtonAppearance(
+    OnePageVButtonAppearance.GlyphPlusText |
+    OnePageVButtonAppearance.GlyphOnBottom)]
+public enum VerticalActions { Run }
+```
+
+The attributes declare appearance metadata; rendering belongs to the consuming
+presentation. The old type names are not retained as compatibility aliases.
 
 ### 1.0.0-beta.9
 

@@ -37,7 +37,7 @@ namespace IVSoftware.OnePage.Portable.Interface.Clickables
         [OnePagePreset<Empty>()]
         Hidden,
 
-        [OnePagePreset<Blank>()]
+        [OnePagePreset<Blank1x>()]
         Blank1x,
 
         [OnePagePreset<Blank2x>()]

@@ -57,6 +57,19 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable
 
         IOnePagePortableContext PortableContext { get; }
 
+        /// <summary>
+        /// Returns the attached platform peer, which can be absent during headless use.
+        /// </summary>
+        [OnePageGuidance("Load the platform assemblies for nested controls before creating the page.",
+            "A portable child can be constructed before its native type is available for discovery.")]
+        [AgentSkill<OnePageAgentSkill>(
+            OnePageAgentSkill.Subcomponents,
+            "For a missing native child, inspect PreviewType candidates at portable construction.",
+            "If none are found, preload the assembly of the concrete platform type in UseOnePage before creating the page.",
+            "For example, MAUI can call RuntimeHelpers.RunClassConstructor(typeof(OPLabel).TypeHandle).",
+            "For multiple candidates, inspect the owning control's PreviewType selection.",
+            "If a peer exists but a stack is empty, compare XML child count with projected button count.",
+            "Follow a platform-bound child's PortableContext to the retained portable object. Preserve its identity.")]
         IOnePagePlatformContext? PlatformContext { get; }
 
         /// <summary>

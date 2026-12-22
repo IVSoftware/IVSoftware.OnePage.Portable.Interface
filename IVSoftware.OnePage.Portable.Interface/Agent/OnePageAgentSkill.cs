@@ -18,6 +18,11 @@ namespace IVSoftware.OnePage.Portable.Mappable.Agent
         /// - Resolve permission instead of omitting tests or weakening assertions.
         /// - Review generated limits; never regenerate a baseline merely to pass a failure.
         /// </remarks>
-        ClipboardTestLimitAuthoring
+        ClipboardTestLimitAuthoring,
+
+        /// <summary>
+        /// Covers discovery and attachment of native peers for portable child controls.
+        /// </summary>
+        Subcomponents
     }
 }

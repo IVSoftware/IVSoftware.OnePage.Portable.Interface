@@ -95,13 +95,9 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable
         void Configure(Enum preset);
 
         /// <summary>
-        /// Announces a configuration change with an optional specialized payload.
+        /// Announces completed configuration with the payload consumed by the retained components.
         /// </summary>
-        /// <remarks>
-        /// Implementations may supply EventArgs.Empty or ConfigurationChangedEventArgs.
-        /// Subscribers must not assume a specialized payload.
-        /// </remarks>
-        event EventHandler ConfigurationChanged;
+        event EventHandler<ConfigurationChangedEventArgs> ConfigurationChanged;
     }
 
     /// <summary>

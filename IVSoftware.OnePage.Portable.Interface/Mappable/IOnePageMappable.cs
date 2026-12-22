@@ -34,6 +34,11 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable
         Enum OnePageId { get; set; }
 
         /// <summary>
+        /// Exposes the retained bound credential shared by this component's peers.
+        /// </summary>
+        XBoundAttribute XBA { get; }
+
+        /// <summary>
         /// The XElement that contains OnePage identity information
         /// and often features multiple XBoundAttributes that expose
         /// related interfaces for the common OnePageID.

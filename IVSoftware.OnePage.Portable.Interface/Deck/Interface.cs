@@ -15,12 +15,10 @@ namespace IVSoftware.OnePage.Portable.Interface.Deck
     public interface IOnePageDeck 
         : IOnePageMappable
     {
-        void SetOnePageHot(Enum opHot);
     }
 
     public interface IOnePageDeckHost 
         : IOnePageMappable
-        , IOnePageConfigurable
     {
         event EventHandler<DrawerRequestEventArgs>? DrawerRequest;
         /// <summary>

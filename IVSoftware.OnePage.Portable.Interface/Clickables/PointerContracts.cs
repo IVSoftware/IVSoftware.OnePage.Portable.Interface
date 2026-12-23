@@ -17,32 +17,32 @@ public readonly record struct OPPoint(double X, double Y);
 [Flags]
 public enum OnePagePointerButton
 {
-    None     = 0x00000000,
-    Left     = 0x00100000,
-    Right    = 0x00200000,
-    Middle   = 0x00400000,
-    XButton1 = 0x00800000,
-    XButton2 = 0x01000000,
+    None     = 0x0000000,
+    Left     = 0x0100000,
+    Right    = 0x0200000,
+    Middle   = 0x0400000,
+    XButton1 = 0x0800000,
+    XButton2 = 0x1000000,
 }
 
 [Flags]
 public enum OnePagePointerDirection
 {
-    None  = 0,
-    Left  = 1,
-    Right = 2,
-    Up    = 4,
-    Down  = 8,
+    None  = 0x0,
+    Left  = 0x1,
+    Right = 0x2,
+    Up    = 0x4,
+    Down  = 0x8,
 }
 
 [Flags]
 public enum OnePagePointerEdge
 {
-    None   = 0,
-    Left   = 1,
-    Right  = 2,
-    Top    = 4,
-    Bottom = 8,
+    None   = 0x0,
+    Left   = 0x1,
+    Right  = 0x2,
+    Top    = 0x4,
+    Bottom = 0x8,
 }
 
 }

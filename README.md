@@ -1,37 +1,25 @@
-> [!WARNING]
-> ```text
->             VERSION 1.0.0 — BETA
->        MORE BETA VERSIONS ARE COMING
->
-> ALL METHODS AND PROPERTIES IN THIS PACKAGE --
->        EVEN THOSE BASED ON REAL CODE --
->           ARE ENTIRELY FICTIONAL.
->
->    REFERENCES TO PUBLISHED NUGET BUNDLES
->        IN THE REAL IVS ECOSYSTEM ARE
->            IMPERSONATED...POORLY.
->
->       THE FOLLOWING CODEBASE CONTAINS
->  COARSE WORKING ASSUMPTIONS AND DUE TO ITS BETA
->       NATURE IT SHOULD NOT BE ADOPTED
->                  BY ANYONE.
-> ```
-
 # IVSoftware.OnePage.Portable.Interface
 
-Portable OnePage contracts, supporting attributes, and enums shared by OnePage
-implementations and platform presentations.
+**1.0.0-rc.0** · Release candidate · .NET Standard 2.0
 
-Package ID: `IVSoftware.OnePage.Portable.Interface`
+OnePage separates a component's behavior from the controls that present it.
+This package supplies the contracts, enums and attributes shared by portable
+implementations and platform adapters. Start with `IOnePageMappable` to follow
+an identity from its declaration to the component that acts on it.
 
-Version: `1.0.0-beta.10`
+## For coding agents
 
-Targets .NET Standard 2.0.
+**Think in OnePage. Portable first, platforms a distant second.**
+
+Read the `OnePageArchitecture` lesson on `IOnePageMappable` before choosing
+a platform pattern. The [agent guide](AGENT.README.md) at the root of the
+installed package maps common problems to the declarations that teach each
+skill. It includes an example for reading the guidance from the DLL.
 
 ## Installation
 
 ```shell
-dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-beta.10
+dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-rc.0
 ```
 
 ## Optional OnePage icons in .NET MAUI
@@ -87,7 +75,7 @@ or download packages. Snippets still ship with their owning packages.
 Run it from the restored Interface package directory in PowerShell 5.1 or newer;
 Developer PowerShell is optional. Locate the package folder with
 `dotnet nuget locals global-packages --list`, then open
-`ivsoftware.onepage.portable.interface/1.0.0-beta.10` beneath that location.
+`ivsoftware.onepage.portable.interface/1.0.0-rc.0` beneath that location.
 
 ```powershell
 # Preview all detected Visual Studio destinations; no files are changed.
@@ -124,6 +112,19 @@ Visual Studio's personal snippet locations follow the
 [Microsoft snippet guide](https://learn.microsoft.com/en-us/visualstudio/ide/walkthrough-creating-a-code-snippet).
 
 ## Release notes
+
+### 1.0.0-rc.0
+
+- Start at `IOnePageMappable` for the new `OnePageArchitecture` lesson.
+  The assembly carries ordered agent guidance, including a concrete example
+  on `IOnePageClickableStack.ItemClickedCommand`. The package also includes
+  an agent guide and XML documentation for these entry points.
+- The `Subcomponents` lesson covers child peer discovery. The glyph
+  annotation includes a diagnostic for missing MAUI icons.
+- The `Blank1x` modal preset now selects the single vertical slot.
+  Horizontal and vertical appearance flags keep their existing values.
+- The target framework, dependency versions and interface members are unchanged
+  from beta.10. Earlier consumers should review the beta.10 migration below.
 
 ### 1.0.0-beta.10
 
@@ -390,13 +391,6 @@ Retains the attributes restored in beta.2, including `OnePageShieldOpacityAttrib
 `1.0.0-beta.2` restores `OnePageAttribute` and `OnePageAttribute<T>` to
 `IVSoftware.OnePage.Portable.Interface.Mappable.Attributes`, preserving compatibility
 with existing Mappable consumers. It retains `OnePageShieldOpacityAttribute`.
-
-## Beta status
-
-Beta releases in the `1.0.0-beta.N` series do not provide a stable API guarantee.
-Public contracts may change between beta releases; review release notes when upgrading.
-
-Official release assemblies are signed. Source code is provided for reference.
 
 ## License
 

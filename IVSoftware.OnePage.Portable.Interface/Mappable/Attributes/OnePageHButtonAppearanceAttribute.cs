@@ -19,12 +19,14 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
     /// GlyphOnRight alone leaves the caption text-only.
     /// </remarks>
     [Flags]
+    [AgentSkill("Always declare individual flag values using hexadecimal literals.",
+        "Use only enough leading zeros to left-justify the values in use.")]
     public enum OnePageHButtonAppearance
     {
-        Button = 0,
-        Link = 1 << 0,
-        GlyphPlusText = 1 << 1,
-        GlyphOnRight = 1 << 2,
+        Button = 0x0,
+        Link = 0x1,
+        GlyphPlusText = 0x2,
+        GlyphOnRight = 0x4,
     }
 
     [AttributeUsage(AttributeTargets.Enum, AllowMultiple = false, Inherited = false)]

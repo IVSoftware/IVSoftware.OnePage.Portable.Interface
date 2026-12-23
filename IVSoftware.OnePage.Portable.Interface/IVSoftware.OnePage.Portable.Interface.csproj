@@ -12,14 +12,14 @@
 		<AssemblyName>IVSoftware.OnePage.Portable.Interface</AssemblyName>
 		<Title>IVSoftware.OnePage.Portable.Interface</Title>
 		<PackageId>IVSoftware.OnePage.Portable.Interface</PackageId>
-		<Description>Portable OnePage contracts, supporting attributes, and enums shared by OnePage implementations and platform presentations.</Description>
+		<Description>Portable OnePage contracts, enums and attributes for platform-independent behavior. Start with the OnePageArchitecture lesson on IOnePageMappable and the included AGENT.README.md.</Description>
 		<PackageTags>onepage;portable;netstandard;prisma;interfaces;contracts;attributes;enums</PackageTags>
 		<RepositoryType>git</RepositoryType>
 		<RepositoryUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Interface.git</RepositoryUrl>
 		<PackageProjectUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Interface.git</PackageProjectUrl>
 		<BaseVersion>1.0.0</BaseVersion>
 		<VersionPrefix>$(BaseVersion)</VersionPrefix>
-		<VersionSuffix>beta.10</VersionSuffix>
+		<VersionSuffix>rc.0</VersionSuffix>
 		<AssemblyVersion>$(BaseVersion).0</AssemblyVersion>
 		<FileVersion>$(AssemblyVersion)</FileVersion>
 		<IsPackable>true</IsPackable>
@@ -32,7 +32,7 @@
 		<PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-		<PackageReleaseNotes>1.0.0-beta.10: Breaking change: replaces OnePageButtonAppearance and OnePageButtonAppearanceAttribute with separate OnePageHButtonAppearance/OnePageHButtonAppearanceAttribute and OnePageVButtonAppearance/OnePageVButtonAppearanceAttribute contracts in Mappable.Attributes. Horizontal content uses GlyphOnRight; vertical content uses GlyphOnBottom. Both retain Button, Link, and GlyphPlusText choices. Content arrangement is independent of stack orientation. Update enum annotations, enum references, and attribute readers to the appropriate H/V contract and rebuild consumers. Position flags alone do not enable glyph-plus-text content. Presentation behavior belongs to the consuming implementation. Beta releases do not provide a stable API guarantee.</PackageReleaseNotes>
+		<PackageReleaseNotes>1.0.0-rc.0 introduces the OnePageArchitecture lesson on IOnePageMappable, portable command and child discovery guidance, a packaged agent guide and XML documentation for skill entry points. Corrects the Blank1x modal preset. Retains beta.10 dependency versions and button appearance values.</PackageReleaseNotes>
 		<DebugType>embedded</DebugType>
 	</PropertyGroup>
 
@@ -47,6 +47,15 @@
 			Include="..\README.md"
 			Pack="true"
 			PackagePath="/" />
+		<None
+			Include="..\AGENT.README.md"
+			Pack="true"
+			PackagePath="/" />
+		<None
+			Update="Documentation/$(AssemblyName).xml"
+			Condition="'$(GenerateDocumentationFile)' != 'true'"
+			Pack="true"
+			PackagePath="lib/$(TargetFramework)/$(AssemblyName).xml" />
 		<None
 			Include="..\LICENSE.txt"
 			Pack="true"

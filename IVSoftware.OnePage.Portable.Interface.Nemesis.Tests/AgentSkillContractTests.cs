@@ -1,0 +1,70 @@
+using System.Reflection;
+using IVSoftware.OnePage.Portable.Interface.Clickables;
+using IVSoftware.OnePage.Portable.Interface.Mappable;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
+using IVSoftware.OnePage.Portable.Mappable.Agent;
+using IVSoftware.Portable.Common.Attributes;
+
+namespace IVSoftware.OnePage.Portable.Interface.Nemesis.Tests;
+
+/// <summary>
+/// Reads the same declarations available to an agent that only has the Interface assembly.
+/// </summary>
+[TestClass]
+public sealed class AgentSkillContractTests
+{
+    /// <summary>
+    /// A lookup through the shared base attribute must find the portable-first lesson and its next steps.
+    /// </summary>
+    [TestMethod]
+    public void MappableIntroducesOnePageBeforePlatformDetails()
+    {
+        var entry = typeof(IOnePageMappable);
+        var lesson = ReadLesson(entry, OnePageAgentSkill.OnePageArchitecture);
+        Assert.AreEqual("Think in OnePage. Portable first, platforms a distant second.", lesson.Guidance[0]);
+        var guidance = string.Join(" ", lesson.Guidance);
+        StringAssert.Contains(guidance, "AGENT.README.md");
+
+        foreach (var (member, category) in new[]
+        {
+            (nameof(IOnePageMappable.Ready), OnePageAgentSkill.AwaitableReadiness),
+            (nameof(IOnePageMappable.PlatformContext), OnePageAgentSkill.Subcomponents),
+        })
+        {
+            StringAssert.Contains(guidance, member);
+            StringAssert.Contains(guidance, category.ToString());
+            ReadLesson(entry.GetProperty(member)!, category);
+        }
+
+        var command = typeof(IOnePageClickableStack).GetProperty(nameof(IOnePageClickableStack.ItemClickedCommand))!;
+        ReadLesson(command, OnePageAgentSkill.OnePageArchitecture);
+    }
+
+    /// <summary>
+    /// Protects previously compiled category values and reads the test-authoring lesson without touching the clipboard.
+    /// </summary>
+    [TestMethod]
+    public void SkillIdentitiesRemainDiscreteAndStable()
+    {
+        var skills = typeof(OnePageAgentSkill);
+        Assert.IsTrue(skills.IsDefined(typeof(NotFlagsAttribute), inherit: false));
+        var declared = skills.GetFields(BindingFlags.Public | BindingFlags.Static)
+            .ToDictionary(member => member.Name, member => (int)member.GetRawConstantValue()!);
+        Assert.AreEqual(0, declared["AwaitableReadiness"]);
+        Assert.AreEqual(1, declared["ClipboardTestLimitAuthoring"]);
+        Assert.AreEqual(2, declared["Subcomponents"]);
+        Assert.AreEqual(3, declared["OnePageArchitecture"]);
+        var field = skills.GetField(nameof(OnePageAgentSkill.ClipboardTestLimitAuthoring))!;
+        ReadLesson(field, OnePageAgentSkill.ClipboardTestLimitAuthoring);
+    }
+
+    private static AgentSkillAttribute<OnePageAgentSkill> ReadLesson(MemberInfo declaration, OnePageAgentSkill category)
+    {
+        var lesson = declaration.GetCustomAttributes<AgentSkillAttribute>(inherit: false)
+            .OfType<AgentSkillAttribute<OnePageAgentSkill>>()
+            .Single(attribute => attribute.Category == category);
+        Assert.AreEqual(category.ToString(), lesson.Skill);
+        Assert.IsTrue(lesson.Guidance.Count > 0 && lesson.Guidance.All(point => !string.IsNullOrWhiteSpace(point)));
+        return lesson;
+    }
+}

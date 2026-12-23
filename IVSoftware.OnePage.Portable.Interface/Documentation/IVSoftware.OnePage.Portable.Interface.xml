@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>IVSoftware.OnePage.Portable.Interface</name>
+  </assembly>
+  <members>
+    <member name="T:IVSoftware.OnePage.Portable.Interface.Mappable.IOnePageMappable">
+      <summary>
+        Think in OnePage. Portable first, platforms a distant second.
+        Trace OnePageId and XOP to the portable owner before choosing a platform pattern.
+      </summary>
+      <remarks>
+        Read the OnePageArchitecture skill on this declaration and AGENT.README.md in the Interface package.
+      </remarks>
+    </member>
+    <member name="P:IVSoftware.OnePage.Portable.Interface.Mappable.IOnePageMappable.OnePageId">
+      <summary>
+        Identifies this component by its enum declaration. Start with OnePageArchitecture on IOnePageMappable.
+      </summary>
+    </member>
+    <member name="P:IVSoftware.OnePage.Portable.Interface.Mappable.IOnePageMappable.XOP">
+      <summary>
+        Connects the component to its XML model node. Follow the OnePageArchitecture skill on IOnePageMappable.
+      </summary>
+    </member>
+    <member name="P:IVSoftware.OnePage.Portable.Interface.Mappable.IOnePageMappable.PortableContext">
+      <summary>
+        The portable peer owns behavior even without a native view. See OnePageArchitecture on IOnePageMappable.
+      </summary>
+    </member>
+    <member name="P:IVSoftware.OnePage.Portable.Interface.Mappable.IOnePageMappable.PlatformContext">
+      <summary>
+        The attached platform peer can be absent. For a missing child, see the Subcomponents lesson here and OnePageArchitecture on IOnePageMappable.
+      </summary>
+    </member>
+    <member name="P:IVSoftware.OnePage.Portable.Interface.Mappable.IOnePageMappable.Ready">
+      <summary>
+        Await the instance's one-time readiness signal. See AwaitableReadiness here and OnePageArchitecture on IOnePageMappable.
+      </summary>
+    </member>
+    <member name="P:IVSoftware.OnePage.Portable.Interface.Clickables.IOnePageClickableStack.ItemClickedCommand">
+      <summary>
+        The portable stack owns command execution for descendant input. See OnePageArchitecture on IOnePageMappable.
+      </summary>
+    </member>
+  </members>
+</doc>

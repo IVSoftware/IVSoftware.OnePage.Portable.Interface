@@ -18,10 +18,21 @@ using System.Xml.Linq;
 namespace IVSoftware.OnePage.Portable.Interface.Mappable
 {
     /// <summary>
-    /// Declares a OnePage Framework object that participates in the global XElement model,
-    /// gaining direct access to hierarchical context, identity, visibility, and cross-object interaction.
-    /// Once within the framework root, all objects become mutually addressable.
+    /// Connects a OnePage identity and its XML node to the portable owner and optional platform peer.
     /// </summary>
+    /// <remarks>
+    /// Start with OnePageArchitecture here. Follow the skills on Ready and PlatformContext
+    /// for initialization and child discovery. The package includes AGENT.README.md.
+    /// </remarks>
+    [AgentSkill<OnePageAgentSkill>(
+        OnePageAgentSkill.OnePageArchitecture,
+        "Think in OnePage. Portable first, platforms a distant second.",
+        "Start with the intended behavior. Trace the enum declaration, OnePageId and XOP to the responsible PortableContext.",
+        "Identify what should happen without a native view. Keep command and navigation decisions with their portable owners.",
+        "Follow the same object into PlatformContext for native input and presentation. Preserve the application's BindingContext.",
+        "For initialization inspect Ready (AwaitableReadiness). For missing children inspect PlatformContext (Subcomponents).",
+        "For command routing see IOnePageClickableStack.ItemClickedCommand. For test limits see OnePageAgentSkill.ClipboardTestLimitAuthoring.",
+        "Read AGENT.README.md in the Interface package. Follow AgentSkill annotations on the relevant interfaces, members and enum fields in declaration order.")]
     public interface IOnePageMappable
         : INotifyPropertyChanged
     {

@@ -11,9 +11,7 @@ using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using Icon =
     IVSoftware.OnePage.Portable.Interface.Mappable.Enums.StdOnePageIcons;
 
-[OnePageVButtonAppearance(
-    OnePageVButtonAppearance.GlyphPlusText |
-    OnePageVButtonAppearance.Link)]
+[OnePageVButtonAppearance(OnePageVButtonAppearance.GlyphPlusText | OnePageVButtonAppearance.Link)]
 public enum EditorLinks
 {
     [OnePageGlyph<Icon>(Icon.Add)]

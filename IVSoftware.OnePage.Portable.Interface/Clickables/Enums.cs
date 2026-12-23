@@ -37,7 +37,7 @@ namespace IVSoftware.OnePage.Portable.Interface.Clickables
         [OnePagePreset<Empty>()]
         Hidden,
 
-        [OnePagePreset<Blank>()]
+        [OnePagePreset<Blank1x>()]
         Blank1x,
 
         [OnePagePreset<Blank2x>()]
@@ -54,6 +54,15 @@ namespace IVSoftware.OnePage.Portable.Interface.Clickables
 
         [OnePagePreset<ApplyCancelGOL>()]
         ApplyCancelGOL,
+
+        [OnePagePreset<ApplyCancelGOR>()]
+        ApplyCancelGOR,
+
+        [OnePagePreset<ApplyCancelLinkGOL>()]
+        ApplyCancelLinkGOL,
+
+        [OnePagePreset<ApplyCancelLinkGOR>()]
+        ApplyCancelLinkGOR,
     }
 
     /// <summary>

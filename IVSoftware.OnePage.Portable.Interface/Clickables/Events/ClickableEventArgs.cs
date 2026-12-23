@@ -24,7 +24,7 @@ namespace IVSoftware.OnePage.Portable.Interface.Clickables.Events
     {
         Shift = 0x100000,
         Control = 0x200000,
-        Alt = 0x40000,
+        Alt = 0x040000,
     }
 
     /// <summary>

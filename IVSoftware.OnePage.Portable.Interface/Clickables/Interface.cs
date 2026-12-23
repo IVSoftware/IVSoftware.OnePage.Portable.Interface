@@ -5,6 +5,7 @@ using IVSoftware.OnePage.Portable.Interface.Mappable.PCI;
 using IVSoftware.OnePage.Portable.Interface.NavSearchBar;
 using IVSoftware.OnePage.Portable.Interface.Views;
 using IVSoftware.OnePage.Portable.Interface.Views.Events;
+using IVSoftware.OnePage.Portable.Mappable.Agent;
 using System.Windows.Input;
 using System.Xml.Linq;
 
@@ -137,11 +138,16 @@ namespace IVSoftware.OnePage.Portable.Interface.Clickables
         /// Handles descendant input through a command owned and executed by the portable stack.
         /// </summary>
         /// <remarks>
-        /// Null disables command execution. Each event passes one ClickableCommandContext
+        /// Null disables command execution. Each event passes one ItemClickedCommandContext
         /// to CanExecute and Execute, retaining the sender and original event arguments.
         /// The command chooses which event types to handle. Handled or Result on the
         /// original arguments can stop traversal before ancestor sinks are reached.
         /// </remarks>
+        [AgentSkill<OnePageAgentSkill>(
+            OnePageAgentSkill.OnePageArchitecture,
+            "For a missing or duplicated action, start with IOnePageMappable and the portable stack's ItemClickedCommand.",
+            "Trace CanExecute and Execute with the original sender and event arguments. Check Handled and Result before ancestor routing.",
+            "The platform delivers input. Keep a single command path through the portable stack.")]
         ICommand? ItemClickedCommand { get; set; }
 
         /// <summary>

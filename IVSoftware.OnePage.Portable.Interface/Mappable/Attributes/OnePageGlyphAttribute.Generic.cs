@@ -13,6 +13,8 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
     /// <summary>
     /// Declares a glyph using its enum type and value while retaining the shared glyph attribute contract.
     /// </summary>
+    [OnePageGuidance("For a missing MAUI glyph, verify the GlyphProvider reference, MauiFont item and startup font registration.",
+        "Match the AddFont alias to the glyph enum's CSS font name and embed config.json in the enum's assembly.")]
     [AttributeUsage(AttributeTargets.Field)]
     public class OnePageGlyphAttribute<TGlyph> : OnePageGlyphAttribute
         where TGlyph : struct, Enum

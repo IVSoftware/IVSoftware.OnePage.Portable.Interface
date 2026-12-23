@@ -1,4 +1,4 @@
-﻿<Project
+<Project
 	Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<TargetFramework>netstandard2.0</TargetFramework>
@@ -12,14 +12,14 @@
 		<AssemblyName>IVSoftware.OnePage.Portable.Interface</AssemblyName>
 		<Title>IVSoftware.OnePage.Portable.Interface</Title>
 		<PackageId>IVSoftware.OnePage.Portable.Interface</PackageId>
-		<Description>Portable OnePage contracts, supporting attributes, and enums shared by OnePage implementations and platform presentations.</Description>
+		<Description>Portable OnePage contracts, enums and attributes for platform-independent behavior. Start with the OnePageArchitecture lesson on IOnePageMappable and the included AGENT.README.md.</Description>
 		<PackageTags>onepage;portable;netstandard;prisma;interfaces;contracts;attributes;enums</PackageTags>
 		<RepositoryType>git</RepositoryType>
 		<RepositoryUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Interface.git</RepositoryUrl>
 		<PackageProjectUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Interface.git</PackageProjectUrl>
 		<BaseVersion>1.0.0</BaseVersion>
 		<VersionPrefix>$(BaseVersion)</VersionPrefix>
-		<VersionSuffix>beta.9</VersionSuffix>
+		<VersionSuffix>rc.0</VersionSuffix>
 		<AssemblyVersion>$(BaseVersion).0</AssemblyVersion>
 		<FileVersion>$(AssemblyVersion)</FileVersion>
 		<IsPackable>true</IsPackable>
@@ -32,7 +32,7 @@
 		<PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-		<PackageReleaseNotes>1.0.0-beta.9: Removes IOnePageMappable.XBA and adds Task Ready. IOnePageDualKeyLookup now participates as IOnePageMappable and adds removal overloads and an unambiguous Count. Adds nullable IOnePageButton.GlyphAutoPadding, Boolean declaration/policy metadata, repeatable AgentSkill and OnePageCodeStyle annotations, AgentAttribute.Notes, and ModelChangeAuthority. Embeds the OnePage glyph catalog and includes the optional icon font and seven C# snippets for explicit installation. IOnePageFramework and InitializingXBAEventArgs remain internal. Implementing/forwarding classes and consumers must be updated and rebuilt. Retains beta.8 canonical enum ordering and XBoundObject 2.1.3-beta.0. Beta releases do not provide a stable API guarantee.</PackageReleaseNotes>
+		<PackageReleaseNotes>1.0.0-rc.0 introduces the OnePageArchitecture lesson on IOnePageMappable, portable command and child discovery guidance, a packaged agent guide and XML documentation for skill entry points. Corrects the Blank1x modal preset. Retains beta.10 dependency versions and button appearance values.</PackageReleaseNotes>
 		<DebugType>embedded</DebugType>
 	</PropertyGroup>
 
@@ -47,6 +47,15 @@
 			Include="..\README.md"
 			Pack="true"
 			PackagePath="/" />
+		<None
+			Include="..\AGENT.README.md"
+			Pack="true"
+			PackagePath="/" />
+		<None
+			Update="Documentation/$(AssemblyName).xml"
+			Condition="'$(GenerateDocumentationFile)' != 'true'"
+			Pack="true"
+			PackagePath="lib/$(TargetFramework)/$(AssemblyName).xml" />
 		<None
 			Include="..\LICENSE.txt"
 			Pack="true"

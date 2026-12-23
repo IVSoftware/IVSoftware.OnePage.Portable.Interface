@@ -19,8 +19,8 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
     [Flags]
     public enum Usage
     {
-        VerticalStackOrientation = 0x01,
-        HorizontalStackOrientation = 0x02,
+        VerticalStackOrientation = 0x1,
+        HorizontalStackOrientation = 0x2,
     }
 
     /// <summary>

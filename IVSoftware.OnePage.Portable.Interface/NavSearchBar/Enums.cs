@@ -25,42 +25,42 @@ namespace IVSoftware.OnePage.Portable.Interface.NavSearchBar
         /// <summary>
         /// No elements are visible.
         /// </summary>
-        None = 0x00000000,
+        None = 0x000000,
 
         /// <summary>
         /// Displays the Back navigation button.
         /// </summary>
-        BackNavigate = 0x00010000,
+        BackNavigate = 0x010000,
 
         /// <summary>
         /// Displays the Title element in the navigation bar.
         /// </summary>
-        Title = 0x00020000,
+        Title = 0x020000,
 
         /// <summary>
         /// A configuration that provides Query behavior only.
         /// </summary>
         [OnePageGlyph<IconBasics>(IconBasics.Search)]
-        Query = 0x00040000,
+        Query = 0x040000,
 
         /// <summary>
         /// A configuration that provides Filter behavior only.
         /// </summary>
         [OnePageGlyph<IconBasics>(IconBasics.Filter)]
-        Filter = 0x00100000,
+        Filter = 0x100000,
 
 #if false
         /// <summary>
         /// Displays the Clear button for clearing input.
         /// </summary>
-        Clear = 0x00200000,
+        Clear = 0x200000,
 #endif
 
         /// <summary>
         /// Displays the Menu button for navigation options.
         /// </summary>
         [OnePageGlyph<IconBasics>(IconBasics.Menu)]
-        Menu = 0x00400000,
+        Menu = 0x400000,
     }
 
 
@@ -70,7 +70,7 @@ namespace IVSoftware.OnePage.Portable.Interface.NavSearchBar
     [Flags]
     public enum NavSearchConfig
     {
-        Hidden = 0,
+        Hidden = 0x000000,
 
         /// <summary>
         /// Combines the Title and Menu elements.

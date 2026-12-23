@@ -1,360 +1,117 @@
-> [!WARNING]
-> ```text
->             VERSION 1.0.0 — BETA
->        MORE BETA VERSIONS ARE COMING
->
-> ALL METHODS AND PROPERTIES IN THIS PACKAGE --
->        EVEN THOSE BASED ON REAL CODE --
->           ARE ENTIRELY FICTIONAL.
->
->    REFERENCES TO PUBLISHED NUGET BUNDLES
->        IN THE REAL IVS ECOSYSTEM ARE
->            IMPERSONATED...POORLY.
->
->       THE FOLLOWING CODEBASE CONTAINS
->  COARSE WORKING ASSUMPTIONS AND DUE TO ITS BETA
->       NATURE IT SHOULD NOT BE ADOPTED
->                  BY ANYONE.
-> ```
+# OnePage
 
-# IVSoftware.OnePage.Portable.Interface
+What if you wanted a command bar that looked like this?
 
-Portable OnePage contracts, supporting attributes, and enums shared by OnePage
-implementations and platform presentations.
+![A command bar with Add, Edit, Delete and More buttons](https://raw.githubusercontent.com/IVSoftware/IVSoftware.OnePage.Portable.Interface/261223.b-canonize-rc-0/IVSoftware.OnePage.Portable.Interface/img/command-bar-rc0.png)
 
-Package ID: `IVSoftware.OnePage.Portable.Interface`
+Start with an enum you define in your own app. Choose the actions, their order and the icons that go with them.
 
-Version: `1.0.0-beta.9`
+```csharp
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
+using Icon =
+    IVSoftware.OnePage.Portable.Interface.Mappable.Enums.StdOnePageIcons;
 
-Targets .NET Standard 2.0.
+[OnePageVButtonAppearance(OnePageVButtonAppearance.GlyphPlusText | OnePageVButtonAppearance.Link)]
+public enum EditorLinks
+{
+    [OnePageGlyph<Icon>(Icon.Add)]
+    Add,
 
-## Installation
+    [OnePageGlyph<Icon>(Icon.Edit)]
+    Edit,
+
+    [OnePageGlyph<Icon>(Icon.Delete)]
+    Delete,
+
+    [OnePageGlyph<Icon>(Icon.EllipsisHorizontal)]
+    More
+}
+```
+
+## What does that enum say?
+
+`GlyphPlusText` puts each icon above its caption. `Link` lets the toolbar background show through without adding a border around each button. Each member names an action. Each `[OnePageGlyph]` picks the picture for that action. Here, `Icon` is a short name for the OnePage icon catalog.
+
+Look at **More**. Your user sees three dots. Your code sees `EditorLinks.More`. Want to call it `Options`? Rename the member and keep the dots. Prefer vertical dots? Change the attribute to use `Icon.EllipsisVertical` and keep the name.
+
+`GlyphProvider` looks up the symbol in the catalog. Once you’ve registered the font, you can choose icons by name without managing image files or character codes.
+
+## Pass your enum to the bar
+
+With an `OPClickableStack` named `bar`, one line configures all four buttons.
+
+```csharp
+bar.Configure<EditorLinks>();
+```
+
+## Using .NET MAUI? Put it right in XAML
+
+With `IVSoftware.OnePage.Maui.Clickables`, you can supply the same enum directly in your page.
+
+```xml
+<op:OPClickableStack
+    Grid.Row="6"
+    x:Name="DemoStack"
+    StackConfig="{x:Type local:EditorLinks}"
+    VerticalOptions="End"
+    ItemClickedCommand="{Binding DemoStackItemClickedCommand}" />
+```
+
+`local:` points to the namespace where you declared your enum. The `op:` prefix maps to `http://schemas.ivsoftware.com/2026/onepage/maui/`.
+
+One binding handles all four buttons. Your command receives an `ItemClickedCommandContext`. Check `context.Item.OnePageId` for the action and `context.EventType` for the gesture. A long press on **More** still identifies itself as `EditorLinks.More`.
+
+## Bring your own button or start with ours
+
+You can implement `IOnePageButton` with any control that fits your app. If you’d like a working starting point, these companion libraries supply the defaults shown here. Install them separately from Interface.
+
+- **IVSoftware.OnePage.Portable.Clickables** provides `OPButtonImpl` and `OPClickableStackImpl`. They handle button behavior and command dispatch in shared .NET code.
+- **IVSoftware.OnePage.Maui.Clickables** provides `OPButton` and `OPClickableStack`. They draw the controls and pass input to their portable counterparts.
+
+## What can you test before you build the screen?
+
+Try your enum in a console app with `IVSoftware.OnePage.Portable.Clickables`.
+
+```csharp
+using IVSoftware.OnePage.Portable.Clickables;
+
+var bar = new OPClickableStackImpl();
+bar.Configure<EditorLinks>();
+
+System.Console.WriteLine(bar.Buttons[3].OnePageId); // More
+```
+
+That’s the idea behind **OnePage**. Your portable code decides which actions are available and what they do. The platform draws the buttons and delivers input. You can change the presentation and keep the behavior you’ve tested.
+
+The same idea extends to navigation. A menu item, a swipe and a toolbar button can all select the same view by its enum identity.
+
+## Ready to build your own component?
+
+Suppose your app needs a rating control. What happens when someone picks four stars? You can write and test that decision in portable code before choosing how to draw a star.
+
+You can implement `IOnePageMappable` yourself. For a head start, derive from `OPMappableImpl` in `IVSoftware.OnePage.Portable.Mappable`. It already manages your component’s identity (`OnePageId`), its node in the shared model (`XOP`), and its connection to a platform control (`PlatformContext`). Await `Ready` when your code depends on initialization.
+
+Two Visual Studio snippets in this package get you started. Use `Rating` as the component name in both.
+
+- `opportable` creates the `IOnePageRating` contract and an `OPRatingImpl` class derived from `OPMappableImpl`.
+- `opmaui` creates the matching `OPRating` control and connects it to the portable implementation.
+
+You supply the rating behavior and presentation. To install the snippets, import `tools/snippets/one-page.snippet` in Visual Studio or preview the included installer with `tools/Install-IVSSnippets.ps1 -WhatIf`.
+
+## What’s in this package?
+
+`IVSoftware.OnePage.Portable.Interface` supplies the .NET Standard 2.0 contracts, attributes, icon catalog, font and snippets.
 
 ```shell
-dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-beta.9
+dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-rc.0
 ```
 
-## Optional OnePage icons in .NET MAUI
-
-The assembly embeds the glyph catalog for `StdOnePageIcons`. The package
-also includes `tools/fonts/onepage-icons.ttf` for apps that render those
-icons. Installing the package leaves font registration to your app.
-
-1. Copy `tools/fonts/onepage-icons.ttf` from the restored package into your
-   app's `Resources/Fonts/` folder.
-2. Check that the file's build action is `MauiFont`. If the project already
-   includes `Resources\Fonts\*` as `MauiFont`, skip this XML. Otherwise add
-   the following to the app's project file.
-
-   ```xml
-   <ItemGroup>
-       <MauiFont Include="Resources\Fonts\onepage-icons.ttf" />
-   </ItemGroup>
-   ```
-
-3. In `MauiProgram.CreateMauiApp`, register the alias used by the catalog.
-   If you already call `ConfigureFonts`, add the `AddFont` line to that callback.
-
-   ```csharp
-   builder.ConfigureFonts(fonts =>
-   {
-       fonts.AddFont("onepage-icons.ttf", "onepage-icons");
-   });
-   ```
-
-## Install IVSoftware code snippets
-
-The Interface package includes seven C# shortcuts in `tools/snippets/one-page.snippet`.
-
-| Shortcut | Expands to |
-| --- | --- |
-| `opportable` | Portable component contract and implementation |
-| `opmaui` | Matching MAUI control and peer attachment |
-| `opxbvp` | Two-way MAUI bindable property registration |
-| `opbvp` | Property that notifies when its value changes |
-| `opsvp` | Property that creates its value on first access |
-| `oplfx` | Local functions region |
-| `opregionendregion` | Named region with matching opening and closing labels |
-
-Use the same component name in `opportable` and `opmaui`. The templates assume
-the corresponding OnePage base classes are available in your project.
-
-The Interface package includes `tools/Install-IVSSnippets.ps1`. It discovers
-snippets across locally restored NuGet packages, including packages with other
-names, by their XML Author metadata (`IVSoftware` or `IVS`). It does not restore
-or download packages. Snippets still ship with their owning packages.
-
-Run it from the restored Interface package directory in PowerShell 5.1 or newer;
-Developer PowerShell is optional. Locate the package folder with
-`dotnet nuget locals global-packages --list`, then open
-`ivsoftware.onepage.portable.interface/1.0.0-beta.9` beneath that location.
-
-```powershell
-# Preview all detected Visual Studio destinations; no files are changed.
-& .\tools\Install-IVSSnippets.ps1 -WhatIf
-
-# Install into Visual Studio 18's personal snippet folders.
-& .\tools\Install-IVSSnippets.ps1 -VisualStudioVersion 18
-```
-
-Omit `-VisualStudioVersion` to install into all detected Visual Studio snippet
-folders, or supply `2022`, `18`, or both. The installer uses Windows' actual
-Documents location, including redirected/OneDrive Documents, and the standard
-`Visual Studio <version>/Code Snippets/<language>/My Code Snippets` destinations.
-Use `-DocumentsPath` for a custom Documents tree and `-PackagesPath` for explicit
-NuGet global-packages folders. Existing Visual Studio `Code Snippets` directories
-identify eligible installations; unrelated folders are not created.
-
-The newest fully restored version of each package supplies its snippets, using
-NuGet version ordering. Older versions are not used to resurrect removed snippets.
-XML bundles are split into individual snippets; foreign authors are excluded.
-Identical definitions are deduplicated. Conflicting source definitions or shortcuts
-already present in another personal snippet file are reported and left alone.
-Supported languages are C#, VB, C++, XML, JavaScript, TypeScript, HTML and XAML;
-other languages are reported and skipped.
-
-Repeated runs leave identical installed files unchanged. Differing destination
-files are preserved unless `-Force` is supplied; replacement saves a uniquely
-named `.bak` copy first. `-Force` does not override a conflicting shortcut in
-another personal file. Output identifies each source package and destination.
-The script does not change execution policy or register anything automatically
-during NuGet restore. Existing shell policy remains in force.
-
-Visual Studio's personal snippet locations follow the
-[Microsoft snippet guide](https://learn.microsoft.com/en-us/visualstudio/ide/walkthrough-creating-a-code-snippet).
-
-## Release notes
-
-### 1.0.0-beta.9
-
-Updates the portable participation contracts:
-
-- Removes `IOnePageMappable.XBA` and adds `Task Ready { get; }`. Implementations
-  and forwarding peers must provide their instance's readiness signal; use
-  `Task.CompletedTask` when no readiness work is needed. Consumers must stop
-  using `XBA`; the model remains accessible through `XOP`.
-- `IOnePageDualKeyLookup` now also participates as `IOnePageMappable`, exposes
-  `Remove(XElement)` and `Remove(Enum)`, and declares an unambiguous `Count`.
-- Adds nullable `IOnePageButton.GlyphAutoPadding`. Implementations interpret
-  the requested glyph sizing; `null` defers to the presentation's style.
-
-These are breaking changes for implementing and forwarding classes. Update
-those classes and rebuild consumers. `IOnePageFramework` and
-`InitializingXBAEventArgs` remain internal implementation candidates and are
-not public APIs supplied by this package.
-
-Adds `OnePageBooleanAttribute`, `OnePageBooleanFlagsAttribute`, and
-`OnePageBooleanPolicy` for declaring Boolean intent on enum members and the
-policy for combining active flags. These attributes supply metadata; Boolean
-resolution belongs to the consuming implementation.
-
-Adds repeatable free-form and strongly typed `AgentSkill` and `OnePageCodeStyle`
-annotations. Guidance is retained in declaration order as a defensive snapshot.
-`AgentAttribute` also retains explanatory `Notes` alongside its change guidance;
-text-only guidance retains the `ExplicitlyNotApproved` policy. Adds the portable
-`ModelChangeAuthority` enum for identifying model-change participation.
-
-Embeds the `StdOnePageIcons` glyph catalog in the declaring assembly and includes
-the optional `tools/fonts/onepage-icons.ttf` font and seven curated C# snippets.
-Font registration and snippet installation are explicit application/developer
-steps described above; restoring the package does not perform them.
-
-Retains the beta.8 canonical attribute order and XBoundObject `2.1.3-beta.0`
-dependency. Publish this Interface contract before adopting it across package
-consumer boundaries; the Mappable implementation is released separately.
-
-### 1.0.0-beta.8
-
-Corrects the declaration order of `StdOnePageXAttributeName` so `opid` sorts first.
-The attribute vocabulary stays the same; the first four implicit numeric values
-change from beta.7:
-
-| Member | beta.7 | beta.8 |
-| --- | --- | --- |
-| `opid` | 3 | 0 |
-| `type` | 0 | 1 |
-| `opdkl` | 1 | 2 |
-| `opm` | 2 | 3 |
-
-`opview=4` and subsequent attribute values remain unchanged. Rebuild consumers
-because enum constants can be embedded in compiled assemblies, and review any
-stored numeric values before upgrading. This release does not migrate stored
-values automatically. `StdOnePageXElementName` and its declaration order are
-unchanged.
-
-Retains beta.7 contracts and the XBoundObject `2.1.3-beta.0` dependency.
-
-### 1.0.0-beta.7
-
-Consolidates `StdOnePageXAttributeName` and `StdOnePageXElementName` in
-`IVSoftware.OnePage.Portable.Interface.Mappable.Enums`. The corrected definitions
-formerly in `Interface.Enums`, including `opdkl`, move into this canonical home
-and replace the stale duplicates. Each enum has one public type identity.
-The vocabulary belongs with the common `IOnePageMappable` participation contract.
-
-This is a breaking change. Consumers of the former `Interface.Enums` types must
-update imports, fully qualified references, and aliases to `Mappable.Enums`, then
-rebuild. `Interface.Enums` remains available for other enums such as `Guidance`.
-
-The corrected definitions retain their compiled members, implicit numeric values,
-and declaration order. The replaced legacy `Mappable.Enums` definitions had a
-different vocabulary and numeric order; do not reinterpret their numeric values
-as values of the corrected definitions. Review persisted numeric values and
-references to legacy members when migrating. The canonical lookup attribute is
-`opdkl`, replacing the legacy spelling `dualkeylookup`. Deferred names behind
-`#if false` remain unavailable; this release does not restore them or migrate
-stored XML. Retains the beta.6 configuration contracts.
-
-### 1.0.0-beta.6
-
-Separates configuration operations from bindable state in
-`IVSoftware.OnePage.Portable.Interface.Mappable`:
-
-- `IOnePageConfigurable` retains `Configure(Type)`, `Configure<T>()` (where
-  `T : struct, Enum`), and `Configure(Enum)`.
-- `ConfigurationChanged` now uses `EventHandler`. Implementations may raise it
-  with `EventArgs.Empty` or a specialized payload such as the existing
-  `ConfigurationChangedEventArgs`; a specialized payload is optional.
-- `IOnePageBindableConfiguration` independently exposes writable
-  `Type? Configuration` and `Enum? Preset` properties. Neither interface inherits
-  the other; implementations may provide either role or both.
-
-This is a breaking contract change. Move state-property access to
-`IOnePageBindableConfiguration` and update implementing or forwarding event
-declarations from `EventHandler<ConfigurationChangedEventArgs>` to `EventHandler`.
-Handlers must accept `EventArgs` and check its type before reading a specialized
-payload. Rebuild affected consumers against this version.
-
-Bindable properties expose current state when read; event arguments may describe
-the state associated with a particular notification. The contracts do not
-automatically wire property setters to Configure operations or notifications.
-
-Corrects the snippet installer's package destination to
-`tools/Install-IVSSnippets.ps1`, matching the documented command.
-Retains beta.5 type, default, and bootstrap metadata; runtime name resolution,
-plural realization, and bootstrap readiness enforcement remain separate.
-
-### 1.0.0-beta.5
-
-Renames `[OnePageTemplate<T>]` to `[OnePageType<T>]` in
-`IVSoftware.OnePage.Portable.Interface.Mappable.Attributes`. Its `Type` property
-replaces `Template` and identifies the declared type or contract for discovery.
-Update annotations and attribute readers when upgrading. Import
-`Mappable.Attributes` for the renamed attribute; `Views.Attributes` still owns
-the view-specific attributes. The non-generic `Type` property is now nullable
-because a string declaration retains `Name` without resolving it to a `Type`.
-
-`OnePageType` and `OnePageTypes` declare that the specified type(s) or contracts
-are required on the identity's XOP. Plural entries are cumulative requirements,
-not ordered alternatives. `OnePageTypes` remains available as metadata; its
-resolution is deferred pending the Prisma unilateral-contract TEA design.
-
-Both attributes support enum declarations, enum fields, and interfaces.
-`[OnePageType<IKnownContract>]` supplies a compile-time `Type`.
-`[OnePageType("Expected.Runtime.Type")]` supplies a unilateral `Name` and leaves
-`Type` null: the declaration predicts a runtime collaborator without referencing
-its type at compile time. `OnePageTypes("TypeA", "TypeB")` retains both required
-names. Name lookup, type loading, and XOP realization remain separate from these
-metadata declarations.
-
-`OnePageType` permits one annotation per declaration (`AllowMultiple = false`).
-`OnePageTypes` permits multiple annotations (`AllowMultiple = true`), so typed
-requirements and unilateral names can be combined. All declared requirements
-are cumulative; repeated annotations do not introduce alternatives or priority.
+For .NET MAUI, copy `tools/fonts/onepage-icons.ttf` into your app’s `Resources/Fonts` folder as a `MauiFont`. Register it once in `ConfigureFonts`.
 
 ```csharp
-[OnePageTypes(typeof(IKnownContract))]
-[OnePageTypes("Expected.Runtime.Collaborator")]
-public interface IUnilateralContract { }
+fonts.AddFont("onepage-icons.ttf", "onepage-icons");
 ```
 
-Adds the public `OnePageDefaultAttribute` marker in
-`IVSoftware.OnePage.Portable.Interface.Mappable.Attributes`. It derives from
-`OnePageAttribute` and makes default intent available to metadata consumers.
-The class has no additional members or usage restrictions.
+Working with a coding assistant? Start with the `OnePageArchitecture` lesson on `IOnePageMappable` and the included `AGENT.README.md`. **Think in OnePage. Portable forward, platform inferred.**
 
-Adds `[OnePageBootstrap]` in the same namespace: the marked view must have its
-platform handler before leaving the splash screen. This readiness requirement
-is independent of `[OnePageDefault]`, which identifies the default selection.
-The attribute supplies metadata only; host-side handler preparation and splash
-release gating are not implemented by this change.
-
-`type.GetOnePageDefault()` in `Interface.Mappable.OnePageContractExtensions`
-returns the marked enum value as `Enum?`, or `null` when none is marked. For example:
-
-```csharp
-Enum? defaultView = typeof(MainMenu).GetOnePageDefault();
-```
-
-A non-enum receiver uses `ThrowHard<ArgumentException>`. Multiple marked enum
-fields use `ThrowHard<InvalidOperationException>`. A handled failure returns
-`null`. Discovery checks public static enum fields for Interface's
-`OnePageDefaultAttribute`; zero-valued defaults remain valid results.
-
-Retains the beta.4 contracts, canonical XML-name enums, and local snippet installer.
-
-### 1.0.0-beta.4
-
-Includes the local snippet discovery/installation tool described above.
-
-Removes `InterfaceOnlyAttribute`. Remove any remaining `[InterfaceOnly]`
-annotations when upgrading. The Mappable analyzer is retired in its maintained
-source; previously published packages are unaffected by this source change.
-
-`IOnePageConfigurable` exposes `Type? Configuration { get; set; }`, using the
-full name consistently with its `Configure` overloads and `ConfigurationChanged`
-event. Consumers implementing this interface must provide `Configuration` when
-upgrading; use that spelling for any interim `Config` property.
-
-Adds `opdeckhost` and `opdeck` to
-`IVSoftware.OnePage.Portable.Interface.Enums.StdOnePageXAttributeName`, before
-`ophome`. Retains the active `opm` and `opview` members. Both XML-name enums
-continue to use implicit values and declaration order for sorting; deferred
-members remain behind `#if false` in their original positions.
-
-The existing `Mappable.Enums` definitions remain available. Downstream consumers
-have not been cut over, and this contract release does not change startup behavior.
-
-### 1.0.0-beta.3
-
-Introduces a reduced XML-name vocabulary in
-`IVSoftware.OnePage.Portable.Interface.Enums`, scoped initially to
-`NavSearchBar.Demo` and ESP Prisma composition. Names outside this scope remain
-in the source behind `#if false`, in their original declaration positions for
-later restoration. Both enums use implicit values; declaration order controls sorting.
-
-| Enum | Compiled members |
-| --- | --- |
-| `StdOnePageXAttributeName` | `type`, `dualkeylookup`, `opm`, `opid`, `opview`, `opclickable`, `opbutton`, `opstk`, `opnsb`, `opmd`, `ophome` |
-| `StdOnePageXElementName` | `root`, `xop`, `config`, `deck`, `menuitem`, `model`, `tbd` |
-| `Guidance` | `NotVirtual`, `Disambiguate`, `ExplicitPreferred` |
-
-`ophome` reserves the default-view identity name for `UseOnePage` startup
-configuration. This contract addition does not change startup behavior; the
-current ESP composition still uses the existing startup implementation.
-
-The existing XML-name enums in
-`IVSoftware.OnePage.Portable.Interface.Mappable.Enums` remain available.
-Consumer namespaces and package/project references have not been cut over.
-`Guidance` moves from `IVSoftware.OnePage.Portable.Interface` to
-`IVSoftware.OnePage.Portable.Interface.Enums`; source consumers of that enum
-must review their imports when upgrading. All three guidance values remain active.
-
-Retains the attributes restored in beta.2, including `OnePageShieldOpacityAttribute`.
-
-### 1.0.0-beta.2
-
-`1.0.0-beta.2` restores `OnePageAttribute` and `OnePageAttribute<T>` to
-`IVSoftware.OnePage.Portable.Interface.Mappable.Attributes`, preserving compatibility
-with existing Mappable consumers. It retains `OnePageShieldOpacityAttribute`.
-
-## Beta status
-
-Beta releases in the `1.0.0-beta.N` series do not provide a stable API guarantee.
-Public contracts may change between beta releases; review release notes when upgrading.
-
-Official release assemblies are signed. Source code is provided for reference.
-
-## License
-
-Licensed under the MIT License; see [LICENSE.txt](LICENSE.txt).
+[Font setup and Visual Studio snippet reference](https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Interface/blob/261223.b-canonize-rc-0/REFERENCE.md) · MIT License

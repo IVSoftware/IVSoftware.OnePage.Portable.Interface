@@ -58,6 +58,29 @@ public sealed class AgentSkillContractTests
         ReadLesson(field, OnePageAgentSkill.ClipboardTestLimitAuthoring);
     }
 
+    private enum PackageSkill { PlatformPeerDiscovery }
+
+    [OnePageSkill("Assembly loading", "Load the platform assembly first.")]
+    [OnePageSkill<PackageSkill>(PackageSkill.PlatformPeerDiscovery, "Infer a unique peer.", "Retain its owner.")]
+    private sealed class Example { }
+
+    /// <summary>
+    /// Existing readers discover both forms without referencing a companion package.
+    /// </summary>
+    [TestMethod]
+    public void OnePageLessonsKeepPackageIdentityAndOrderedGuidance()
+    {
+        var lessons = typeof(Example).GetCustomAttributes<AgentSkillAttribute>(inherit: false).ToArray();
+        Assert.AreEqual(2, lessons.Length);
+        var named = lessons.OfType<OnePageSkillAttribute>().Single();
+        Assert.AreEqual("Assembly loading", named.Skill);
+        Assert.AreEqual("Load the platform assembly first.", named.Guidance.Single());
+        var typed = lessons.OfType<AgentSkillAttribute<PackageSkill>>().Single();
+        Assert.AreEqual(PackageSkill.PlatformPeerDiscovery, typed.Category);
+        Assert.AreEqual(nameof(PackageSkill.PlatformPeerDiscovery), typed.Skill);
+        CollectionAssert.AreEqual(new[] { "Infer a unique peer.", "Retain its owner." }, typed.Guidance.ToArray());
+    }
+
     private static AgentSkillAttribute<OnePageAgentSkill> ReadLesson(MemberInfo declaration, OnePageAgentSkill category)
     {
         var lesson = declaration.GetCustomAttributes<AgentSkillAttribute>(inherit: false)

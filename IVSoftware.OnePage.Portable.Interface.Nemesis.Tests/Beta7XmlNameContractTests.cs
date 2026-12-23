@@ -28,12 +28,12 @@ public sealed class Beta7XmlNameContractTests
     /// Preserves attribute names and values used for XML emission and sorting.
     /// </summary>
     [TestMethod]
-    public void CanonicalAttributeVocabularyAndValuesAreUnchanged()
+    public void CanonicalAttributeVocabularyPreservesSortOrder()
     {
         CollectionAssert.AreEqual(new[]
         {
             "opid=0", "type=1", "opdkl=2", "opm=3", "opview=4",
-            "opclickable=5", "opbutton=6", "opstk=7", "opnsb=8", "opmd=9",
+            "opclickable=5", "opb=6", "opstk=7", "opnsb=8", "opmd=9",
             "opdeckhost=10", "opdeck=11", "ophome=12",
         }, Describe(typeof(StdOnePageXAttributeName)));
     }

@@ -2,7 +2,7 @@
 
 What if you wanted a command bar that looked like this?
 
-![A command bar with Add, Edit, Delete and More buttons](https://raw.githubusercontent.com/IVSoftware/IVSoftware.OnePage.Portable.Interface/261223.b-canonize-rc-0/IVSoftware.OnePage.Portable.Interface/img/command-bar-rc0.png)
+![A command bar with Add, Edit, Delete and More buttons](https://raw.githubusercontent.com/IVSoftware/IVSoftware.OnePage.Portable.Interface/master/IVSoftware.OnePage.Portable.Interface/img/command-bar-rc0.png)
 
 Start with an enum you define in your own app. Choose the actions, their order and the icons that go with them.
 
@@ -91,19 +91,19 @@ Suppose your app needs a rating control. What happens when someone picks four st
 
 You can implement `IOnePageMappable` yourself. For a head start, derive from `OPMappableImpl` in `IVSoftware.OnePage.Portable.Mappable`. It already manages your component’s identity (`OnePageId`), its node in the shared model (`XOP`), and its connection to a platform control (`PlatformContext`). Await `Ready` when your code depends on initialization.
 
-Two Visual Studio snippets in this package get you started. Use `Rating` as the component name in both.
+Each Mappable package supplies its own Visual Studio starter snippet. Use `Rating` as the component name in both.
 
-- `opportable` creates the `IOnePageRating` contract and an `OPRatingImpl` class derived from `OPMappableImpl`.
-- `opmaui` creates the matching `OPRating` control and connects it to the portable implementation.
+- `opportable` from Portable.Mappable creates the `IOnePageRating` contract and an `OPRatingImpl` class derived from `OPMappableImpl`.
+- `opmaui` from Maui.Mappable creates the matching `OPRating` control and connects it to the portable implementation.
 
-You supply the rating behavior and presentation. To install the snippets, import `tools/snippets/one-page.snippet` in Visual Studio or preview the included installer with `tools/Install-IVSSnippets.ps1 -WhatIf`.
+You supply the rating behavior and presentation. Restore the companion packages, then preview the shortcuts with `tools/Install-IVSSnippets.ps1 -WhatIf` from this package.
 
 ## What’s in this package?
 
-`IVSoftware.OnePage.Portable.Interface` supplies the .NET Standard 2.0 contracts, attributes, icon catalog, font and snippets.
+`IVSoftware.OnePage.Portable.Interface` supplies the .NET Standard 2.0 contracts, attributes, icon catalog, font and manual snippet installer.
 
 ```shell
-dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-rc.0
+dotnet add package IVSoftware.OnePage.Portable.Interface --version 1.0.0-rc.1
 ```
 
 For .NET MAUI, copy `tools/fonts/onepage-icons.ttf` into your app’s `Resources/Fonts` folder as a `MauiFont`. Register it once in `ConfigureFonts`.
@@ -114,4 +114,4 @@ fonts.AddFont("onepage-icons.ttf", "onepage-icons");
 
 Working with a coding assistant? Start with the `OnePageArchitecture` lesson on `IOnePageMappable` and the included `AGENT.README.md`. **Think in OnePage. Portable forward, platform inferred.**
 
-[Font setup and Visual Studio snippet reference](https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Interface/blob/261223.b-canonize-rc-0/REFERENCE.md) · MIT License
+[Font setup and Visual Studio snippet reference](https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Interface/blob/master/REFERENCE.md) · MIT License

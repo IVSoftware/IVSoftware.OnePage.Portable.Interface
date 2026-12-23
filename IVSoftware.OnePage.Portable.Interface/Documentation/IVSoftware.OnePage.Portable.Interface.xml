@@ -4,6 +4,16 @@
     <name>IVSoftware.OnePage.Portable.Interface</name>
   </assembly>
   <members>
+    <member name="T:IVSoftware.OnePage.Portable.Interface.Mappable.Attributes.OnePageSkillAttribute">
+      <summary>
+        Attaches a named OnePage lesson to the declaration that demonstrates it.
+      </summary>
+    </member>
+    <member name="T:IVSoftware.OnePage.Portable.Interface.Mappable.Attributes.OnePageSkillAttribute`1">
+      <summary>
+        Identifies a OnePage lesson using the teaching package's own enum.
+      </summary>
+    </member>
     <member name="T:IVSoftware.OnePage.Portable.Interface.Mappable.IOnePageMappable">
       <summary>
         Think in OnePage. Portable first, platforms a distant second.

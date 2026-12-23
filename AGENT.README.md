@@ -36,6 +36,24 @@ For flag examples, inspect `OnePageHButtonAppearance` and
 literals. A discrete enum such as `OnePageAgentSkill` uses `[NotFlags]`.
 A consumer chooses whether to enforce that declaration.
 
+## Teach a component pattern
+
+Put the lesson on the declaration that demonstrates it. Use
+`[OnePageSkill("Platform discovery", "Load the platform assembly before discovery.")]`
+for a named lesson. When a package has a recurring vocabulary, it can own an
+enum and use `[OnePageSkill<TSkill>]`. For example, with a namespace alias
+`Mappable` and its own `AgentSkill` enum, a companion can write
+
+```csharp
+[OnePageSkill<Mappable.AgentSkill>(
+    Mappable.AgentSkill.PlatformPeerDiscovery,
+    "Keep a supplied peer. Infer a platform only when a peer is missing.")]
+```
+
+Both forms appear in the base lookup below. The typed form also retains the
+package's enum in `Category`. Read attributes on the actual declaration. They
+supply guidance and grant no permissions.
+
 ## Read the installed assembly
 
 The DLL retains the teaching text. In a .NET consumer with the package

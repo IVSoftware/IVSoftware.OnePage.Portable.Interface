@@ -56,9 +56,9 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Enums
         opclickable,
 
         /// <summary>
-        /// IOnePageClickable instance (limit 1)
+        /// Identifies the single IOnePageButton instance on this node.
         /// </summary>
-        opbutton,
+        opb,
 
 #if false // Deferred beyond NavSearchBar.Demo and the planned ophome startup designation.
         /// <summary>

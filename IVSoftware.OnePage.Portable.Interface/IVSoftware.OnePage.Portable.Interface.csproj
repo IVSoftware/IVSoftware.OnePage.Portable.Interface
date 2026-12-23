@@ -19,7 +19,7 @@
 		<PackageProjectUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Interface.git</PackageProjectUrl>
 		<BaseVersion>1.0.0</BaseVersion>
 		<VersionPrefix>$(BaseVersion)</VersionPrefix>
-		<VersionSuffix>rc.0</VersionSuffix>
+		<VersionSuffix>rc.1</VersionSuffix>
 		<AssemblyVersion>$(BaseVersion).0</AssemblyVersion>
 		<FileVersion>$(AssemblyVersion)</FileVersion>
 		<IsPackable>true</IsPackable>
@@ -32,7 +32,7 @@
 		<PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-		<PackageReleaseNotes>1.0.0-rc.0 introduces the OnePageArchitecture lesson on IOnePageMappable, portable command and child discovery guidance, a packaged agent guide and XML documentation for skill entry points. Corrects the Blank1x modal preset. Retains beta.10 dependency versions and button appearance values.</PackageReleaseNotes>
+		<PackageReleaseNotes>1.0.0-rc.1 adds OnePageSkill attributes for free-form lessons and package-owned skill enums. Component snippets move to Portable.Mappable and Maui.Mappable. Interface retains the manual snippet installer. StdOnePageXAttributeName.opbutton is now opb at ordinal 6. Update source references and XML names.</PackageReleaseNotes>
 		<DebugType>embedded</DebugType>
 	</PropertyGroup>
 
@@ -68,10 +68,6 @@
 			Update="tools/fonts/onepage-icons.ttf"
 			Pack="true"
 			PackagePath="tools/fonts/onepage-icons.ttf" />
-		<None
-			Update="tools/snippets/one-page.snippet"
-			Pack="true"
-			PackagePath="tools/snippets/one-page.snippet" />
 		<None
 			Remove="img\ivs-nuget-logo.8.png" />
 		<None

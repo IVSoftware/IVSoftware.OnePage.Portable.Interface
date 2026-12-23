@@ -30,17 +30,15 @@ icons. Installing the package leaves font registration to your app.
 
 ## Install IVSoftware code snippets
 
-The Interface package includes seven C# shortcuts in `tools/snippets/one-page.snippet`.
+The Mappable packages supply the shortcuts. Interface supplies the installer.
+For manual import in Visual Studio, use these files in the restored packages.
 
-| Shortcut | Expands to |
-| --- | --- |
-| `opportable` | Portable component contract and implementation |
-| `opmaui` | Matching MAUI control and peer attachment |
-| `opxbvp` | Two-way MAUI bindable property registration |
-| `opbvp` | Property that notifies when its value changes |
-| `opsvp` | Property that creates its value on first access |
-| `oplfx` | Local functions region |
-| `opregionendregion` | Named region with matching opening and closing labels |
+| Package | File | Shortcuts |
+| --- | --- | --- |
+| IVSoftware.OnePage.Portable.Mappable | `snippets/opportable.snippet` | `opportable` |
+| IVSoftware.OnePage.Portable.Mappable | `snippets/one-page.snippet` | `opbvp`, `opsvp`, `oplfx`, `opregionendregion` |
+| IVSoftware.OnePage.Maui.Mappable | `snippets/opmaui.snippet` | `opmaui` |
+| IVSoftware.OnePage.Maui.Mappable | `snippets/opxbvp.snippet` | `opxbvp` |
 
 Use the same component name in `opportable` and `opmaui`. The templates assume
 the corresponding OnePage base classes are available in your project.
@@ -53,7 +51,7 @@ or download packages. Snippets still ship with their owning packages.
 Run it from the restored Interface package directory in PowerShell 5.1 or newer.
 Developer PowerShell is optional. Locate the package folder with
 `dotnet nuget locals global-packages --list`, then open
-`ivsoftware.onepage.portable.interface/1.0.0-rc.0` beneath that location.
+`ivsoftware.onepage.portable.interface/1.0.0-rc.1` beneath that location.
 
 ```powershell
 # Preview detected Visual Studio destinations without changing files.
@@ -88,3 +86,11 @@ during NuGet restore. Existing shell policy remains in force.
 
 Visual Studio's personal snippet locations follow the
 [Microsoft snippet guide](https://learn.microsoft.com/en-us/visualstudio/ide/walkthrough-creating-a-code-snippet).
+
+## Upgrading to RC1
+
+`StdOnePageXAttributeName.opbutton` is now `StdOnePageXAttributeName.opb`.
+Its numeric value remains 6. Update source references and any stored XML or
+queries that use the old attribute name. Interface RC1 no longer ships shortcut definitions.
+Use the updated Mappable templates together. An older `opmaui` that forwards
+`XBA` needs updating, even if the installer reports no duplicate shortcuts.

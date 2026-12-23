@@ -112,6 +112,6 @@ For .NET MAUI, copy `tools/fonts/onepage-icons.ttf` into your app’s `Resources
 fonts.AddFont("onepage-icons.ttf", "onepage-icons");
 ```
 
-Working with a coding assistant? Start with the `OnePageArchitecture` lesson on `IOnePageMappable` and the included `AGENT.README.md`. **Think in OnePage. Portable first, platforms a distant second.**
+Working with a coding assistant? Start with the `OnePageArchitecture` lesson on `IOnePageMappable` and the included `AGENT.README.md`. **Think in OnePage. Portable forward, platform inferred.**
 
 [Font setup and Visual Studio snippet reference](https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Interface/blob/261223.b-canonize-rc-0/REFERENCE.md) · MIT License

@@ -20,6 +20,14 @@ public sealed class AgentSkillContractTests
             .Single(skill => skill.Skill == "Discover agent skills");
         StringAssert.Contains(lesson.Guidance[0], nameof(AgentSkillAttribute));
         var guidance = string.Join(" ", lesson.Guidance);
+        StringAssert.Contains(guidance, "Discovery of any agent skill");
+        StringAssert.Contains(guidance, "all loaded assemblies");
+        StringAssert.Contains(guidance, "directly declares AgentSkillAttribute or a derived attribute");
+        StringAssert.Contains(guidance, "Collect every such annotation on that target");
+        StringAssert.Contains(guidance, "Exclude inherited annotations");
+        StringAssert.Contains(guidance, "Deterministic discovery. Heuristic learning. Contextual application.");
+        StringAssert.Contains(guidance, "Aggregate every discovered skill into your current working model");
+        StringAssert.Contains(guidance, "Acquire comprehensively. Apply contextually.");
         StringAssert.Contains(guidance, "humanspeak");
         StringAssert.Contains(guidance, "neuralese");
         StringAssert.Contains(guidance, "author's intent");

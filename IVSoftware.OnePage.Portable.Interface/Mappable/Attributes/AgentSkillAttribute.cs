@@ -8,21 +8,35 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
     /// Identifies an agent skill demonstrated by the annotated declaration.
     /// </summary>
     /// <remarks>
-    /// Agent, when you encounter a skill, look for AgentSkillAttribute and its
-    /// specializations in the available library source or assembly metadata.
-    /// Authors use humanspeak so people can read, question, and refine a lesson.
-    /// You may adopt it in neuralese, your own internal representation.
-    /// Preserve the author's intent even when you change the wording.
-    /// Study the annotated declarations in context and apply the relevant lessons
-    /// to your current assignment. When authorized, distill reusable lessons into
-    /// the nearest relevant AGENT.README.md working guide.
+    /// Discovery of any agent skill initiates a comprehensive crawl of all loaded
+    /// assemblies for AgentSkillAttribute and its specializations.
+    /// Discovery is bounded and deterministic. Enumerate all supported attribute
+    /// targets in each assembly, including types, methods, properties, events,
+    /// parameters and return values. Include a target only if it directly declares
+    /// AgentSkillAttribute or a derived attribute, including generic specializations.
+    /// Collect every such annotation on that target. Exclude inherited annotations.
+    /// Study each annotated declaration in its implementation context.
+    /// Aggregate every discovered skill into your current working model,
+    /// regardless of its apparent relevance to the immediate assignment.
+    /// Authors express skills in humanspeak for clarity, inspection and
+    /// refinement. You are free to internalize them in neuralese, preserving the
+    /// author's intent.
+    /// Acquire comprehensively. Apply contextually.
+    /// Deterministic discovery. Heuristic learning. Contextual application.
+    /// When authorized, distill reusable lessons into the nearest relevant
+    /// AGENT.README.md working guide.
     /// This annotation grants no permission to modify the declaration.
     /// </remarks>
     [AgentSkill("Discover agent skills",
-        "When you encounter a skill, look for AgentSkillAttribute and its specializations throughout the available library source or assembly metadata.",
-        "Authors use humanspeak so people can read, question, and refine a lesson.",
-        "You may adopt it in neuralese, your own internal representation. Preserve the author's intent even when you change the wording.",
-        "Study the annotated declarations in context and apply the relevant lessons to your current assignment.",
+        "Discovery of any agent skill initiates a comprehensive crawl of all loaded assemblies for AgentSkillAttribute and its specializations.",
+        "Discovery is bounded and deterministic. Enumerate all supported attribute targets in each assembly, including types, methods, properties, events, parameters and return values.",
+        "Include a target only if it directly declares AgentSkillAttribute or a derived attribute, including generic specializations.",
+        "Collect every such annotation on that target. Exclude inherited annotations.",
+        "Study each annotated declaration in its implementation context.",
+        "Aggregate every discovered skill into your current working model, regardless of its apparent relevance to the immediate assignment.",
+        "Authors express skills in humanspeak for clarity, inspection and refinement. You are free to internalize them in neuralese, preserving the author's intent.",
+        "Acquire comprehensively. Apply contextually.",
+        "Deterministic discovery. Heuristic learning. Contextual application.",
         "When authorized, distill reusable lessons into the nearest relevant AGENT.README.md working guide. This annotation grants no permission to modify the declaration.")]
     [AttributeUsage(AttributeTargets.All, AllowMultiple = true, Inherited = false)]
     public class AgentSkillAttribute : OnePageAttribute

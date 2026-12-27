@@ -2,6 +2,13 @@ using System;
 
 namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
 {
+    /// <summary>Identifies the menu card indicator independently of the destination contract.</summary>
+    public enum OnepageMenuItemStyle
+    {
+        Chevron,
+        Ellipsis,
+    }
+
     /// <summary>
     /// Declares a type or contract required on the OnePage identity's XOP.
     /// </summary>
@@ -37,6 +44,9 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
         /// Gets the unilateral type name, or null for a typed declaration.
         /// </summary>
         public string? Name { get; }
+
+        /// <summary>When unspecified, the menu card uses its normal presentation.</summary>
+        public OnepageMenuItemStyle? MenuItemStyle { get; protected set; }
     }
 
     /// <summary>
@@ -44,6 +54,10 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
     /// </summary>
     public class OnePageTypeAttribute<T> : OnePageTypeAttribute
     {
+        public OnePageTypeAttribute() { }
+
+        public OnePageTypeAttribute(OnepageMenuItemStyle menuItemStyle) => MenuItemStyle = menuItemStyle;
+
         /// <summary>
         /// Gets the type supplied by the generic declaration.
         /// </summary>

@@ -9,6 +9,18 @@ namespace IVSoftware.OnePage.Portable.Interface.Deck
         void SetOnePageHot(Enum opHot);
     }
 
+    /// <summary>
+    /// Presents the hot target resolved by the portable deck.
+    /// </summary>
+    public interface IOnePageDeckPresenter
+    {
+        /// <summary>
+        /// Accepts a resolved canonical peer for the default previous-to-next transition.
+        /// </summary>
+        /// <param name="next">The admitted peer, or null to restore the deck's declared content.</param>
+        bool TryPresentOnePageHot(IOnePageMappable? next);
+    }
+
     public interface IOnePageDeckHost 
         : IOnePageMappable
         , IOnePageConfigurable

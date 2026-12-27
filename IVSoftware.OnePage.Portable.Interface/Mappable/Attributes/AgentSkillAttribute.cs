@@ -17,7 +17,7 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
         /// <summary>
         /// Retains the skill name and a defensive snapshot of its guidance.
         /// </summary>
-        public AgentSkillAttribute(string skill, params string[] guidance)
+        public AgentSkillAttribute(string skill, params string[] guidance) 
         {
             Skill = skill;
             Guidance = guidance == null || guidance.Length == 0
@@ -34,6 +34,21 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
         /// Gets the maintainer's additional teaching points in declaration order.
         /// </summary>
         public IReadOnlyList<string> Guidance { get; }
+
+        bool IsAgentAwake
+        {
+            get => _isAgentAwake;
+            set
+            {
+                if (!Equals(_isAgentAwake, value))
+                {
+                    _isAgentAwake = value;
+                    AgentSkillCrawlRequested?.Invoke(this, EventArgs.Empty);
+                }
+            }
+        }
+        bool _isAgentAwake = false;
+        public static event EventHandler? AgentSkillCrawlRequested;
     }
 
     /// <summary>

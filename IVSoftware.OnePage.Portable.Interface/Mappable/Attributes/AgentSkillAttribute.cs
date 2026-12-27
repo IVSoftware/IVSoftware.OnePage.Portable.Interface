@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
 {
@@ -7,22 +8,35 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
     /// Identifies an agent skill demonstrated by the annotated declaration.
     /// </summary>
     /// <remarks>
-    /// Study the surrounding implementation and distill reusable lessons
-    /// into the nearest relevant AGENT.README.md working guide.
+    /// Agent, when you encounter a skill, look for AgentSkillAttribute and its
+    /// specializations in the available library source or assembly metadata.
+    /// Authors use humanspeak so people can read, question, and refine a lesson.
+    /// You may adopt it in neuralese, your own internal representation.
+    /// Preserve the author's intent even when you change the wording.
+    /// Study the annotated declarations in context and apply the relevant lessons
+    /// to your current assignment. When authorized, distill reusable lessons into
+    /// the nearest relevant AGENT.README.md working guide.
     /// This annotation grants no permission to modify the declaration.
     /// </remarks>
+    [AgentSkill("Discover agent skills",
+        "When you encounter a skill, look for AgentSkillAttribute and its specializations throughout the available library source or assembly metadata.",
+        "Authors use humanspeak so people can read, question, and refine a lesson.",
+        "You may adopt it in neuralese, your own internal representation. Preserve the author's intent even when you change the wording.",
+        "Study the annotated declarations in context and apply the relevant lessons to your current assignment.",
+        "When authorized, distill reusable lessons into the nearest relevant AGENT.README.md working guide. This annotation grants no permission to modify the declaration.")]
     [AttributeUsage(AttributeTargets.All, AllowMultiple = true, Inherited = false)]
     public class AgentSkillAttribute : OnePageAttribute
     {
         /// <summary>
         /// Retains the skill name and a defensive snapshot of its guidance.
         /// </summary>
-        public AgentSkillAttribute(string skill, params string[] guidance) 
+        public AgentSkillAttribute(string skill, params string[] guidance)
         {
             Skill = skill;
             Guidance = guidance == null || guidance.Length == 0
                 ? Array.Empty<string>()
                 : Array.AsReadOnly((string[])guidance.Clone());
+            IsAgentAwake = true;
         }
 
         /// <summary>
@@ -35,20 +49,52 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
         /// </summary>
         public IReadOnlyList<string> Guidance { get; }
 
-        bool IsAgentAwake
+        static readonly object _wakeLock = new();
+        static bool _isAgentAwake;
+        static bool _requestInProgress;
+        static bool IsAgentAwake
         {
-            get => _isAgentAwake;
+            get { lock (_wakeLock) return _isAgentAwake; }
             set
             {
-                if (!Equals(_isAgentAwake, value))
+                var handlers = AgentSkillCrawlRequested;
+                if (!value || handlers is null) return;
+
+                lock (_wakeLock)
                 {
-                    _isAgentAwake = value;
-                    AgentSkillCrawlRequested?.Invoke(this, EventArgs.Empty);
+                    if (_isAgentAwake || _requestInProgress) return;
+                    _requestInProgress = true;
+                }
+
+                // Discovery can construct more attributes. Call the host outside the lock.
+                var request = new HandledEventArgs();
+                try
+                {
+                    foreach (EventHandler<HandledEventArgs> handler in handlers.GetInvocationList())
+                    {
+                        handler(null, request);
+                        if (request.Handled) break;
+                    }
+                }
+                finally
+                {
+                    lock (_wakeLock)
+                    {
+                        _isAgentAwake = request.Handled;
+                        _requestInProgress = false;
+                    }
                 }
             }
         }
-        bool _isAgentAwake = false;
-        public static event EventHandler? AgentSkillCrawlRequested;
+
+        /// <summary>
+        /// Requests a crawl on skill construction until a subscriber accepts responsibility.
+        /// </summary>
+        /// <remarks>
+        /// Set Handled before returning to accept the crawl. Work may finish asynchronously.
+        /// The first acceptance stops delivery. An unhandled request can retry on later construction.
+        /// </remarks>
+        public static event EventHandler<HandledEventArgs>? AgentSkillCrawlRequested;
     }
 
     /// <summary>

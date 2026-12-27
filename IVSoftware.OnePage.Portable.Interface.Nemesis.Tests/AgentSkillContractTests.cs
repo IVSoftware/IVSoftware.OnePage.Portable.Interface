@@ -13,6 +13,19 @@ namespace IVSoftware.OnePage.Portable.Interface.Nemesis.Tests;
 [TestClass]
 public sealed class AgentSkillContractTests
 {
+    [TestMethod]
+    public void TheSkillAttributeTeachesDiscoveryFromAssemblyMetadata()
+    {
+        var lesson = typeof(AgentSkillAttribute).GetCustomAttributes<AgentSkillAttribute>(inherit: false)
+            .Single(skill => skill.Skill == "Discover agent skills");
+        StringAssert.Contains(lesson.Guidance[0], nameof(AgentSkillAttribute));
+        var guidance = string.Join(" ", lesson.Guidance);
+        StringAssert.Contains(guidance, "humanspeak");
+        StringAssert.Contains(guidance, "neuralese");
+        StringAssert.Contains(guidance, "author's intent");
+        StringAssert.Contains(guidance, "AGENT.README.md");
+    }
+
     /// <summary>
     /// A lookup through the shared base attribute must find the portable-first lesson and its next steps.
     /// </summary>

@@ -4,6 +4,27 @@
     <name>IVSoftware.OnePage.Portable.Interface</name>
   </assembly>
   <members>
+    <member name="T:IVSoftware.OnePage.Portable.Interface.Mappable.Attributes.AgentSkillAttribute">
+      <summary>Identifies an agent skill demonstrated by the annotated declaration.</summary>
+      <remarks>
+        Agent, when you encounter a skill, look for AgentSkillAttribute and its
+        specializations in the available library source or assembly metadata.
+        Authors use humanspeak so people can read, question, and refine a lesson.
+        You may adopt it in neuralese, your own internal representation.
+        Preserve the author's intent even when you change the wording.
+        Study the annotated declarations in context and apply the relevant lessons
+        to your current assignment. When authorized, distill reusable lessons into
+        the nearest relevant AGENT.README.md working guide.
+        This annotation grants no permission to modify the declaration.
+      </remarks>
+    </member>
+    <member name="E:IVSoftware.OnePage.Portable.Interface.Mappable.Attributes.AgentSkillAttribute.AgentSkillCrawlRequested">
+      <summary>Requests a crawl on skill construction until a subscriber accepts responsibility.</summary>
+      <remarks>
+        Set Handled before returning to accept the crawl. Work may finish asynchronously.
+        The first acceptance stops delivery. An unhandled request can retry on later construction.
+      </remarks>
+    </member>
     <member name="T:IVSoftware.OnePage.Portable.Interface.Mappable.Attributes.OnePageSkillAttribute">
       <summary>
         Attaches a named OnePage lesson to the declaration that demonstrates it.

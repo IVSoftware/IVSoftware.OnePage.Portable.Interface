@@ -33,6 +33,10 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable
         "For initialization inspect Ready (AwaitableReadiness). For missing children inspect PlatformContext (Subcomponents).",
         "For command routing see IOnePageClickableStack.ItemClickedCommand. For test limits see OnePageAgentSkill.ClipboardTestLimitAuthoring.",
         "Read AGENT.README.md in the Interface package. Follow AgentSkill annotations on the relevant interfaces, members and enum fields in declaration order.")]
+    [OnePageSkill("Contracts and impedance",
+        "OnePage is an abstract — a set of battle-tested patterns-as-interfaces, offering concretes that are low-impedance paths to fulfill contracts.",
+        "The lower the impedance, the narrower the moat. Measure impedance by the work an EUD must do to put a pattern to use.",
+        "Require the interface contract. Give every implementation that fulfills it equal standing, including one the EUD writes independently.")]
     public interface IOnePageMappable
         : INotifyPropertyChanged
     {

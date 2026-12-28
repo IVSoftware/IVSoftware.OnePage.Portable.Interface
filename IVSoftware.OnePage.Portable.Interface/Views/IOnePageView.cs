@@ -15,5 +15,12 @@ namespace IVSoftware.OnePage.Portable.Interface.Views
         : IOnePageMappable
     {
         bool IsVisible { get; set; }
+
+#if false || AFTER_261228
+        uint BackgroundColor { get; set; }
+        int[4] Padding { get; set; }
+        int[4] Margin { get; set; }
+        bool IsEnabled { get; set; }
+#endif
     }
 }

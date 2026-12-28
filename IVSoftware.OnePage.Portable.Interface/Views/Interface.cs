@@ -13,17 +13,75 @@ using System.Text;
 namespace IVSoftware.OnePage.Portable.Interface.Views
 {
     /// <summary>
-    /// Declaration to Presention
+    /// Declaration to Presentation
     /// </summary>
     public interface IOnePageD2PView
         : IOnePageMappable
     {
-#if false
+        /// <summary>
+        /// Grid.Row=0 AUTO
+        /// </summary>
         IOnePageNavSearchBar NavSearchBar { get; }
-        IOnePageView Content { get; }
-        IClickableStack ModalStack { get; }
-        IClickableStack CommandBarStack { get; }
+#if true || BEFORE_261228
+        /// <summary>
+        /// Grid.Row=1 STAR
+        /// </summary>
+        IOnePageView? WorkingContent { get; }
+        /// <summary>
+        /// Grid.Row=2 AUTO
+        /// </summary>
+        IOnePageClickableStack ModalStack { get; }
+        /// <summary>
+        /// Grid.Row=3 AUTO
+        /// </summary>
+        IOnePageClickableStack CommandBarStack { get; }
+        /// <summary>
+        /// Grid.Row=4 AUTO
+        /// </summary>
+        IOnePageStatusBar StatusBar { get; }
+#else
+        /// <summary>
+        /// Grid.Row=1 STAR
+        /// </summary>
+        /// <remarks>
+        /// - Default tracked visibility is Query | Filter
+        /// </remarks>
+        IOnePageCollectionView2D? CollectionView { get; }
+        /// <summary>
+        /// Grid.Row=1 STAR
+        /// </summary>
+        /// <remarks>
+        /// - Customer facing `new` Content property (essentially maintaining an existing mental model).
+        /// - Default placeholder displays OnePageId centered.
+        /// - Default tracked visibility is !CollectionView.IsVisible
+        /// </remarks>
+        IOnePageView? Content { get; }
+        /// <summary>
+        /// Grid.Row=1 STAR
+        /// </summary>
+        /// <remarks>
+        /// - Deck already has a full page - this one shields the presentation only
+        /// </remarks>
+        IOnePageMiniMarkdownView? Overlay { get; }
+        /// <summary>
+        /// Grid.Row=2 AUTO
+        /// </summary>
+        IOnePageClickableStack ModalStack { get; }
+        /// <summary>
+        /// Grid.Row=3 AUTO
+        /// </summary>
+        IOnePageClickableStack CommandBarStack { get; }
+        /// <summary>
+        /// Grid.Row=4 AUTO
+        /// </summary>
+        IOnePageStatusBar StatusBar { get; }
 #endif
+    }
+
+    public interface IOnePageCollectionView2D
+        : IOnePageView
+    {
+
     }
 
     public interface IOnePageStatusBar

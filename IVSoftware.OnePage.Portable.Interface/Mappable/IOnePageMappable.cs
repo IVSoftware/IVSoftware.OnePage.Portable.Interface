@@ -33,6 +33,11 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable
         "For initialization inspect Ready (AwaitableReadiness). For missing children inspect PlatformContext (Subcomponents).",
         "For command routing see IOnePageClickableStack.ItemClickedCommand. For test limits see OnePageAgentSkill.ClipboardTestLimitAuthoring.",
         "Read AGENT.README.md in the Interface package. Follow AgentSkill annotations on the relevant interfaces, members and enum fields in declaration order.")]
+    [OnePageSkill("ThrowHard: remediate and handle",
+        "For a contract violation, call ThrowHard<TException> on the offending instance (for example, cell.ThrowHard<InvalidOperationException>(message)). The sender gives the subscriber the object to remediate.",
+        "Raise the advisory before applying the invalid change. A subscriber can remediate the sender and set Handled = true. By default an unhandled advisory throws.",
+        "Plan for execution to continue after ThrowHard. Return from the rejected operation without applying the invalid input or undoing the subscriber's repair.",
+        "A competing write during an edit authority epoch violates the contract. A Commit veto is an ordinary business outcome and uses cancellation.")]
     [OnePageSkill("Contracts and impedance",
         "OnePage is an abstract — a set of battle-tested patterns-as-interfaces, offering concretes that are low-impedance paths to fulfill contracts.",
         "The lower the impedance, the narrower the moat. Measure impedance by the work an EUD must do to put a pattern to use.",

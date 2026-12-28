@@ -8,7 +8,7 @@ namespace IVSoftware.OnePage.Portable.Interface.Views
     /// <summary>
     /// Supplies passive mini Markdown text and its portable line interpretation.
     /// </summary>
-    public interface IOnePageMiniMarkdownView : IOnePageMappable
+    public interface IOnePageMiniMarkdownView : IOnePageView
     {
         string Message { get; set; }
 

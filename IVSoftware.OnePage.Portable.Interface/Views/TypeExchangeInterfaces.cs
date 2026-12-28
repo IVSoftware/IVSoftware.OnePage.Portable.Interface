@@ -11,6 +11,12 @@ using System.Text;
 
 namespace IVSoftware.OnePage.Portable.Interface.Views
 {
+    public interface IOnePageViewTEA : IOnePageTypeExchangeAbstraction
+    {
+        [OnePageTypeExchangeAbstraction<IOnePageView>(nameof(IOnePageView.IsVisible), hasNativeBinding: true)]
+        bool IsVisible { get; set; }
+    }
+
     public interface IOnePageStatusBarTEA : IOnePageTypeExchangeAbstraction
     {
         [OnePageTypeExchangeAbstraction<IOnePageStatusBar>(nameof(IOnePageStatusBar.Text), hasNativeBinding: true)]

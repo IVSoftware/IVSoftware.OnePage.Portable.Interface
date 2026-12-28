@@ -41,7 +41,7 @@ namespace IVSoftware.OnePage.Portable.Interface.Clickables
         bool IsLongPress { get; }
 
         /// <summary>
-        /// Permits sink walking by default; false or OnePageWalkSinks(false) suppresses the walk.
+        /// A false value limits dispatch to the source. Otherwise the declaration supplies the scope.
         /// </summary>
         /// <remarks>
         /// A member declaration overrides its enum declaration. Without either declaration, walking is enabled.
@@ -90,7 +90,7 @@ namespace IVSoftware.OnePage.Portable.Interface.Clickables
         /// The caller can await the same arguments to observe registered work.
         /// Setting Result or Handled is not an asynchronous completion signal.
         ///
-        /// The shared sink helper records its owning sink with e.Visited.Add(owner).
+        /// The shared sink helper records its owning sink with e.TryVisit(owner).
         /// On the first visit, relay the incoming clickable sender and the same args.
         /// On reentry, use Common's owner.ThrowHard&lt;InvalidOperationException&gt;
         /// with "CRITICAL FAULT: Unexpected Reentry" instead of notifying again.

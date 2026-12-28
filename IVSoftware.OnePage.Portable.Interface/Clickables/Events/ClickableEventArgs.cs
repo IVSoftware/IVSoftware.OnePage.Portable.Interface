@@ -1,13 +1,7 @@
-using IVSoftware.OnePage.Portable.Interface.Clickables;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Events;
 using IVSoftware.OnePage.Portable.Interface.Mappable;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
-using IVSoftware.OnePage.Portable.Interface.Mappable.PCI;
-using IVSoftware.OnePage.Portable.Interface.NavSearchBar;
-using IVSoftware.OnePage.Portable.Interface.Views;
-using IVSoftware.OnePage.Portable.Interface.Views.Events;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using IVSoftware.Portable.Common.Exceptions;
 
 namespace IVSoftware.OnePage.Portable.Interface.Clickables.Events
 {
@@ -31,14 +25,17 @@ namespace IVSoftware.OnePage.Portable.Interface.Clickables.Events
     /// Carries timing-agnostic clickable input, handling state, and a flow-defined result.
     /// </summary>
     /// <remarks>
-    /// The owning flow owns asynchronous completion, including intermediate modal
-    /// interactions. Source and sink implementations await that flow through their
-    /// returned Tasks; these args own no TaskCompletionSource or completion signal.
+    /// The caller can await work registered through RunAsync.
     /// Setting Result or Handled describes the input but does not complete the flow.
     /// </remarks>
-    public partial class ClickableEventArgs : EventArgs
+    public sealed partial class ClickableEventArgs : OnePageWalkSinksEventArgs
     {
         public ClickableEventArgs(object? caller, EventArgs? nativeEventArgs, ClickableEventType eventType)
+            : this(caller, nativeEventArgs, eventType, WalkResponse.Terminal, WalkResponse.Terminal) { }
+
+        public ClickableEventArgs(object? caller, EventArgs? nativeEventArgs, ClickableEventType eventType,
+            WalkResponse handledResponse, WalkResponse cancelResponse)
+            : base(handledResponse, cancelResponse)
         {
             Caller = caller;
             NativeEventArgs = nativeEventArgs ?? Empty;
@@ -55,34 +52,39 @@ namespace IVSoftware.OnePage.Portable.Interface.Clickables.Events
 
         public ClickableEventType EventType { get; }
 
+        public bool TryBeginClickableWalk(IOnePageClickable sender)
+        {
+            var id = sender.OnePageId;
+            var scope = sender.IsOnePageClickableSource
+                ? (id.GetOnePageAttribute<OnePageWalkSinksAttribute>() ??
+                   id.GetType().GetOnePageAttribute<OnePageWalkSinksAttribute>())?.Scope ?? WalkScope.Ancestors
+                : WalkScope.Self;
+            return TryBeginWalk(id, scope);
+        }
+
         /// <summary>
         /// Retains the input payload, normalized by the portable owner for pan notifications.
         /// </summary>
         public EventArgs NativeEventArgs { get; internal set; }
 
         /// <summary>
-        /// Gets or sets the flow-defined result; a result implies handled input.
+        /// The first non-null result handles the input and remains available even after a veto.
         /// </summary>
-        public Enum? Result { get; set; }
-
-        /// <summary>
-        /// Gets whether input is explicitly handled or has a result, or sets explicit handling.
-        /// </summary>
-        public bool Handled
+        public Enum? Result
         {
-            get => _handled || Result is not null;
-            set => _handled = value;
+            get => _result;
+            set
+            {
+                if (Equals(_result, value)) return;
+                if (_result != null)
+                {
+                    this.ThrowHard<InvalidOperationException>("An established clickable result cannot be changed.");
+                    return;
+                }
+                _result = value;
+                Handled = true;
+            }
         }
-        private bool _handled;
-
-        /// <summary>
-        /// Records sink-owned visit membership for this event, without visit order.
-        /// </summary>
-        /// <remarks>
-        /// Each participating sink's helper adds its owner before raising DescendantClickableEvent.
-        /// A repeated visit is a reentry fault reported through Common.ThrowHard.
-        /// The standard sink walker neither populates nor consults this set.
-        /// </remarks>
-        public HashSet<IOnePageClickableSink> Visited { get; } = new();
+        private Enum? _result;
     }
 }

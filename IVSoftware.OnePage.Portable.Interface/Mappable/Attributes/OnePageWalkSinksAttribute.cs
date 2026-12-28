@@ -1,21 +1,22 @@
 using System;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Events;
 
 namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
 {
     /// <summary>
-    /// Controls ancestor walking; member declarations override enum declarations and omission permits walking.
+    /// A member's scope overrides its enum's scope. Omission permits ascent.
     /// </summary>
     [AttributeUsage(AttributeTargets.Enum | AttributeTargets.Field, Inherited = false, AllowMultiple = false)]
     public sealed class OnePageWalkSinksAttribute : OnePageAttribute
     {
         /// <summary>
-        /// Declares whether this enum or member permits the normal ancestor walk.
+        /// Declares how far the source may deliver its transaction.
         /// </summary>
-        public OnePageWalkSinksAttribute(bool enabled = true) => Enabled = enabled;
+        public OnePageWalkSinksAttribute(WalkScope scope = WalkScope.Ancestors) => Scope = scope;
 
         /// <summary>
-        /// Permits walking; false suppresses the walk without consuming the local input event.
+        /// Gets the declared reach of the transaction.
         /// </summary>
-        public bool Enabled { get; }
+        public WalkScope Scope { get; }
     }
 }

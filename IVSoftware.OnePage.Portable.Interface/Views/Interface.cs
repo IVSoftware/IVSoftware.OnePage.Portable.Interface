@@ -123,7 +123,7 @@ namespace IVSoftware.OnePage.Portable.Interface.Views
         /// </summary>
         /// <remarks>
         /// The shield blocks input below the flyout. Item actions use the normal ancestor walk,
-        /// unless the enum member declares OnePageWalkSinks(enabled: false).
+        /// unless the declared walk scope limits delivery to the source or its peers.
         /// </remarks>
         void Present<T>() where T : struct, Enum;
     }

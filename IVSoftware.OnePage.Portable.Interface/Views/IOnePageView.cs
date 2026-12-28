@@ -16,11 +16,14 @@ namespace IVSoftware.OnePage.Portable.Interface.Views
     {
         bool IsVisible { get; set; }
 
-#if false || AFTER_261228
-        uint BackgroundColor { get; set; }
-        int[4] Padding { get; set; }
-        int[4] Margin { get; set; }
+#if false || AFTER_261228_CONFORM_TO_TEA
         bool IsEnabled { get; set; }
+        IColorTEA BackgroundColor { get; set; }
+        IThicknessTEA Padding { get; set; }
+        IThicknessTES Margin { get; set; }
 #endif
+
+        Enum? PanRight { get; set; }
+        Enum? PanLeft { get; set; }
     }
 }

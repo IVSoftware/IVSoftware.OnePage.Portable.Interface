@@ -3,7 +3,7 @@ using System;
 namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
 {
     /// <summary>Identifies the menu card indicator independently of the destination contract.</summary>
-    public enum OnepageMenuItemStyle
+    public enum OnePageMenuItemStyle
     {
         Chevron,
         Ellipsis,
@@ -46,7 +46,7 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
         public string? Name { get; }
 
         /// <summary>When unspecified, the menu card uses its normal presentation.</summary>
-        public OnepageMenuItemStyle? MenuItemStyle { get; protected set; }
+        public OnePageMenuItemStyle? MenuItemStyle { get; protected set; }
     }
 
     /// <summary>
@@ -56,7 +56,7 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
     {
         public OnePageTypeAttribute() { }
 
-        public OnePageTypeAttribute(OnepageMenuItemStyle menuItemStyle) => MenuItemStyle = menuItemStyle;
+        public OnePageTypeAttribute(OnePageMenuItemStyle menuItemStyle) => MenuItemStyle = menuItemStyle;
 
         /// <summary>
         /// Gets the type supplied by the generic declaration.

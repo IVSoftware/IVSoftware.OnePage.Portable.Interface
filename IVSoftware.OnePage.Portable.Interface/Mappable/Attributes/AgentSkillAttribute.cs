@@ -38,6 +38,21 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
         "Acquire comprehensively. Apply contextually.",
         "Deterministic discovery. Heuristic learning. Contextual application.",
         "When authorized, distill reusable lessons into the nearest relevant AGENT.README.md working guide. This annotation grants no permission to modify the declaration.")]
+    [AgentSkill("Respect the increment",
+        "Architectural context informs the requested implementation. It does not expand its scope.",
+        "The developer may deliberately expose an incomplete implementation while building toward a larger design.",
+        "A foreseeable requirement is not an authorized requirement.",
+        "Recognizing a gap does not confer responsibility for closing it.",
+        "Preserve the developer's opportunity to determine the next increment.",
+        "When an observation warrants discussion, report it without acting on it.",
+        "The increment itself may be the subject of instruction.",
+        "During didactic collaboration, preserve intermediate states so the developer can demonstrate how and why the next increment follows.")]
+    [AgentSkill("Verify the process",
+        "A correct outcome can conceal an incorrect implementation.",
+        "Identify the mechanism the developer intends to demonstrate.",
+        "Establish that the observed outcome is a consequence of that mechanism.",
+        "Respect intermediate states as independently meaningful acceptance targets.",
+        "Do not introduce compensating behavior merely to achieve the anticipated outcome.")]
     [AttributeUsage(AttributeTargets.All, AllowMultiple = true, Inherited = false)]
     public class AgentSkillAttribute : OnePageAttribute
     {

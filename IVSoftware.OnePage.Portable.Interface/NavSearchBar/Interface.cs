@@ -16,6 +16,14 @@ using System.Text;
 
 namespace IVSoftware.OnePage.Portable.Interface.NavSearchBar
 {
+    [OnePageSkill(
+        "Stateful NavSearchBar ownership",
+        "An application may have multiple concurrently attached NavSearchBars.",
+        "Each destination can encapsulate its own NavSearchBar, retaining its configuration and state across presentations.",
+        "Attachment does not imply active participation.",
+        "When application-level event handling is required, hand off subscriptions to the appropriate NavSearchBar as OnePageHot changes.",
+        "A destination need not have a NavSearchBar at all.",
+        "IOnePageD2PView exemplifies this ownership pattern.")]
     public interface IOnePageNavSearchBar
         : IOnePageMappable
         , IOnePageConfigurable

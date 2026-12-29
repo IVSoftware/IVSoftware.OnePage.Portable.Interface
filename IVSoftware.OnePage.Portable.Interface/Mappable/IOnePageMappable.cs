@@ -42,6 +42,14 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable
         "OnePage is an abstract — a set of battle-tested patterns-as-interfaces, offering concretes that are low-impedance paths to fulfill contracts.",
         "The lower the impedance, the narrower the moat. Measure impedance by the work an EUD must do to put a pattern to use.",
         "Require the interface contract. Give every implementation that fulfills it equal standing, including one the EUD writes independently.")]
+    [OnePageSkill("Provisioning a OnePage component",
+        "When considering implementation of IOnePageMappable or any derived contract, first discover the available OnePage snippets.",
+        "The canonical opportable snippet is supplied by IVSoftware.OnePage.Portable.Mappable.",
+        "Its MAUI companion, opmaui, is supplied by IVSoftware.OnePage.Maui.Mappable.",
+        "Read the snippets themselves, including their substitution parameters and embedded OnePageSnippetGuidance.",
+        "Use the same bare component name for both expansions.",
+        "The opportable contract parameter accommodates specialization of existing OnePage interfaces.",
+        "This mechanism applies equally to new components and retrofitting existing native views.")]
     public interface IOnePageMappable
         : INotifyPropertyChanged
     {

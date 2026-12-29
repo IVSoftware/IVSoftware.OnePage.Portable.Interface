@@ -123,10 +123,8 @@
 			Version="2.0.0" />
 		<PackageReference
 			Include="IVSoftware.Portable.Disposable.AuthorityEpochProvider"
-			Version="1.0.3" />
-		<PackageReference
-			Include="IVSoftware.Portable.SQLiteMarkdown"
-			Version="1.0.2-rc" />
+			Version="1.1.0" />
+		<ProjectReference Include="../../../SQLite/IVSoftware.Portable.SQLiteMarkdown/IVSoftware.Portable.SQLiteMarkdown/IVSoftware.Portable.SQLiteMarkdown.csproj" GlobalPropertiesToRemove="TargetFrameworks" />
 		<PackageReference
 			Include="IVSoftware.Portable.WatchdogTimer"
 			Version="2.0.0-rc" />
@@ -187,4 +185,8 @@
 			Include="IVSoftware.GlyphProvider.Portable"
 			Version="1.2.0-rc" />
 	</ItemGroup>
+	<!-- The source Debug graph supplies SQLiteMarkdown 2.x. Published pins remain unchanged. -->
+	<PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+		<DefineConstants>$(DefineConstants);ONEPAGE_MDC</DefineConstants>
+	</PropertyGroup>
 </Project>

@@ -1,8 +1,16 @@
 using IVSoftware.OnePage.Portable.Interface.Mappable;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Portable.Interface.Views;
 
 namespace IVSoftware.OnePage.Portable.Interface.Deck
 {
+    [OnePageSkill(
+        "The OnePage Deck",
+        "Think of a Deck as a deck of cards in real life.",
+        "Views are stacked one on top of another.",
+        "Once attached to the Deck, a view remains attached.",
+        "Generally speaking, a view is visible when its OnePageId matches OnePageHot.",
+        "This qualification leaves room for transitions during which multiple views may be visible.")]
     public interface IOnePageDeck 
         : IOnePageMappable
     {

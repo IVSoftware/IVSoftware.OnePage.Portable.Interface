@@ -15,7 +15,7 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
     /// </summary>
     [OnePageGuidance("For a missing MAUI glyph, verify the GlyphProvider reference, MauiFont item and startup font registration.",
         "Match the AddFont alias to the glyph enum's CSS font name and embed config.json in the enum's assembly.")]
-    [AttributeUsage(AttributeTargets.Field)]
+    [AttributeUsage(AttributeTargets.Field, AllowMultiple = true)]
     public class OnePageGlyphAttribute<TGlyph> : OnePageGlyphAttribute
         where TGlyph : struct, Enum
     {
@@ -24,13 +24,19 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
         /// </summary>
         public OnePageGlyphAttribute(TGlyph glyph)
         {
+            Glyph = glyph;
             FontFamily = typeof(TGlyph).ToCssFontName();
             GlyphName = glyph.GetCssNameAttribute()?.Name ?? glyph.ToString();
         }
 
+        public OnePageGlyphAttribute(TGlyph glyph, bool isChecked) : this(glyph) => IsChecked = isChecked;
+
+        public OnePageGlyphAttribute(char literal, bool isChecked) : this(literal) => IsChecked = isChecked;
+
         public OnePageGlyphAttribute(char literal)
         {
             Symbol = literal;
+            Glyph = (GlyphLiteral)literal;
         }
 
         /// <summary>

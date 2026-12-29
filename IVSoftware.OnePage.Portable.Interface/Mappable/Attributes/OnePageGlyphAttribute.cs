@@ -12,9 +12,13 @@ using System.Text;
 
 namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
 {
-    [AttributeUsage(AttributeTargets.Field)]
+    [AttributeUsage(AttributeTargets.Field, AllowMultiple = true)]
     public abstract class OnePageGlyphAttribute : OnePageAttribute
     {
+        /// <summary>Null identifies the ordinary fallback declaration.</summary>
+        public bool? IsChecked { get; protected set; }
+        public Enum? Glyph { get; protected set; }
+
         /// <summary>
         /// Identifies the glyph enum whose assembly owns the catalog configuration.
         /// </summary>

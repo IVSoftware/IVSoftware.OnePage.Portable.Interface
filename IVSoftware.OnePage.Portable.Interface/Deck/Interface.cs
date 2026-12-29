@@ -6,6 +6,7 @@ namespace IVSoftware.OnePage.Portable.Interface.Deck
     public interface IOnePageDeck 
         : IOnePageMappable
     {
+        Enum? OnePageHot { get; }
         void SetOnePageHot(Enum opHot);
     }
 

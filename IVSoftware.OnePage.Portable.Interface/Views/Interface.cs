@@ -16,7 +16,7 @@ namespace IVSoftware.OnePage.Portable.Interface.Views
     /// Declaration to Presentation
     /// </summary>
     public interface IOnePageD2PView
-        : IOnePageMappable
+        : IOnePageView
     {
         /// <summary>
         /// Grid.Row=0 AUTO

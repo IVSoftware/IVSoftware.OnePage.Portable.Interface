@@ -25,5 +25,6 @@ namespace IVSoftware.OnePage.Portable.Interface.Views
 
         Enum? PanRight { get; set; }
         Enum? PanLeft { get; set; }
+        IOnePageCarouselSource Carousel { get; }
     }
 }

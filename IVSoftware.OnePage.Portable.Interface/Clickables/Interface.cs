@@ -69,6 +69,12 @@ namespace IVSoftware.OnePage.Portable.Interface.Clickables
         /// </summary>
         bool IsVisible { get; set; }
 
+        OnePageButtonBehavior Behavior { get; set; }
+        bool? IsChecked { get; set; }
+        Enum? GlyphTrue { get; set; }
+        Enum? GlyphFalse { get; set; }
+        Enum? GlyphIndeterminate { get; set; }
+        Enum? EffectiveGlyph { get; }
         Enum? Glyph { get; set; }
 
         double? GlyphAutoPadding { get; set; }

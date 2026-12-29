@@ -11,6 +11,9 @@ using System.Text;
 
 namespace IVSoftware.OnePage.Portable.Interface.Clickables
 {
+    public enum OnePageButtonBehavior { Momentary, Toggle, Radio }
+    public enum RadioBehavior { Standard, Hybrid }
+
     /// <summary>
     /// Describes the portable layout direction of a clickable stack.
     /// </summary>

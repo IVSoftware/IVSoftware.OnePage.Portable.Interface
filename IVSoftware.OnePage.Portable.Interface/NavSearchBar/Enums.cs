@@ -122,7 +122,10 @@ namespace IVSoftware.OnePage.Portable.Interface.NavSearchBar
         BackNavigate = NavSearchConfigFlag.BackNavigate,
     }
 
-    [NotFlags]
+    /// <summary>
+    /// Identifies reusable parts of each NavSearchBar without tab-wide indexing.
+    /// </summary>
+    [NotFlags, DualKeyLookupIgnore]
     public enum NSBComponent
     {
         [OnePageGlyph<GlyphLiteral>('<')]

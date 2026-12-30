@@ -96,6 +96,7 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Enums
         /// The default view identity reserved for UseOnePage startup configuration.
         /// </summary>
         ophome,
+        optm,
     }
 
     public enum DKLIndexed

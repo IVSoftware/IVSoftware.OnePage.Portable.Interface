@@ -98,9 +98,4 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Enums
         ophome,
         optm,
     }
-
-    public enum DKLIndexed
-    {
-        pending,
-    }
 }

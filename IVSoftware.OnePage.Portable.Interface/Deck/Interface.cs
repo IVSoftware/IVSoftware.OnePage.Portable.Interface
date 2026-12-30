@@ -30,7 +30,8 @@ namespace IVSoftware.OnePage.Portable.Interface.Deck
         bool TryPresentOnePageHot(IOnePageMappable? next);
     }
 
-    public interface IOnePageDeckHost 
+    /// <summary>Optional presentation services attached to the canonical tab manager.</summary>
+    public interface IOnePageTabPresentation
         : IOnePageMappable
         , IOnePageConfigurable
     {
@@ -73,7 +74,6 @@ namespace IVSoftware.OnePage.Portable.Interface.Deck
 
         IOnePageMenuDrawer MenuDrawer { get; }
 
-        IOnePageDeck Deck { get; }
 
         bool IsBusy { get; }
 

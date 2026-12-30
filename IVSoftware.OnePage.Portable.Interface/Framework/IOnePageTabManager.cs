@@ -1,4 +1,5 @@
 ﻿using IVSoftware.OnePage.Portable.Interface.Mappable;
+using IVSoftware.OnePage.Portable.Interface.Deck;
 using System.Collections.Generic;
 using System.Xml.Linq;
 
@@ -14,6 +15,15 @@ namespace IVSoftware.OnePage.Portable.Interface.Framework
         /// Identifies the selected tab, or -1 before the first creation.
         /// </summary>
         int ActiveTab { get; }
+
+        /// <summary>The selected tab may remain headless.</summary>
+        IOnePageDeck? Deck { get; }
+
+        /// <summary>Realized decks keyed by OPID, independent of tab position.</summary>
+        IReadOnlyDictionary<Enum, IOnePageDeck> Decks { get; }
+
+        /// <summary>Optional UI services on the manager's own node.</summary>
+        IOnePageTabPresentation? Presentation { get; }
 
         /// <summary>
         /// Selects an existing tab or creates and activates a new tab when index >= Count.

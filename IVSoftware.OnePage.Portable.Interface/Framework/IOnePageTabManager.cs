@@ -23,7 +23,7 @@ namespace IVSoftware.OnePage.Portable.Interface.Framework
         /// - Pass uint.MaxValue to force creation of a new tab.
         /// - Returns the index of the activated tab.
         /// </remarks>
-        int ActivateTab(uint index);
+        int ActivateTab(uint index = 0);
 
         /// <summary>
         /// Gives each tab its own OnePageId lookup, distinct from the manager's inherited lookup.

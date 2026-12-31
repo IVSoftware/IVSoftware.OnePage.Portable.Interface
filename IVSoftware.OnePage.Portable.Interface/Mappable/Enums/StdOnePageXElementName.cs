@@ -12,6 +12,8 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Enums
         // Declaration order controls element sorting, including deferred names.
         root,
 
+        xaml,
+
         /// <summary>
         /// OnePage Mappable
         /// </summary>

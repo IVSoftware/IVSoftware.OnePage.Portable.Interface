@@ -97,5 +97,10 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Enums
         /// </summary>
         ophome,
         optm,
+
+        /// <summary>
+        /// Unbound tab index retained by its primary deck across OPID upgrades.
+        /// </summary>
+        opdeckid,
     }
 }

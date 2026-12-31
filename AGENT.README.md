@@ -38,6 +38,14 @@ A consumer chooses whether to enforce that declaration.
 
 ## Teach a component pattern
 
+IVSoftware coding styles are agent skills in their own right, not OnePage framework
+tenets. See IVSCodeStyleAgentSkill.LocalMethodEncapsulation for encapsulated mini
+programs and AffirmativeExecutionTrees for visible affirmative decision trees,
+with deliberate exceptions where early returns improve clarity or preserve required
+semantics. The existing [development practices](../Gabriel.Reference/DEVELOPMENT-PRACTICES.md)
+record the execution-tree agreement; apply these conventions to authorized work
+without turning them into an unrelated rewrite.
+
 For NSB item input, subscribe to IOnePageNavSearchBar.ItemClickableEvent. Its
 sender is the component enum identity and its arguments retain the shared clickable
 event kind and handling state. Do not add a public interface exposing child

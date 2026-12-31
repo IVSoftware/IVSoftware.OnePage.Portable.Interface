@@ -8,6 +8,11 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
     /// Identifies an agent skill demonstrated by the annotated declaration.
     /// </summary>
     /// <remarks>
+    /// The discovery contract describes agent/tooling inspection, not ordinary
+    /// execution of annotated application code. Calling an annotated member does
+    /// not construct its attributes or automatically scan assemblies.
+    /// Runtime reflection can materialize attributes and invoke the request hook
+    /// in the reflecting process; a subscribing host controls any actual crawl.
     /// Discovery of any agent skill initiates a comprehensive crawl of all loaded
     /// assemblies for AgentSkillAttribute and its specializations.
     /// Discovery is bounded and deterministic. Enumerate all supported attribute
@@ -38,6 +43,12 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
         "Acquire comprehensively. Apply contextually.",
         "Deterministic discovery. Heuristic learning. Contextual application.",
         "When authorized, distill reusable lessons into the nearest relevant AGENT.README.md working guide. This annotation grants no permission to modify the declaration.")]
+    [AgentSkill("Agent discovery versus application execution",
+        "The comprehensive discovery contract belongs to agent/tooling inspection. Normal execution of an annotated declaration does not construct its skill attributes or automatically initiate an assembly crawl.",
+        "When discovery is performed by Codex or another agent host, its reflection, collection and learning costs belong to that environment. Published applications still carry the skill metadata's package-size footprint.",
+        "Do not turn this distinction into an unconditional claim of zero runtime cost. Application reflection using GetCustomAttributes can construct skill instances; this constructor requests AgentSkillCrawlRequested in that process, and a subscriber there can perform a crawl there.",
+        "The attribute itself does not implement the crawl. A host must accept responsibility through the hook. Metadata-only readers such as CustomAttributeData do not construct attribute instances and must not rely on the constructor hook firing.",
+        "Keep skill metadata available in published NuGets so development agents can inspect the consumed version. If execution controls are needed, make discovery opt-in at its host; carrying metadata is distinct from enabling production discovery.")]
     [AgentSkill("Respect the increment",
         "Architectural context informs the requested implementation. It does not expand its scope.",
         "The developer may deliberately expose an incomplete implementation while building toward a larger design.",

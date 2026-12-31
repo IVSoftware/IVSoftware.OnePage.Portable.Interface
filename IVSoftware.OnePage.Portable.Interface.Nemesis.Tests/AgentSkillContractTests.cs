@@ -14,6 +14,35 @@ namespace IVSoftware.OnePage.Portable.Interface.Nemesis.Tests;
 public sealed class AgentSkillContractTests
 {
     [TestMethod]
+    public void AnnotatedExecutionAndMetadataReadingDoNotConstructSkillInstances()
+    {
+        ExecutionCostSkillAttribute.Instances = 0;
+        Assert.AreEqual(42, ExecutionExample.Run());
+        Assert.AreEqual(0, ExecutionCostSkillAttribute.Instances);
+
+        var method = typeof(ExecutionExample).GetMethod(nameof(ExecutionExample.Run))!;
+        Assert.IsTrue(method.GetCustomAttributesData().Any(data => data.AttributeType == typeof(ExecutionCostSkillAttribute)));
+        Assert.AreEqual(0, ExecutionCostSkillAttribute.Instances);
+
+        var lesson = method.GetCustomAttributes<ExecutionCostSkillAttribute>(inherit: false).Single();
+        Assert.AreEqual("Execution-cost example", lesson.Skill);
+        Assert.AreEqual(1, ExecutionCostSkillAttribute.Instances);
+    }
+
+    [AttributeUsage(AttributeTargets.Method)]
+    private sealed class ExecutionCostSkillAttribute : AgentSkillAttribute
+    {
+        internal static int Instances;
+        public ExecutionCostSkillAttribute() : base("Execution-cost example") => Instances++;
+    }
+
+    private static class ExecutionExample
+    {
+        [ExecutionCostSkill]
+        public static int Run() => 42;
+    }
+
+    [TestMethod]
     public void TheSkillAttributeTeachesDiscoveryFromAssemblyMetadata()
     {
         var lesson = typeof(AgentSkillAttribute).GetCustomAttributes<AgentSkillAttribute>(inherit: false)

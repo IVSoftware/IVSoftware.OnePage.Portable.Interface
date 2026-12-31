@@ -38,6 +38,13 @@ A consumer chooses whether to enforce that declaration.
 
 ## Teach a component pattern
 
+For NSB item input, subscribe to IOnePageNavSearchBar.ItemClickableEvent. Its
+sender is the component enum identity and its arguments retain the shared clickable
+event kind and handling state. Do not add a public interface exposing child
+controls as a subscription mechanism. Platform composition resolves bindings from
+the owning NSB's XOP after its Ready contract; NSBComponent identities are reusable
+and intentionally excluded from tab-wide indexing.
+
 Put the lesson on the declaration that demonstrates it. Use
 `[OnePageSkill("Platform discovery", "Load the platform assembly before discovery.")]`
 for a named lesson. When a package has a recurring vocabulary, it can own an

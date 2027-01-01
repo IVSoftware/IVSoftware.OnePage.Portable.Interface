@@ -52,10 +52,16 @@ namespace IVSoftware.OnePage.Portable.Interface.Clickables.Events
 
         public ClickableEventType EventType { get; }
 
-        /// <summary>True for an opted-in gesture on the already selected radio.</summary>
+        /// <summary>True for an opted-in radio reselection or another attempt on a locked button.</summary>
         public bool Reselected { get; private set; }
 
+        /// <summary>True when this attempt found the button locked, even if it is now unchecked.</summary>
+        public bool Locked { get; private set; }
+
         public bool TryBeginClickableWalk(IOnePageClickable sender)
+            => TryBeginClickableWalk(sender, locked: false);
+
+        public bool TryBeginClickableWalk(IOnePageClickable sender, bool locked)
         {
             var id = sender.OnePageId;
             var scope = sender.IsOnePageClickableSource
@@ -63,6 +69,12 @@ namespace IVSoftware.OnePage.Portable.Interface.Clickables.Events
                    id.GetType().GetOnePageAttribute<OnePageWalkSinksAttribute>())?.Scope ?? WalkScope.Ancestors
                 : WalkScope.Self;
             if (!TryBeginWalk(id, scope)) return false;
+            if (locked)
+            {
+                Locked = Handled = true;
+                Reselected = EventType is ClickableEventType.Pressed or ClickableEventType.Clicked;
+                return true;
+            }
             if (sender is IOnePageButton { Behavior: OnePageButtonBehavior.Radio, IsChecked: true } &&
                 id.GetOnePageAttribute<OnePageGroupAttribute>() is { } group)
                 Reselected = group.Group.GetOnePageAttribute<OnePageRadioAttribute>()?.RaiseReselection == true;

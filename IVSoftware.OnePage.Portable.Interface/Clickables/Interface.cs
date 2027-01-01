@@ -29,8 +29,8 @@ namespace IVSoftware.OnePage.Portable.Interface.Clickables
         /// Dispatches clickable input through its source and sinks.
         /// </summary>
         /// <remarks>
-        /// Dispatch runs synchronously. ClickableEventArgs carries handling state and
-        /// results and can track asynchronous work registered by a handler.
+        /// Raw input is immediate. Await the event arguments for the ordered sink
+        /// walk, registered work and default action. Radio peers share one FIFO.
         /// Pointer event kinds carry OnePagePointerEventArgs in NativeEventArgs;
         /// pan event kinds carry OnePagePanEventArgs. A pointer payload on Pressed
         /// captures the original position and buttons before pan recognition.

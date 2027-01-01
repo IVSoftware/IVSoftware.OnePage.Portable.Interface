@@ -12,6 +12,8 @@ namespace IVSoftware.OnePage.Portable.Interface.Mappable.Attributes
             Maximum = maximum;
         }
 
+        /// <summary>Use the number of selected rows instead of the total row count.</summary>
+        public bool Selected { get; set; }
         public int Minimum { get; }
         public int Maximum { get; }
     }

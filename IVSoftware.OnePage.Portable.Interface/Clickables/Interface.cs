@@ -7,11 +7,18 @@ using IVSoftware.OnePage.Portable.Interface.Views;
 using IVSoftware.OnePage.Portable.Interface.Views.Events;
 using IVSoftware.OnePage.Portable.Mappable.Agent;
 using System.Collections.Specialized;
+using System.ComponentModel;
 using System.Windows.Input;
 using System.Xml.Linq;
 
 namespace IVSoftware.OnePage.Portable.Interface.Clickables
 {
+    /// <summary>Optional selection state supplied by a stack's observable ItemsSource.</summary>
+    public interface IOnePageSelectionSource : INotifyPropertyChanged
+    {
+        int SelectedCount { get; }
+    }
+
     /// <summary>
     /// Auto ID extension receiver.
     /// </summary>

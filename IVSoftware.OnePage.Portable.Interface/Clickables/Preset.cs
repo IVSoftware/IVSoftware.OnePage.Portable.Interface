@@ -94,7 +94,7 @@ namespace IVSoftware.OnePage.Portable.Interface.Clickables
     }
 
     [DualKeyLookupIgnore]
-    [OnePageVisibleWhenCount(2)]
+    [OnePageVisibleWhenCount(1)]
     public enum AddEditDeleteMore
     {
         [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Add)]
@@ -102,10 +102,11 @@ namespace IVSoftware.OnePage.Portable.Interface.Clickables
         Add,
 
         [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Edit)]
-        [OnePageVisibleWhenCount(1, 1)]
+        [OnePageVisibleWhenCount(1, 1, Selected = true)]
         Edit,
 
         [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Delete)]
+        [OnePageVisibleWhenCount(1, Selected = true)]
         Delete,
 
         [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.EllipsisHorizontal)]

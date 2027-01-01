@@ -6,6 +6,7 @@ using IVSoftware.OnePage.Portable.Interface.NavSearchBar;
 using IVSoftware.OnePage.Portable.Interface.Views;
 using IVSoftware.OnePage.Portable.Interface.Views.Events;
 using IVSoftware.OnePage.Portable.Mappable.Agent;
+using System.Collections.Specialized;
 using System.Windows.Input;
 using System.Xml.Linq;
 
@@ -139,6 +140,13 @@ namespace IVSoftware.OnePage.Portable.Interface.Clickables
         /// config contains ALL values of T and ONLY values of T.
         /// </summary>
         Type? StackConfig { get; }
+
+        /// <summary>
+        /// Optional observable collection for count-based command visibility.
+        /// Supply an enumerable source so its current count can be read on assignment and Reset.
+        /// Without a source, the owner controls button visibility.
+        /// </summary>
+        INotifyCollectionChanged? ItemsSource { get; set; }
 
         /// <summary>
         /// Handles descendant input through a command owned and executed by the portable stack.
